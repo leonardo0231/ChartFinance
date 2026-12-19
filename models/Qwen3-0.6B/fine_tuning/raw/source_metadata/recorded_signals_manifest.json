@@ -1,0 +1,14 @@
+{
+  "source": "ChartFinance workspace SQLite signal_event and script revision metadata",
+  "retrieved_at_utc": "2026-12-03T23:21:09.686583+00:00",
+  "namespace_filter": "XAUUSD/EURUSD and M5/M15 across the local workspace; no login, account key, JSON payload or broker fills exported",
+  "clock_policy": "Nominal UTC close uses the configured +7200-second broker clock offset; persistence uses the original UTC created_at",
+  "rows": 2,
+  "revisions": {
+    "07b2d4d837f845ebbcd5b109de91031c": {
+      "sha256": "c17412ae4212d30589f8cd8e13723094cea84df535c2202f4f871148eb74e9a7",
+      "number": 1,
+      "title": "Price Action Signals"
+    }
+  }
+}

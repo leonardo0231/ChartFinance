@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "ChartFinance",
+    "slug": "chartfinance-mobile",
+    "version": "1.0.0",
+    "platforms": [
+      "android"
+    ],
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#08151D",
+    "android": {
+      "package": "com.chartfinance.mt5",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#08151D",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "./plugins/with-chartfinance-android",
+      "expo-font",
+      "expo-sharing"
+    ]
+  }
+}

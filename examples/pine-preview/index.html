@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pine Script Preview</title>
+</head>
+<body>
+    <header class="masthead">
+        <h1>Pine Script Preview</h1>
+        <form id="market">
+            <label>Feed
+                <select name="feed"><option value="fixture">Demo data</option><option value="mt5">MetaTrader 5</option></select>
+            </label>
+            <label>Symbol <input name="symbol" value="XAUUSD" required maxlength="64" autocomplete="off"></label>
+            <label>Timeframe
+                <select name="timeframe">
+                    <option value="1">1 min</option><option value="5" selected>5 min</option>
+                    <option value="15">15 min</option><option value="30">30 min</option>
+                    <option value="60">1 hour</option><option value="240">4 hours</option>
+                    <option value="D">1 day</option><option value="W">1 week</option><option value="M">1 month</option>
+                </select>
+            </label>
+            <button type="submit">Load chart</button>
+        </form>
+    </header>
+    <main>
+        <section class="chart-panel" aria-label="Price chart">
+            <div id="chart"></div>
+            <p id="status" role="status">Loading chart...</p>
+        </section>
+        <aside>
+            <div class="settings-heading">
+                <h2>Indicator settings</h2>
+                <label>Script <select id="script"></select></label>
+            </div>
+            <form id="settings">
+                <div id="fields"></div>
+                <div class="actions">
+                    <button id="reset" type="button" disabled>Reset defaults</button>
+                    <button class="primary" id="apply" type="submit" disabled>Apply settings</button>
+                </div>
+            </form>
+        </aside>
+    </main>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>

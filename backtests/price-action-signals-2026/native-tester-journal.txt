@@ -1,0 +1,8 @@
+LP	0	22:18:57.667	Tester	XAUUSD,M15 (MetaQuotes-Demo): testing of Experts\PriceActionSignalsTester.ex5 from 2026.01.01 00:00 to 2026.12.02 00:00
+KN	0	22:19:11.430	Core 1	XAUUSD,M15: testing of Experts\PriceActionSignalsTester.ex5 from 2026.01.01 00:00 to 2026.12.02 00:00 started with inputs:
+HH	0	22:19:29.786	Core 1	XAUUSD : real ticks begin from 2026.01.02 00:00:00
+QH	0	22:20:22.805	Core 1	2026.12.01 22:59:59   order canceled due end of test [#1763 buy limit 0.1 XAUUSD at 3603.06]
+GK	0	22:20:22.805	Core 1	2026.12.01 22:59:59   PA summary: first=2026.01.02 01:00:01 last=2026.12.01 22:59:59 last_msc=1796165999926 closed_bars=21044 plans=9536 rejected=8358 skipped_marketable=2 breakeven_moves=315
+JE	0	22:20:22.805	Core 1	final balance 14965.80 USD
+GF	0	22:20:22.805	Core 1	OnTester result 4965.799999999996
+EQ	0	22:20:22.805	Core 1	XAUUSD,M15: 138708923 ticks, 21045 bars generated. Environment synchronized in 0:00:07.586. Test passed in 0:01:17.553 (including ticks preprocessing 0:00:20.219).

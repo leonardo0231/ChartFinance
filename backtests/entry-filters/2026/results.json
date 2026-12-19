@@ -1,0 +1,1800 @@
+{
+  "hashes": {
+    "current": "2a3be4046e63014eaaeff09ed5fc8e6e4c64c0406685a249e47905bdc77c9cb3",
+    "efficiency": "26da181fe4b43f9e890d0cdb4b7bfdff937fa0d710317ce832172d31b27f8879",
+    "alignment": "3791d4621fe9a9b3a6364fd2d91b8d5cd4db8a390aef3ab6210e1452c95b2b0b",
+    "shock": "bbf03099f0d8166fedeee579771de377fc041a1ef6ab26c1e3eb2f4f7a24fe1f",
+    "stretch": "9c50e236575350bb7f2932eeeb2891949784907facec82d164d3cbc3c35ca693",
+    "activity": "12deb92f799081ee5376bcd00450a5b3402287929bad08c0568c053dda4e0c36",
+    "room": "c8be0a380e6a42fade37ff8b5bb1fc0cab948e1b74d5c064720e94acf8f512ae"
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "code": {
+    "replay_filters.py": "d95d53795be07f993918ffa1e417fb3643c596bd33d28d7ad6d03358357352ff",
+    "protocol.md": "ddb3c707c559b2140796acae624628b8408d8a9c36584b709dc47c4f198e3115",
+    "filters.py": "27d43c476ca4842e15b03b259717bd8a41f97f33e1f60b25da89a00bf6695c79",
+    "compare_exits.py": "8d4e5554872edf6b88fe7be3b0c59efd20d9461695372666f5806ba9c1b6383c",
+    "program.py": "70c465cc6b9dc675089cfbeab84560bebadaae09e49ce960beb7a608801a466c",
+    "simulator.py": "e10fc90b14491ec20567645fdd77d86372c1191b5d03346fb82c26c84bccee61",
+    "replay.py": "566e6a9fb21ce9552688dc75ee35e229fb1500fec6c3f421dc401f0da42db8c9",
+    "compare.py": "c5f5c03405981defc275a5000b615dca29c3f6742386b79f5983e6532b67f83b"
+  },
+  "runs": {
+    "dev_current_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 13696.599999999495,
+        "net_return": 3696.5999999994947,
+        "return_pct": 36.96599999999495,
+        "realized_pnl": 3696.5999999994947,
+        "max_drawdown": 3443.5000000001874,
+        "max_drawdown_pct": 24.275919165409068,
+        "trade_count": 173,
+        "win_rate": 21.965317919075144,
+        "profit_factor": 1.3049672889871151,
+        "profit_factor_state": "defined",
+        "costs": 121.09999999999926,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 184,
+      "reviews": 860,
+      "exits": {
+        "target": 38,
+        "stop": 86,
+        "breakeven": 49
+      },
+      "vetoes": {},
+      "expectancy": 21.367630057800547,
+      "ledger": "97f1a0dc95d542637b598d9fd6876f8478257445da1ecfaf2137627e0b1296f1",
+      "first_R": 87,
+      "veto_flat": 0,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 173,
+        "removed": 0,
+        "added": 0,
+        "avoided_stops": 0,
+        "foregone_targets": 0,
+        "removed_net": 0,
+        "added_net": 0
+      }
+    },
+    "dev_efficiency_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 11298.099999999671,
+        "net_return": 1298.0999999996711,
+        "return_pct": 12.980999999996712,
+        "realized_pnl": 1298.0999999996711,
+        "max_drawdown": 3457.500000000129,
+        "max_drawdown_pct": 23.90905224724463,
+        "trade_count": 113,
+        "win_rate": 18.58407079646018,
+        "profit_factor": 1.1344164518032704,
+        "profit_factor_state": "defined",
+        "costs": 79.09999999999994,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 122,
+      "reviews": 611,
+      "exits": {
+        "stop": 59,
+        "breakeven": 33,
+        "target": 21
+      },
+      "vetoes": {},
+      "expectancy": 11.487610619466116,
+      "ledger": "fa95765f22801f2897e432bcd6c202ae65844cc85e75749211d1734959345609",
+      "first_R": 54,
+      "veto_flat": 66,
+      "veto_occupied": 3,
+      "difference": {
+        "shared": 110,
+        "removed": 63,
+        "added": 3,
+        "avoided_stops": 28,
+        "foregone_targets": 18,
+        "removed_net": 2432.8,
+        "added_net": 34.3
+      }
+    },
+    "dev_alignment_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 15032.299999999625,
+        "net_return": 5032.299999999625,
+        "return_pct": 50.32299999999624,
+        "realized_pnl": 5032.299999999625,
+        "max_drawdown": 3275.2000000001244,
+        "max_drawdown_pct": 19.50121614661734,
+        "trade_count": 139,
+        "win_rate": 23.021582733812952,
+        "profit_factor": 1.524421888514845,
+        "profit_factor_state": "defined",
+        "costs": 97.29999999999964,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 150,
+      "reviews": 674,
+      "exits": {
+        "stop": 69,
+        "breakeven": 38,
+        "target": 32
+      },
+      "vetoes": {},
+      "expectancy": 36.203597122299456,
+      "ledger": "5b0d2046de8356d8e1ad83f4818c886dad4cd4b5bc9b6d9a7035c5ade8b746f6",
+      "first_R": 70,
+      "veto_flat": 40,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 137,
+        "removed": 36,
+        "added": 2,
+        "avoided_stops": 18,
+        "foregone_targets": 6,
+        "removed_net": -1478.6,
+        "added_net": -142.9
+      }
+    },
+    "dev_shock_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 13268.899999999492,
+        "net_return": 3268.899999999492,
+        "return_pct": 32.68899999999492,
+        "realized_pnl": 3268.899999999492,
+        "max_drawdown": 2345.5000000001874,
+        "max_drawdown_pct": 19.54946351328685,
+        "trade_count": 165,
+        "win_rate": 21.21212121212121,
+        "profit_factor": 1.3092913236824208,
+        "profit_factor_state": "defined",
+        "costs": 115.49999999999935,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 176,
+      "reviews": 672,
+      "exits": {
+        "target": 35,
+        "stop": 84,
+        "breakeven": 46
+      },
+      "vetoes": {},
+      "expectancy": 19.811515151512072,
+      "ledger": "0c824b267e29ae5ebc567a35ba2da1628c2cdf50c0a0fe62afdf04c785ddc897",
+      "first_R": 81,
+      "veto_flat": 15,
+      "veto_occupied": 1,
+      "difference": {
+        "shared": 157,
+        "removed": 16,
+        "added": 8,
+        "avoided_stops": 10,
+        "foregone_targets": 3,
+        "removed_net": -522.9,
+        "added_net": -950.6
+      }
+    },
+    "dev_stretch_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 10137.59999999962,
+        "net_return": 137.5999999996202,
+        "return_pct": 1.375999999996202,
+        "realized_pnl": 137.5999999996202,
+        "max_drawdown": 2016.3000000002849,
+        "max_drawdown_pct": 19.178473084224276,
+        "trade_count": 127,
+        "win_rate": 20.47244094488189,
+        "profit_factor": 1.0195074925216134,
+        "profit_factor_state": "defined",
+        "costs": 88.89999999999978,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 135,
+      "reviews": 519,
+      "exits": {
+        "breakeven": 35,
+        "stop": 66,
+        "target": 26
+      },
+      "vetoes": {},
+      "expectancy": 1.0834645669261433,
+      "ledger": "0150c1344feadac197a36057411014ff3dfb1dbf95b69b9e3e6128018080acb5",
+      "first_R": 61,
+      "veto_flat": 59,
+      "veto_occupied": 3,
+      "difference": {
+        "shared": 121,
+        "removed": 52,
+        "added": 6,
+        "avoided_stops": 26,
+        "foregone_targets": 12,
+        "removed_net": 2935.4,
+        "added_net": -623.6
+      }
+    },
+    "dev_activity_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 13939.999999999494,
+        "net_return": 3939.9999999994943,
+        "return_pct": 39.39999999999495,
+        "realized_pnl": 3939.9999999994943,
+        "max_drawdown": 3443.5000000001874,
+        "max_drawdown_pct": 22.54173620866675,
+        "trade_count": 171,
+        "win_rate": 22.22222222222222,
+        "profit_factor": 1.3317084669848631,
+        "profit_factor_state": "defined",
+        "costs": 119.69999999999928,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 182,
+      "reviews": 857,
+      "exits": {
+        "target": 38,
+        "stop": 84,
+        "breakeven": 49
+      },
+      "vetoes": {},
+      "expectancy": 23.04093567251166,
+      "ledger": "42dba43c5d481433fcaa9d64b1584ec11e9bea65bbbb30c08c2a99c33ec7a9fd",
+      "first_R": 87,
+      "veto_flat": 2,
+      "veto_occupied": 1,
+      "difference": {
+        "shared": 171,
+        "removed": 2,
+        "added": 0,
+        "avoided_stops": 2,
+        "foregone_targets": 0,
+        "removed_net": -243.4,
+        "added_net": 0
+      }
+    },
+    "dev_room_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 14618.099999999544,
+        "net_return": 4618.099999999544,
+        "return_pct": 46.180999999995436,
+        "realized_pnl": 4618.099999999544,
+        "max_drawdown": 3900.8000000001593,
+        "max_drawdown_pct": 23.45111595401045,
+        "trade_count": 151,
+        "win_rate": 21.192052980132452,
+        "profit_factor": 1.4468970455886578,
+        "profit_factor_state": "defined",
+        "costs": 105.6999999999995,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 160,
+      "reviews": 743,
+      "exits": {
+        "target": 32,
+        "stop": 78,
+        "breakeven": 41
+      },
+      "vetoes": {},
+      "expectancy": 30.58344370860625,
+      "ledger": "326d1a9255f4009f74ff33292f6b5c14ac35849527aebf6f7030982b42f9ec1e",
+      "first_R": 73,
+      "veto_flat": 30,
+      "veto_occupied": 5,
+      "difference": {
+        "shared": 147,
+        "removed": 26,
+        "added": 4,
+        "avoided_stops": 11,
+        "foregone_targets": 7,
+        "removed_net": -337.8,
+        "added_net": 583.7
+      }
+    },
+    "dev_current_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 14070.000000000027,
+        "net_return": 4070.0000000000273,
+        "return_pct": 40.70000000000027,
+        "realized_pnl": 4070.0000000000273,
+        "max_drawdown": 3361.0999999999694,
+        "max_drawdown_pct": 22.382157545080638,
+        "trade_count": 173,
+        "win_rate": 22.54335260115607,
+        "profit_factor": 1.3412168110061322,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 184,
+      "reviews": 859,
+      "exits": {
+        "target": 39,
+        "stop": 86,
+        "breakeven": 48
+      },
+      "vetoes": {},
+      "expectancy": 23.5260115606938,
+      "ledger": "f4b52ce707a8329c407c378b12334705615cab0652434d334896f13669f29b4c",
+      "first_R": 87,
+      "veto_flat": 0,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 173,
+        "removed": 0,
+        "added": 0,
+        "avoided_stops": 0,
+        "foregone_targets": 0,
+        "removed_net": 0,
+        "added_net": 0
+      }
+    },
+    "dev_efficiency_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 11432.500000000036,
+        "net_return": 1432.5000000000364,
+        "return_pct": 14.325000000000362,
+        "realized_pnl": 1432.5000000000364,
+        "max_drawdown": 3400.3999999999724,
+        "max_drawdown_pct": 23.40970424629598,
+        "trade_count": 113,
+        "win_rate": 18.58407079646018,
+        "profit_factor": 1.150377913079996,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 122,
+      "reviews": 611,
+      "exits": {
+        "stop": 59,
+        "breakeven": 33,
+        "target": 21
+      },
+      "vetoes": {},
+      "expectancy": 12.6769911504428,
+      "ledger": "ec1d53a9ffc12108e31ea098d4252c3ee76cf41b29f26785c2a06cd1574f2b4c",
+      "first_R": 54,
+      "veto_flat": 66,
+      "veto_occupied": 3,
+      "difference": {
+        "shared": 110,
+        "removed": 63,
+        "added": 3,
+        "avoided_stops": 28,
+        "foregone_targets": 19,
+        "removed_net": 2676.0,
+        "added_net": 38.5
+      }
+    },
+    "dev_alignment_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 15362.700000000032,
+        "net_return": 5362.700000000032,
+        "return_pct": 53.627000000000315,
+        "realized_pnl": 5362.700000000032,
+        "max_drawdown": 3209.7999999999683,
+        "max_drawdown_pct": 18.84006080847073,
+        "trade_count": 139,
+        "win_rate": 23.741007194244602,
+        "profit_factor": 1.5679683114627416,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 150,
+      "reviews": 673,
+      "exits": {
+        "stop": 69,
+        "breakeven": 37,
+        "target": 33
+      },
+      "vetoes": {},
+      "expectancy": 38.58057553956857,
+      "ledger": "1fc0784467b9678d7ef6460c1141591d8bfd8791633c33ec7510a3c70ccbfca5",
+      "first_R": 70,
+      "veto_flat": 40,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 137,
+        "removed": 36,
+        "added": 2,
+        "avoided_stops": 18,
+        "foregone_targets": 6,
+        "removed_net": -1432.3,
+        "added_net": -139.6
+      }
+    },
+    "dev_shock_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 13631.099999999986,
+        "net_return": 3631.099999999986,
+        "return_pct": 36.31099999999986,
+        "realized_pnl": 3631.099999999986,
+        "max_drawdown": 2272.2999999999865,
+        "max_drawdown_pct": 17.72994601679864,
+        "trade_count": 165,
+        "win_rate": 21.818181818181817,
+        "profit_factor": 1.3496990417489279,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 176,
+      "reviews": 671,
+      "exits": {
+        "target": 36,
+        "stop": 84,
+        "breakeven": 45
+      },
+      "vetoes": {},
+      "expectancy": 22.006666666666582,
+      "ledger": "6f284024d41e38ce2aff6221f009a9d5e2b5e40178ba69297fa77319085d68bb",
+      "first_R": 81,
+      "veto_flat": 15,
+      "veto_occupied": 1,
+      "difference": {
+        "shared": 157,
+        "removed": 16,
+        "added": 8,
+        "avoided_stops": 10,
+        "foregone_targets": 3,
+        "removed_net": -499.2,
+        "added_net": -938.1
+      }
+    },
+    "dev_stretch_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 10463.200000000013,
+        "net_return": 463.20000000001346,
+        "return_pct": 4.632000000000135,
+        "realized_pnl": 463.20000000001346,
+        "max_drawdown": 1740.3999999999905,
+        "max_drawdown_pct": 16.5093578956354,
+        "trade_count": 127,
+        "win_rate": 21.25984251968504,
+        "profit_factor": 1.0670167976040652,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 135,
+      "reviews": 518,
+      "exits": {
+        "breakeven": 34,
+        "stop": 66,
+        "target": 27
+      },
+      "vetoes": {},
+      "expectancy": 3.647244094488295,
+      "ledger": "41e288cf48bd6336b43d44d436e5678068f336e6b9a4ce86e503896c00208b7f",
+      "first_R": 61,
+      "veto_flat": 59,
+      "veto_occupied": 3,
+      "difference": {
+        "shared": 121,
+        "removed": 52,
+        "added": 6,
+        "avoided_stops": 26,
+        "foregone_targets": 12,
+        "removed_net": 2992.3,
+        "added_net": -614.5
+      }
+    },
+    "dev_activity_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 14310.000000000016,
+        "net_return": 4310.000000000016,
+        "return_pct": 43.100000000000165,
+        "realized_pnl": 4310.000000000016,
+        "max_drawdown": 3361.0999999999694,
+        "max_drawdown_pct": 21.327994618981858,
+        "trade_count": 171,
+        "win_rate": 22.807017543859647,
+        "profit_factor": 1.3687574329006946,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 182,
+      "reviews": 856,
+      "exits": {
+        "target": 39,
+        "stop": 84,
+        "breakeven": 48
+      },
+      "vetoes": {},
+      "expectancy": 25.204678362573194,
+      "ledger": "43ffbb75e0a09e1f689b4efafe77741cb8d114703bf62597c30d3c1b0060c7c4",
+      "first_R": 87,
+      "veto_flat": 2,
+      "veto_occupied": 1,
+      "difference": {
+        "shared": 171,
+        "removed": 2,
+        "added": 0,
+        "avoided_stops": 2,
+        "foregone_targets": 0,
+        "removed_net": -240.0,
+        "added_net": 0
+      }
+    },
+    "dev_room_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 14960.999999999995,
+        "net_return": 4960.9999999999945,
+        "return_pct": 49.60999999999994,
+        "realized_pnl": 4960.9999999999945,
+        "max_drawdown": 3828.899999999974,
+        "max_drawdown_pct": 22.685879167431843,
+        "trade_count": 151,
+        "win_rate": 21.85430463576159,
+        "profit_factor": 1.4881576746337097,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 160,
+      "reviews": 742,
+      "exits": {
+        "target": 33,
+        "stop": 78,
+        "breakeven": 40
+      },
+      "vetoes": {},
+      "expectancy": 32.85430463576155,
+      "ledger": "51ab5f3dc082131efa0161fadcee93a8d7da05f14020d113f4dcd6ee07e4c39c",
+      "first_R": 73,
+      "veto_flat": 30,
+      "veto_occupied": 5,
+      "difference": {
+        "shared": 147,
+        "removed": 26,
+        "added": 4,
+        "avoided_stops": 11,
+        "foregone_targets": 7,
+        "removed_net": -303.2,
+        "added_net": 587.8
+      }
+    },
+    "dev_current_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 13056.299999999525,
+        "net_return": 3056.2999999995245,
+        "return_pct": 30.562999999995245,
+        "realized_pnl": 3056.2999999995245,
+        "max_drawdown": 4406.600000000179,
+        "max_drawdown_pct": 29.555911982252837,
+        "trade_count": 162,
+        "win_rate": 30.246913580246915,
+        "profit_factor": 1.1830591110285633,
+        "profit_factor_state": "defined",
+        "costs": 113.39999999999938,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 172,
+      "reviews": 1214,
+      "exits": {
+        "target": 49,
+        "stop": 113
+      },
+      "vetoes": {},
+      "expectancy": 18.866049382713115,
+      "ledger": "ca0a1b4fa1fbd452ca41d80fed4318cbce9945a8e350d70473ac78f3bc293952",
+      "first_R": null,
+      "veto_flat": 0,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 162,
+        "removed": 0,
+        "added": 0,
+        "avoided_stops": 0,
+        "foregone_targets": 0,
+        "removed_net": 0,
+        "added_net": 0
+      }
+    },
+    "dev_efficiency_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 9026.199999999664,
+        "net_return": -973.8000000003358,
+        "return_pct": -9.738000000003359,
+        "realized_pnl": -973.8000000003358,
+        "max_drawdown": 4658.400000000129,
+        "max_drawdown_pct": 37.21443768925044,
+        "trade_count": 110,
+        "win_rate": 25.454545454545453,
+        "profit_factor": 0.9287975724783211,
+        "profit_factor_state": "defined",
+        "costs": 76.99999999999997,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 119,
+      "reviews": 854,
+      "exits": {
+        "stop": 82,
+        "target": 28
+      },
+      "vetoes": {},
+      "expectancy": -8.852727272730325,
+      "ledger": "e514fc3c5d349cf80e3ced94e8922a2d0464419e947e24604f5f4ff1ccb8b14e",
+      "first_R": null,
+      "veto_flat": 63,
+      "veto_occupied": 6,
+      "difference": {
+        "shared": 104,
+        "removed": 58,
+        "added": 6,
+        "avoided_stops": 35,
+        "foregone_targets": 23,
+        "removed_net": 3998.9,
+        "added_net": -31.2
+      }
+    },
+    "dev_alignment_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 12682.099999999638,
+        "net_return": 2682.0999999996384,
+        "return_pct": 26.82099999999639,
+        "realized_pnl": 2682.0999999996384,
+        "max_drawdown": 4880.500000000133,
+        "max_drawdown_pct": 31.6842546036478,
+        "trade_count": 133,
+        "win_rate": 30.075187969924812,
+        "profit_factor": 1.1918005120210309,
+        "profit_factor_state": "defined",
+        "costs": 93.09999999999971,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 143,
+      "reviews": 879,
+      "exits": {
+        "stop": 93,
+        "target": 40
+      },
+      "vetoes": {},
+      "expectancy": 20.166165413531115,
+      "ledger": "72fae09c7d9e63e4abbd93f2cc82c3c3cb7850b63a8d6369444681df1fe79c25",
+      "first_R": null,
+      "veto_flat": 40,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 128,
+        "removed": 34,
+        "added": 5,
+        "avoided_stops": 25,
+        "foregone_targets": 9,
+        "removed_net": -348.4,
+        "added_net": -722.6
+      }
+    },
+    "dev_shock_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 13756.899999999521,
+        "net_return": 3756.8999999995212,
+        "return_pct": 37.568999999995214,
+        "realized_pnl": 3756.8999999995212,
+        "max_drawdown": 2617.4000000001797,
+        "max_drawdown_pct": 20.866599488412948,
+        "trade_count": 154,
+        "win_rate": 29.87012987012987,
+        "profit_factor": 1.2680608771967055,
+        "profit_factor_state": "defined",
+        "costs": 107.79999999999947,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 164,
+      "reviews": 1009,
+      "exits": {
+        "target": 46,
+        "stop": 108
+      },
+      "vetoes": {},
+      "expectancy": 24.395454545451436,
+      "ledger": "232967fd8be86bba32b4366748be263787a4ad00a6fb7dff763b71586c161172",
+      "first_R": null,
+      "veto_flat": 15,
+      "veto_occupied": 1,
+      "difference": {
+        "shared": 146,
+        "removed": 16,
+        "added": 8,
+        "avoided_stops": 13,
+        "foregone_targets": 3,
+        "removed_net": -1651.2,
+        "added_net": -950.6
+      }
+    },
+    "dev_stretch_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 9366.599999999644,
+        "net_return": -633.4000000003562,
+        "return_pct": -6.334000000003562,
+        "realized_pnl": -633.4000000003562,
+        "max_drawdown": 3327.600000000257,
+        "max_drawdown_pct": 30.452030913261428,
+        "trade_count": 121,
+        "win_rate": 26.446280991735538,
+        "profit_factor": 0.9376844673566314,
+        "profit_factor_state": "defined",
+        "costs": 84.69999999999985,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 128,
+      "reviews": 693,
+      "exits": {
+        "stop": 89,
+        "target": 32
+      },
+      "vetoes": {},
+      "expectancy": -5.234710743804596,
+      "ledger": "0c0f3e50ac4b8fcdb08590773f5a9d09612bfc41b9bd939523a87b36579a25ff",
+      "first_R": null,
+      "veto_flat": 59,
+      "veto_occupied": 3,
+      "difference": {
+        "shared": 110,
+        "removed": 52,
+        "added": 11,
+        "avoided_stops": 34,
+        "foregone_targets": 18,
+        "removed_net": 2913.9,
+        "added_net": -775.8
+      }
+    },
+    "dev_activity_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 13056.299999999525,
+        "net_return": 3056.2999999995245,
+        "return_pct": 30.562999999995245,
+        "realized_pnl": 3056.2999999995245,
+        "max_drawdown": 4406.600000000179,
+        "max_drawdown_pct": 29.555911982252837,
+        "trade_count": 162,
+        "win_rate": 30.246913580246915,
+        "profit_factor": 1.1830591110285633,
+        "profit_factor_state": "defined",
+        "costs": 113.39999999999938,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 172,
+      "reviews": 1214,
+      "exits": {
+        "target": 49,
+        "stop": 113
+      },
+      "vetoes": {},
+      "expectancy": 18.866049382713115,
+      "ledger": "ca0a1b4fa1fbd452ca41d80fed4318cbce9945a8e350d70473ac78f3bc293952",
+      "first_R": null,
+      "veto_flat": 0,
+      "veto_occupied": 3,
+      "difference": {
+        "shared": 162,
+        "removed": 0,
+        "added": 0,
+        "avoided_stops": 0,
+        "foregone_targets": 0,
+        "removed_net": 0,
+        "added_net": 0
+      }
+    },
+    "dev_room_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 14809.9999999996,
+        "net_return": 4809.9999999996,
+        "return_pct": 48.099999999995994,
+        "realized_pnl": 4809.9999999996,
+        "max_drawdown": 4642.400000000147,
+        "max_drawdown_pct": 27.25844853958035,
+        "trade_count": 141,
+        "win_rate": 30.49645390070922,
+        "profit_factor": 1.3417188243735474,
+        "profit_factor_state": "defined",
+        "costs": 98.69999999999962,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 149,
+      "reviews": 1068,
+      "exits": {
+        "target": 43,
+        "stop": 98
+      },
+      "vetoes": {},
+      "expectancy": 34.11347517730213,
+      "ledger": "63719e01eb9c6e85df865c2be4587adeacc0b0e49ec57d80e3e9e24f78f79972",
+      "first_R": null,
+      "veto_flat": 29,
+      "veto_occupied": 6,
+      "difference": {
+        "shared": 136,
+        "removed": 26,
+        "added": 5,
+        "avoided_stops": 19,
+        "foregone_targets": 7,
+        "removed_net": -1216.5,
+        "added_net": 537.2
+      }
+    },
+    "eval_current_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8593.899999999623,
+        "net_return": -1406.100000000377,
+        "return_pct": -14.061000000003768,
+        "realized_pnl": -1406.100000000377,
+        "max_drawdown": 2103.3500000003205,
+        "max_drawdown_pct": 19.662530089512085,
+        "trade_count": 130,
+        "win_rate": 17.692307692307693,
+        "profit_factor": 0.82627657865797,
+        "profit_factor_state": "defined",
+        "costs": 90.99999999999974,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 139,
+      "reviews": 785,
+      "exits": {
+        "breakeven": 42,
+        "stop": 65,
+        "target": 23
+      },
+      "vetoes": {},
+      "expectancy": -10.816153846156745,
+      "ledger": "190c9306847d8bf31e357efdac8d2e434c56590ba1efaeaaaa5d7ca3c8797310",
+      "first_R": 65,
+      "veto_flat": 0,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 130,
+        "removed": 0,
+        "added": 0,
+        "avoided_stops": 0,
+        "foregone_targets": 0,
+        "removed_net": 0,
+        "added_net": 0
+      }
+    },
+    "eval_efficiency_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 10218.799999999761,
+        "net_return": 218.79999999976098,
+        "return_pct": 2.18799999999761,
+        "realized_pnl": 218.79999999976098,
+        "max_drawdown": 1205.2500000000437,
+        "max_drawdown_pct": 10.550111387818369,
+        "trade_count": 84,
+        "win_rate": 21.428571428571427,
+        "profit_factor": 1.0417103532416643,
+        "profit_factor_state": "defined",
+        "costs": 58.80000000000016,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 90,
+      "reviews": 525,
+      "exits": {
+        "breakeven": 24,
+        "stop": 42,
+        "target": 18
+      },
+      "vetoes": {},
+      "expectancy": 2.6047619047590596,
+      "ledger": "fbee56db6082b12bacdf38dbf35881265a589a6f95d56099f35be9124f468058",
+      "first_R": 42,
+      "veto_flat": 58,
+      "veto_occupied": 4,
+      "difference": {
+        "shared": 81,
+        "removed": 49,
+        "added": 3,
+        "avoided_stops": 25,
+        "foregone_targets": 5,
+        "removed_net": -1798.7,
+        "added_net": -173.8
+      }
+    },
+    "eval_alignment_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8307.099999999673,
+        "net_return": -1692.900000000327,
+        "return_pct": -16.92900000000327,
+        "realized_pnl": -1692.900000000327,
+        "max_drawdown": 2307.650000000285,
+        "max_drawdown_pct": 21.74003155986052,
+        "trade_count": 103,
+        "win_rate": 14.563106796116504,
+        "profit_factor": 0.7468749999999699,
+        "profit_factor_state": "defined",
+        "costs": 72.10000000000005,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 111,
+      "reviews": 597,
+      "exits": {
+        "breakeven": 35,
+        "stop": 53,
+        "target": 15
+      },
+      "vetoes": {},
+      "expectancy": -16.43592233010026,
+      "ledger": "019afb3f8ed19bcd26e853f2f05b9ee7ed279cf16e951888c5b7cff4a2513d52",
+      "first_R": 50,
+      "veto_flat": 31,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 102,
+        "removed": 28,
+        "added": 1,
+        "avoided_stops": 13,
+        "foregone_targets": 8,
+        "removed_net": 206.3,
+        "added_net": -80.5
+      }
+    },
+    "eval_shock_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 9314.79999999964,
+        "net_return": -685.2000000003609,
+        "return_pct": -6.852000000003609,
+        "realized_pnl": -685.2000000003609,
+        "max_drawdown": 1572.0500000000648,
+        "max_drawdown_pct": 14.439897674718651,
+        "trade_count": 127,
+        "win_rate": 18.11023622047244,
+        "profit_factor": 0.9070663230706268,
+        "profit_factor_state": "defined",
+        "costs": 88.89999999999978,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 137,
+      "reviews": 760,
+      "exits": {
+        "breakeven": 42,
+        "stop": 62,
+        "target": 23
+      },
+      "vetoes": {},
+      "expectancy": -5.395275590554022,
+      "ledger": "be3531330abb3f4d12f90749f4cfb2716335ce2151f2761066ebd7136d3b57b7",
+      "first_R": 65,
+      "veto_flat": 4,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 126,
+        "removed": 4,
+        "added": 1,
+        "avoided_stops": 4,
+        "foregone_targets": 0,
+        "removed_net": -856.0,
+        "added_net": -135.1
+      }
+    },
+    "eval_stretch_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 7481.899999999695,
+        "net_return": -2518.100000000305,
+        "return_pct": -25.181000000003053,
+        "realized_pnl": -2518.100000000305,
+        "max_drawdown": 2708.9500000003036,
+        "max_drawdown_pct": 26.582179111657066,
+        "trade_count": 96,
+        "win_rate": 13.541666666666666,
+        "profit_factor": 0.5723480860024885,
+        "profit_factor_state": "defined",
+        "costs": 67.20000000000013,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 105,
+      "reviews": 482,
+      "exits": {
+        "breakeven": 32,
+        "stop": 51,
+        "target": 13
+      },
+      "vetoes": {},
+      "expectancy": -26.23020833333651,
+      "ledger": "0677928982ad79a6ae433ae70cdee892559ea88db93a9a5b2230071eab68d0bb",
+      "first_R": 45,
+      "veto_flat": 44,
+      "veto_occupied": 5,
+      "difference": {
+        "shared": 91,
+        "removed": 39,
+        "added": 5,
+        "avoided_stops": 15,
+        "foregone_targets": 12,
+        "removed_net": 1458.9,
+        "added_net": 346.9
+      }
+    },
+    "eval_activity_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8598.199999999648,
+        "net_return": -1401.8000000003522,
+        "return_pct": -14.018000000003521,
+        "realized_pnl": -1401.8000000003522,
+        "max_drawdown": 2099.0500000002958,
+        "max_drawdown_pct": 19.62233284255586,
+        "trade_count": 124,
+        "win_rate": 16.93548387096774,
+        "profit_factor": 0.8219303371357133,
+        "profit_factor_state": "defined",
+        "costs": 86.79999999999981,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 132,
+      "reviews": 773,
+      "exits": {
+        "breakeven": 41,
+        "stop": 62,
+        "target": 21
+      },
+      "vetoes": {},
+      "expectancy": -11.30483870968026,
+      "ledger": "4adbdf526631aa433abe4f197d24d04337dd2d430e115e8242c96d725ce75a64",
+      "first_R": 62,
+      "veto_flat": 7,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 124,
+        "removed": 6,
+        "added": 0,
+        "avoided_stops": 3,
+        "foregone_targets": 2,
+        "removed_net": -4.3,
+        "added_net": 0
+      }
+    },
+    "eval_room_research_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 10044.299999999694,
+        "net_return": 44.29999999969368,
+        "return_pct": 0.44299999999693684,
+        "realized_pnl": 44.29999999969368,
+        "max_drawdown": 1536.6500000000597,
+        "max_drawdown_pct": 13.268773287166358,
+        "trade_count": 109,
+        "win_rate": 19.26605504587156,
+        "profit_factor": 1.006863960334637,
+        "profit_factor_state": "defined",
+        "costs": 76.29999999999998,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 116,
+      "reviews": 678,
+      "exits": {
+        "breakeven": 38,
+        "stop": 50,
+        "target": 21
+      },
+      "vetoes": {},
+      "expectancy": 0.4064220183458136,
+      "ledger": "2fbc77483aa5a0c3303dc32ecf3f34000713beeb47a6c5166574d3c0411f9489",
+      "first_R": 59,
+      "veto_flat": 26,
+      "veto_occupied": 3,
+      "difference": {
+        "shared": 106,
+        "removed": 24,
+        "added": 3,
+        "avoided_stops": 16,
+        "foregone_targets": 2,
+        "removed_net": -1555.8,
+        "added_net": -105.4
+      }
+    },
+    "eval_current_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 9134.399999999983,
+        "net_return": -865.6000000000167,
+        "return_pct": -8.656000000000168,
+        "realized_pnl": -865.6000000000167,
+        "max_drawdown": 2039.700000000008,
+        "max_drawdown_pct": 18.253819099524883,
+        "trade_count": 130,
+        "win_rate": 17.692307692307693,
+        "profit_factor": 0.8855737834943871,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 140,
+      "reviews": 772,
+      "exits": {
+        "breakeven": 45,
+        "stop": 62,
+        "target": 23
+      },
+      "vetoes": {},
+      "expectancy": -6.658461538461667,
+      "ledger": "ae45e8f3257c29b7361a873cbdf76542bb3f5aff7ceaae7446f325bf316fc43f",
+      "first_R": 68,
+      "veto_flat": 0,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 130,
+        "removed": 0,
+        "added": 0,
+        "avoided_stops": 0,
+        "foregone_targets": 0,
+        "removed_net": 0,
+        "added_net": 0
+      }
+    },
+    "eval_efficiency_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 10692.399999999998,
+        "net_return": 692.3999999999978,
+        "return_pct": 6.923999999999979,
+        "realized_pnl": 692.3999999999978,
+        "max_drawdown": 1180.3999999999978,
+        "max_drawdown_pct": 9.942052422343494,
+        "trade_count": 84,
+        "win_rate": 21.428571428571427,
+        "profit_factor": 1.1448959946427826,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 90,
+      "reviews": 512,
+      "exits": {
+        "breakeven": 27,
+        "stop": 39,
+        "target": 18
+      },
+      "vetoes": {},
+      "expectancy": 8.242857142857117,
+      "ledger": "8ee0a00e921365ac08a9ca70dc276457da167d0e1adc9344b97b46acf6922e9a",
+      "first_R": 45,
+      "veto_flat": 59,
+      "veto_occupied": 3,
+      "difference": {
+        "shared": 81,
+        "removed": 49,
+        "added": 3,
+        "avoided_stops": 25,
+        "foregone_targets": 5,
+        "removed_net": -1727.0,
+        "added_net": -169.0
+      }
+    },
+    "eval_alignment_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8818.199999999972,
+        "net_return": -1181.8000000000284,
+        "return_pct": -11.818000000000284,
+        "realized_pnl": -1181.8000000000284,
+        "max_drawdown": 1956.2000000000044,
+        "max_drawdown_pct": 18.155999405999488,
+        "trade_count": 103,
+        "win_rate": 14.563106796116504,
+        "profit_factor": 0.8089124599812408,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 112,
+      "reviews": 584,
+      "exits": {
+        "breakeven": 38,
+        "stop": 50,
+        "target": 15
+      },
+      "vetoes": {},
+      "expectancy": -11.473786407767266,
+      "ledger": "60c62b0164103d1113c81df401644131da8e6543496c6033553a4e04649a1483",
+      "first_R": 53,
+      "veto_flat": 31,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 102,
+        "removed": 28,
+        "added": 1,
+        "avoided_stops": 13,
+        "foregone_targets": 8,
+        "removed_net": 237.2,
+        "added_net": -79.0
+      }
+    },
+    "eval_shock_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 9632.299999999988,
+        "net_return": -367.70000000001164,
+        "return_pct": -3.6770000000001164,
+        "realized_pnl": -367.70000000001164,
+        "max_drawdown": 1538.8000000000102,
+        "max_drawdown_pct": 13.774829694479598,
+        "trade_count": 127,
+        "win_rate": 18.11023622047244,
+        "profit_factor": 0.9479679628686241,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 137,
+      "reviews": 757,
+      "exits": {
+        "breakeven": 44,
+        "stop": 60,
+        "target": 23
+      },
+      "vetoes": {},
+      "expectancy": -2.8952755905512726,
+      "ledger": "1e7f386a8eba50f37efb2d11bd2ce26f40cd62fa3434030e814208a564d64196",
+      "first_R": 67,
+      "veto_flat": 4,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 126,
+        "removed": 4,
+        "added": 1,
+        "avoided_stops": 3,
+        "foregone_targets": 0,
+        "removed_net": -631.6,
+        "added_net": -133.7
+      }
+    },
+    "eval_stretch_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 7766.099999999994,
+        "net_return": -2233.900000000006,
+        "return_pct": -22.33900000000006,
+        "realized_pnl": -2233.900000000006,
+        "max_drawdown": 2425.6000000000067,
+        "max_drawdown_pct": 23.79975862711821,
+        "trade_count": 96,
+        "win_rate": 13.541666666666666,
+        "profit_factor": 0.6018571326727018,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 105,
+      "reviews": 479,
+      "exits": {
+        "breakeven": 34,
+        "stop": 49,
+        "target": 13
+      },
+      "vetoes": {},
+      "expectancy": -23.26979166666673,
+      "ledger": "111b9ef3a72b5f5f8bb1d385ba84db77ea03f1527ea30b3ecfd35dd9e293dcd3",
+      "first_R": 47,
+      "veto_flat": 44,
+      "veto_occupied": 5,
+      "difference": {
+        "shared": 91,
+        "removed": 39,
+        "added": 5,
+        "avoided_stops": 14,
+        "foregone_targets": 12,
+        "removed_net": 1719.4,
+        "added_net": 351.1
+      }
+    },
+    "eval_activity_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 9133.399999999987,
+        "net_return": -866.6000000000131,
+        "return_pct": -8.66600000000013,
+        "realized_pnl": -866.6000000000131,
+        "max_drawdown": 2039.700000000008,
+        "max_drawdown_pct": 18.255452828668936,
+        "trade_count": 124,
+        "win_rate": 16.93548387096774,
+        "profit_factor": 0.8820807990094018,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 133,
+      "reviews": 761,
+      "exits": {
+        "breakeven": 44,
+        "stop": 59,
+        "target": 21
+      },
+      "vetoes": {},
+      "expectancy": -6.98870967741946,
+      "ledger": "2e639574dc340573023fbc8f09bb21e83da89a7d1c71094f4a4d65db9c94ce69",
+      "first_R": 65,
+      "veto_flat": 7,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 124,
+        "removed": 6,
+        "added": 0,
+        "avoided_stops": 3,
+        "foregone_targets": 2,
+        "removed_net": 1.0,
+        "added_net": 0
+      }
+    },
+    "eval_room_research_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 10553.700000000004,
+        "net_return": 553.7000000000044,
+        "return_pct": 5.537000000000044,
+        "realized_pnl": 553.7000000000044,
+        "max_drawdown": 1507.0999999999985,
+        "max_drawdown_pct": 12.49585433802068,
+        "trade_count": 109,
+        "win_rate": 19.26605504587156,
+        "profit_factor": 1.092991619501873,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 117,
+      "reviews": 665,
+      "exits": {
+        "breakeven": 41,
+        "stop": 47,
+        "target": 21
+      },
+      "vetoes": {},
+      "expectancy": 5.079816513761508,
+      "ledger": "4acf334c6fc607407abd7d87cee1c4376be0114b69dc941b7cd65362671cbf50",
+      "first_R": 62,
+      "veto_flat": 26,
+      "veto_occupied": 3,
+      "difference": {
+        "shared": 106,
+        "removed": 24,
+        "added": 3,
+        "avoided_stops": 16,
+        "foregone_targets": 2,
+        "removed_net": -1524.6,
+        "added_net": -105.3
+      }
+    },
+    "eval_current_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8110.29999999968,
+        "net_return": -1889.70000000032,
+        "return_pct": -18.8970000000032,
+        "realized_pnl": -1889.70000000032,
+        "max_drawdown": 2903.200000000261,
+        "max_drawdown_pct": 26.641583885845286,
+        "trade_count": 120,
+        "win_rate": 24.166666666666668,
+        "profit_factor": 0.8206213750747325,
+        "profit_factor_state": "defined",
+        "costs": 83.99999999999986,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 129,
+      "reviews": 1071,
+      "exits": {
+        "target": 29,
+        "stop": 91
+      },
+      "vetoes": {},
+      "expectancy": -15.747500000002667,
+      "ledger": "18d42272aa69513554f6342555efde18225b4e74e974a92878b74938d168a27b",
+      "first_R": null,
+      "veto_flat": 0,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 120,
+        "removed": 0,
+        "added": 0,
+        "avoided_stops": 0,
+        "foregone_targets": 0,
+        "removed_net": 0,
+        "added_net": 0
+      }
+    },
+    "eval_efficiency_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 9209.499999999778,
+        "net_return": -790.5000000002219,
+        "return_pct": -7.905000000002219,
+        "realized_pnl": -790.5000000002219,
+        "max_drawdown": 2313.4500000001826,
+        "max_drawdown_pct": 20.076890032502014,
+        "trade_count": 82,
+        "win_rate": 25.609756097560975,
+        "profit_factor": 0.88854423686991,
+        "profit_factor_state": "defined",
+        "costs": 57.400000000000155,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 88,
+      "reviews": 646,
+      "exits": {
+        "target": 21,
+        "stop": 61
+      },
+      "vetoes": {},
+      "expectancy": -9.64024390244173,
+      "ledger": "83de6d57159437196aef2b6406098b3e5dc98d9be6052b0cb150adc6c880cbd1",
+      "first_R": null,
+      "veto_flat": 54,
+      "veto_occupied": 8,
+      "difference": {
+        "shared": 76,
+        "removed": 44,
+        "added": 6,
+        "avoided_stops": 35,
+        "foregone_targets": 9,
+        "removed_net": -1437.7,
+        "added_net": -338.5
+      }
+    },
+    "eval_alignment_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 7928.699999999726,
+        "net_return": -2071.300000000274,
+        "return_pct": -20.71300000000274,
+        "realized_pnl": -2071.300000000274,
+        "max_drawdown": 3064.1000000002314,
+        "max_drawdown_pct": 28.1716169189701,
+        "trade_count": 96,
+        "win_rate": 21.875,
+        "profit_factor": 0.7592911098198527,
+        "profit_factor_state": "defined",
+        "costs": 67.20000000000013,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 104,
+      "reviews": 796,
+      "exits": {
+        "target": 21,
+        "stop": 75
+      },
+      "vetoes": {},
+      "expectancy": -21.57604166666952,
+      "ledger": "284181072d338dcb46deea4aa414a1002c85d1a9c1af1dc66144c946f97a2ad0",
+      "first_R": null,
+      "veto_flat": 31,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 95,
+        "removed": 25,
+        "added": 1,
+        "avoided_stops": 17,
+        "foregone_targets": 8,
+        "removed_net": 101.4,
+        "added_net": -80.2
+      }
+    },
+    "eval_shock_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8831.199999999697,
+        "net_return": -1168.800000000303,
+        "return_pct": -11.688000000003031,
+        "realized_pnl": -1168.800000000303,
+        "max_drawdown": 2182.300000000243,
+        "max_drawdown_pct": 20.02615338732482,
+        "trade_count": 117,
+        "win_rate": 24.786324786324787,
+        "profit_factor": 0.880902402738978,
+        "profit_factor_state": "defined",
+        "costs": 81.89999999999989,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 127,
+      "reviews": 1046,
+      "exits": {
+        "target": 29,
+        "stop": 88
+      },
+      "vetoes": {},
+      "expectancy": -9.98974358974618,
+      "ledger": "d9c89fcef3bb47b4be2d1eb8a858436162cb95de2062f8f747e252a3fa275061",
+      "first_R": null,
+      "veto_flat": 4,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 116,
+        "removed": 4,
+        "added": 1,
+        "avoided_stops": 4,
+        "foregone_targets": 0,
+        "removed_net": -856.0,
+        "added_net": -135.1
+      }
+    },
+    "eval_stretch_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8286.899999999752,
+        "net_return": -1713.1000000002477,
+        "return_pct": -17.131000000002476,
+        "realized_pnl": -1713.1000000002477,
+        "max_drawdown": 2637.200000000219,
+        "max_drawdown_pct": 25.355132414517946,
+        "trade_count": 87,
+        "win_rate": 22.988505747126435,
+        "profit_factor": 0.7608971764344411,
+        "profit_factor_state": "defined",
+        "costs": 60.90000000000017,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 96,
+      "reviews": 735,
+      "exits": {
+        "target": 20,
+        "stop": 67
+      },
+      "vetoes": {},
+      "expectancy": -19.690804597704,
+      "ledger": "1c77f2f6430d9662481633ad185e2eca5b554017bd521f75d4aeca3e9cb57373",
+      "first_R": null,
+      "veto_flat": 45,
+      "veto_occupied": 4,
+      "difference": {
+        "shared": 81,
+        "removed": 39,
+        "added": 6,
+        "avoided_stops": 27,
+        "foregone_targets": 12,
+        "removed_net": 149.0,
+        "added_net": 325.6
+      }
+    },
+    "eval_activity_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8172.699999999691,
+        "net_return": -1827.3000000003094,
+        "return_pct": -18.273000000003094,
+        "realized_pnl": -1827.3000000003094,
+        "max_drawdown": 2840.8000000002494,
+        "max_drawdown_pct": 26.068962352889613,
+        "trade_count": 114,
+        "win_rate": 23.684210526315788,
+        "profit_factor": 0.8217424811479764,
+        "profit_factor_state": "defined",
+        "costs": 79.79999999999993,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 122,
+      "reviews": 1059,
+      "exits": {
+        "target": 27,
+        "stop": 87
+      },
+      "vetoes": {},
+      "expectancy": -16.02894736842377,
+      "ledger": "55de9773bb9b124b69b21f6705bf220cd1282c57cd510dcc123642b5add6f828",
+      "first_R": null,
+      "veto_flat": 7,
+      "veto_occupied": 0,
+      "difference": {
+        "shared": 114,
+        "removed": 6,
+        "added": 0,
+        "avoided_stops": 4,
+        "foregone_targets": 2,
+        "removed_net": -62.4,
+        "added_net": 0
+      }
+    },
+    "eval_room_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 9620.09999999972,
+        "net_return": -379.90000000027976,
+        "return_pct": -3.7990000000027973,
+        "realized_pnl": -379.90000000027976,
+        "max_drawdown": 1898.4000000000524,
+        "max_drawdown_pct": 16.649345523910537,
+        "trade_count": 101,
+        "win_rate": 25.742574257425744,
+        "profit_factor": 0.9561356918529215,
+        "profit_factor_state": "defined",
+        "costs": 70.70000000000007,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "plans": 108,
+      "reviews": 952,
+      "exits": {
+        "target": 26,
+        "stop": 75
+      },
+      "vetoes": {},
+      "expectancy": -3.7613861386166314,
+      "ledger": "2cc1553826c56765b8af054b64c919109cad0fc272ce8ce1a2b0786aa950f182",
+      "first_R": null,
+      "veto_flat": 25,
+      "veto_occupied": 4,
+      "difference": {
+        "shared": 97,
+        "removed": 23,
+        "added": 4,
+        "avoided_stops": 20,
+        "foregone_targets": 3,
+        "removed_net": -1793.3,
+        "added_net": -283.5
+      }
+    }
+  },
+  "settings": [
+    {
+      "model": "tick",
+      "initial_cash": 10000,
+      "volume": 0.1,
+      "currency_conversion": 1,
+      "commission": 3.5,
+      "slippage_points": 5,
+      "swap_per_lot_per_day": 0,
+      "spread_points": null
+    },
+    {
+      "model": "tick",
+      "initial_cash": 10000,
+      "volume": 0.1,
+      "currency_conversion": 1,
+      "commission": 0,
+      "slippage_points": 0,
+      "swap_per_lot_per_day": 0,
+      "spread_points": null
+    }
+  ],
+  "instrument": {
+    "point": 0.01,
+    "contract_size": 100,
+    "volume_min": 0.01,
+    "volume_step": 0.01
+  },
+  "parameters": {
+    "combined": true,
+    "entry_version": "V3",
+    "strength": 3,
+    "depth": 0.705,
+    "entryOffsetAtr": 0.1,
+    "rr": 3.0,
+    "bufferAtr": 0.2,
+    "minRiskAtr": 0.5,
+    "maxRiskAtr": 4.0,
+    "breakeven": true,
+    "expiryBars": 12,
+    "luxLookback": 8,
+    "minRewardRisk": 1.5,
+    "estimatedCost": 0.3,
+    "targetBufferAtr": 0.05
+  },
+  "selection": {
+    "scores": {
+      "current": {
+        "count": 329,
+        "net": 5556.899999999036,
+        "expectancy": 16.89027355622807,
+        "rate": 0.48936170212765956,
+        "drawdown": 24.275919165409068
+      },
+      "efficiency": {
+        "count": 214,
+        "net": 2381.5999999993746,
+        "expectancy": 11.1289719626139,
+        "rate": 0.4766355140186916,
+        "drawdown": 23.90905224724463
+      },
+      "alignment": {
+        "count": 274,
+        "net": 6411.599999999211,
+        "expectancy": 23.39999999999712,
+        "rate": 0.4854014598540146,
+        "drawdown": 19.50121614661734
+      },
+      "shock": {
+        "count": 317,
+        "net": 3344.8999999990374,
+        "expectancy": 10.551735015769834,
+        "rate": 0.47318611987381703,
+        "drawdown": 19.54946351328685
+      },
+      "stretch": {
+        "count": 244,
+        "net": 232.1999999992786,
+        "expectancy": 0.9516393442593385,
+        "rate": 0.4672131147540984,
+        "drawdown": 19.178473084224276
+      },
+      "activity": {
+        "count": 324,
+        "net": 5844.099999999044,
+        "expectancy": 18.037345679009395,
+        "rate": 0.49382716049382713,
+        "drawdown": 22.54173620866675
+      },
+      "room": {
+        "count": 278,
+        "net": 6766.199999999171,
+        "expectancy": 24.33884892086033,
+        "rate": 0.49280575539568344,
+        "drawdown": 23.45111595401045
+      }
+    },
+    "qualified": [
+      "activity"
+    ],
+    "selected": "activity"
+  },
+  "history_sha256": "97f3c048b82f142342e101fce7f0201b8e3e5e0d9f5bd9cdc5686fbe38c8da01",
+  "coverage": {
+    "ticks": 141088202,
+    "bars": 21909,
+    "extra_intervals": 16
+  },
+  "decisions_sha256": "858f3da49b3c45047d68e3cb49d5adf796f6a0b318e067b67ee8a155d1eabf2f"
+}

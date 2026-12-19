@@ -1,0 +1,669 @@
+{
+  "sma": {
+    "source_hash": "edd5b9cb6aaeda07f2ecdc53dc9a8c899cccf27e8ac07752125e7ce3414f5bc4",
+    "manifest": {
+      "title": "Simple Moving Average",
+      "kind": "indicator",
+      "sdk_version": 1,
+      "overlay": true,
+      "warmup_bars": 0,
+      "parameters": {
+        "length": {
+          "default": 20,
+          "type": "integer",
+          "min": 2,
+          "max": 500
+        }
+      },
+      "dependencies": {},
+      "inputs": [
+        "bars"
+      ],
+      "outputs": [
+        "sma"
+      ],
+      "events": [
+        "on_bar"
+      ]
+    }
+  },
+  "ema": {
+    "source_hash": "a3827ec9164ef3c49a9688a736faaadf4feb7a3687c173f10811a07677130785",
+    "manifest": {
+      "title": "Exponential Moving Average",
+      "kind": "indicator",
+      "sdk_version": 1,
+      "overlay": true,
+      "warmup_bars": 0,
+      "parameters": {
+        "length": {
+          "default": 20,
+          "type": "integer",
+          "min": 2,
+          "max": 500
+        }
+      },
+      "dependencies": {},
+      "inputs": [
+        "bars"
+      ],
+      "outputs": [
+        "ema"
+      ],
+      "events": [
+        "on_bar"
+      ]
+    }
+  },
+  "rsi": {
+    "source_hash": "980ffec481113cc1acee3a941a3919903c334c5d399b364e6137a79e10d150b7",
+    "manifest": {
+      "title": "Relative Strength Index",
+      "kind": "indicator",
+      "sdk_version": 1,
+      "overlay": false,
+      "warmup_bars": 0,
+      "parameters": {
+        "length": {
+          "default": 14,
+          "type": "integer",
+          "min": 2,
+          "max": 500
+        }
+      },
+      "dependencies": {},
+      "inputs": [
+        "bars"
+      ],
+      "outputs": [
+        "rsi"
+      ],
+      "events": [
+        "on_bar"
+      ]
+    }
+  },
+  "macd": {
+    "source_hash": "8e530fd5ba7631c0bfbeeee48edaa1a5a54a3dc629273d2adc0450945e0d1622",
+    "manifest": {
+      "title": "MACD",
+      "kind": "indicator",
+      "sdk_version": 1,
+      "overlay": false,
+      "warmup_bars": 0,
+      "parameters": {
+        "fast": {
+          "default": 12,
+          "type": "integer",
+          "min": 2,
+          "max": 100
+        },
+        "slow": {
+          "default": 26,
+          "type": "integer",
+          "min": 3,
+          "max": 200
+        },
+        "signal": {
+          "default": 9,
+          "type": "integer",
+          "min": 2,
+          "max": 80
+        }
+      },
+      "dependencies": {},
+      "inputs": [
+        "bars"
+      ],
+      "outputs": [
+        "macd",
+        "signal",
+        "difference"
+      ],
+      "events": [
+        "on_bar"
+      ]
+    }
+  },
+  "ema-cross": {
+    "source_hash": "28e9e1bd3eca58bb865f200670fa2543f6583e395b69176bc0dc0074bdfc4dcd",
+    "manifest": {
+      "title": "EMA Crossover",
+      "kind": "strategy",
+      "sdk_version": 1,
+      "overlay": true,
+      "warmup_bars": 120,
+      "parameters": {
+        "fast": {
+          "default": 9,
+          "type": "integer",
+          "min": 2,
+          "max": 60
+        },
+        "slow": {
+          "default": 21,
+          "type": "integer",
+          "min": 3,
+          "max": 120
+        }
+      },
+      "dependencies": {},
+      "inputs": [
+        "bars"
+      ],
+      "outputs": [
+        "fast_ema",
+        "slow_ema"
+      ],
+      "events": [
+        "on_bar"
+      ]
+    }
+  },
+  "pa-signals": {
+    "source_hash": "c17412ae4212d30589f8cd8e13723094cea84df535c2202f4f871148eb74e9a7",
+    "manifest": {
+      "title": "Price Action Signals",
+      "kind": "indicator",
+      "sdk_version": 1,
+      "overlay": true,
+      "warmup_bars": 62,
+      "parameters": {
+        "strength": {
+          "default": 3,
+          "type": "integer",
+          "min": 1,
+          "max": 30,
+          "title": "Pivot confirmation bars"
+        },
+        "depth": {
+          "default": 0.705,
+          "type": "number",
+          "min": 0.3,
+          "max": 0.9,
+          "title": "Limit entry retracement"
+        },
+        "rr": {
+          "default": 3.0,
+          "type": "number",
+          "min": 1.0,
+          "max": 10.0,
+          "title": "Final target (R multiple)"
+        },
+        "bufferAtr": {
+          "default": 0.2,
+          "type": "number",
+          "min": 0.0,
+          "max": 3.0,
+          "title": "Stop buffer beyond leg origin (ATR)"
+        },
+        "minRiskAtr": {
+          "default": 0.5,
+          "type": "number",
+          "min": 0.1,
+          "max": 5.0,
+          "title": "Minimum stop distance (ATR)"
+        },
+        "maxRiskAtr": {
+          "default": 4.0,
+          "type": "number",
+          "min": 0.5,
+          "max": 20.0,
+          "title": "Maximum stop distance (ATR)"
+        },
+        "breakeven": {
+          "default": true,
+          "type": "boolean",
+          "title": "Move stop to entry after TP1"
+        }
+      },
+      "dependencies": {},
+      "inputs": [
+        "bars"
+      ],
+      "outputs": [
+        "pending_entry",
+        "pending_stop",
+        "pending_target",
+        "entry",
+        "stop",
+        "target1",
+        "target2",
+        "buy_limit_armed",
+        "sell_limit_armed",
+        "long_signal",
+        "short_signal"
+      ],
+      "events": [
+        "on_bar"
+      ]
+    }
+  },
+  "markov-trend-channel": {
+    "source_hash": "4b0a65a5ad27708dfac6c573a8e334e04f5114b89714dc9ad87044df561b8561",
+    "manifest": {
+      "title": "Markov Trend Channel",
+      "kind": "indicator",
+      "sdk_version": 1,
+      "overlay": true,
+      "warmup_bars": 1505,
+      "parameters": {
+        "pivot_strength": {
+          "default": 2,
+          "type": "integer",
+          "min": 1,
+          "max": 6
+        },
+        "equal_ticks": {
+          "default": 1,
+          "type": "integer",
+          "min": 0,
+          "max": 100
+        },
+        "markov_window": {
+          "default": 120,
+          "type": "integer",
+          "min": 8,
+          "max": 500
+        },
+        "markov_min_row": {
+          "default": 20,
+          "type": "integer",
+          "min": 1,
+          "max": 500
+        },
+        "markov_threshold": {
+          "default": 0.55,
+          "type": "number",
+          "min": 0.5,
+          "max": 1.0
+        },
+        "markov_filter": {
+          "default": true,
+          "type": "boolean",
+          "title": "Apply Markov filter"
+        },
+        "slope_tolerance": {
+          "default": 0.35,
+          "type": "number",
+          "min": 0,
+          "max": 1
+        },
+        "width_tolerance": {
+          "default": 0.25,
+          "type": "number",
+          "min": 0,
+          "max": 1
+        },
+        "zone_fraction": {
+          "default": 0.25,
+          "type": "number",
+          "min": 0.05,
+          "max": 0.5
+        },
+        "pattern": {
+          "default": "double",
+          "type": "choice",
+          "choices": [
+            "double",
+            "flag",
+            "triangle",
+            "rectangle",
+            "head_shoulders"
+          ],
+          "title": "Pattern"
+        },
+        "entry": {
+          "default": "breakout",
+          "type": "choice",
+          "choices": [
+            "zone",
+            "confirmation",
+            "breakout",
+            "retest"
+          ],
+          "title": "Entry method"
+        },
+        "confirmation": {
+          "default": "prior_bar",
+          "type": "choice",
+          "choices": [
+            "prior_bar",
+            "swing",
+            "pattern_level",
+            "engulfing",
+            "pin_bar"
+          ],
+          "title": "Confirmation candle"
+        },
+        "microchannel": {
+          "default": "observe",
+          "type": "choice",
+          "choices": [
+            "observe",
+            "require"
+          ],
+          "title": "Microchannel"
+        },
+        "setup_bars": {
+          "default": 24,
+          "type": "integer",
+          "min": 5,
+          "max": 72
+        },
+        "break_ticks": {
+          "default": 1,
+          "type": "integer",
+          "min": 0,
+          "max": 100
+        },
+        "stop": {
+          "default": "formation",
+          "type": "choice",
+          "choices": [
+            "formation",
+            "last_pivot"
+          ],
+          "title": "Stop placement"
+        },
+        "stop_ticks": {
+          "default": 2,
+          "type": "integer",
+          "min": 0,
+          "max": 100
+        },
+        "target": {
+          "default": "risk",
+          "type": "choice",
+          "choices": [
+            "risk",
+            "swing",
+            "channel",
+            "consolidation",
+            "measured"
+          ],
+          "title": "Target"
+        },
+        "reward_risk": {
+          "default": 1.5,
+          "type": "number",
+          "min": 0.1,
+          "max": 10
+        },
+        "order": {
+          "default": "market",
+          "type": "choice",
+          "choices": [
+            "market",
+            "stop",
+            "limit",
+            "stop_limit"
+          ],
+          "title": "Order type"
+        },
+        "management": {
+          "default": "fixed",
+          "type": "choice",
+          "choices": [
+            "fixed",
+            "partial",
+            "trail",
+            "partial_trail"
+          ],
+          "title": "Trade management"
+        },
+        "risk_cash": {
+          "default": 100,
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000
+        },
+        "commission": {
+          "default": 0,
+          "type": "number",
+          "min": 0,
+          "max": 1000
+        },
+        "slippage_ticks": {
+          "default": 0,
+          "type": "integer",
+          "min": 0,
+          "max": 100
+        }
+      },
+      "dependencies": {},
+      "inputs": [
+        "bars",
+        "market"
+      ],
+      "outputs": [
+        "channel_upper",
+        "channel_lower",
+        "p_bullish",
+        "baseline_bullish",
+        "trigger",
+        "stop",
+        "target",
+        "research_records"
+      ],
+      "events": [
+        "on_bar"
+      ]
+    }
+  },
+  "markov-zones": {
+    "source_hash": "b6174ca87d3320fb084668da809f78d09a694afc150cabdd57314c75be557c87",
+    "manifest": {
+      "title": "Markov Support & Resistance",
+      "kind": "indicator",
+      "sdk_version": 1,
+      "overlay": true,
+      "warmup_bars": 900,
+      "parameters": {
+        "pivot_strength": {
+          "default": 3,
+          "type": "integer",
+          "min": 1,
+          "max": 12,
+          "title": "Pivot confirmation bars"
+        },
+        "zone_atr": {
+          "default": 0.3,
+          "type": "number",
+          "min": 0.05,
+          "max": 2.0,
+          "title": "Zone half-width (ATR)"
+        },
+        "bounce_atr": {
+          "default": 0.6,
+          "type": "number",
+          "min": 0.05,
+          "max": 5.0,
+          "title": "Bounce distance (ATR)"
+        },
+        "break_atr": {
+          "default": 0.15,
+          "type": "number",
+          "min": 0.01,
+          "max": 3.0,
+          "title": "Break buffer (ATR)"
+        },
+        "horizon": {
+          "default": 6,
+          "type": "integer",
+          "min": 1,
+          "max": 24,
+          "title": "Outcome horizon (bars)"
+        },
+        "min_samples": {
+          "default": 8,
+          "type": "integer",
+          "min": 1,
+          "max": 100,
+          "title": "Minimum historical samples"
+        },
+        "lifetime": {
+          "default": 350,
+          "type": "integer",
+          "min": 20,
+          "max": 1500,
+          "title": "Zone lifetime (bars)"
+        },
+        "zones_per_side": {
+          "default": 2,
+          "type": "integer",
+          "min": 1,
+          "max": 3,
+          "title": "Visible zones per side"
+        }
+      },
+      "dependencies": {},
+      "inputs": [
+        "bars",
+        "market"
+      ],
+      "outputs": [
+        "support_resistance_zones"
+      ],
+      "events": [
+        "on_bar"
+      ]
+    }
+  },
+  "xauusd-m15-strategy": {
+    "source_hash": "2a3be4046e63014eaaeff09ed5fc8e6e4c64c0406685a249e47905bdc77c9cb3",
+    "manifest": {
+      "title": "XAUUSD M15 Price Action Confluence",
+      "kind": "strategy",
+      "sdk_version": 1,
+      "overlay": true,
+      "warmup_bars": 600,
+      "parameters": {
+        "combined": {
+          "default": true,
+          "type": "boolean",
+          "title": "Require a confirmed trend pullback"
+        },
+        "entry_version": {
+          "default": "V3",
+          "type": "choice",
+          "choices": [
+            "V3",
+            "V4"
+          ],
+          "title": "Combined entry version"
+        },
+        "strength": {
+          "default": 3,
+          "type": "integer",
+          "min": 1,
+          "max": 30,
+          "title": "Price Action pivot confirmation bars"
+        },
+        "depth": {
+          "default": 0.705,
+          "type": "number",
+          "min": 0.3,
+          "max": 0.9,
+          "title": "Preferred retest depth"
+        },
+        "entryOffsetAtr": {
+          "default": 0.1,
+          "type": "number",
+          "min": 0.05,
+          "max": 0.5,
+          "title": "Pullback limit from recovery close (ATR)"
+        },
+        "rr": {
+          "default": 3.0,
+          "type": "number",
+          "min": 1.0,
+          "max": 10.0,
+          "title": "Final target (R multiple)"
+        },
+        "bufferAtr": {
+          "default": 0.2,
+          "type": "number",
+          "min": 0.0,
+          "max": 3.0,
+          "title": "Stop buffer beyond swing (ATR)"
+        },
+        "minRiskAtr": {
+          "default": 0.5,
+          "type": "number",
+          "min": 0.1,
+          "max": 5.0,
+          "title": "Minimum stop distance (ATR)"
+        },
+        "maxRiskAtr": {
+          "default": 4.0,
+          "type": "number",
+          "min": 0.5,
+          "max": 20.0,
+          "title": "Maximum stop distance (ATR)"
+        },
+        "breakeven": {
+          "default": true,
+          "type": "boolean",
+          "title": "Move stop to entry after 1R"
+        },
+        "expiryBars": {
+          "default": 12,
+          "type": "integer",
+          "min": 1,
+          "max": 100,
+          "title": "Unfilled setup lifetime (bars)"
+        },
+        "luxLookback": {
+          "default": 8,
+          "type": "integer",
+          "min": 0,
+          "max": 50,
+          "title": "Maximum age of LuxAlgo breakout (bars)"
+        },
+        "minRewardRisk": {
+          "default": 1.5,
+          "type": "number",
+          "min": 1.0,
+          "max": 10.0,
+          "title": "Minimum reward after costs (R)"
+        },
+        "estimatedCost": {
+          "default": 0.3,
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "title": "Estimated round-trip cost per price unit"
+        },
+        "targetBufferAtr": {
+          "default": 0.05,
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "title": "Target distance from obstacle (ATR)"
+        }
+      },
+      "dependencies": {},
+      "inputs": [
+        "bars"
+      ],
+      "outputs": [],
+      "tick_only": true,
+      "deployment": {
+        "policy": "alert",
+        "symbol": "XAUUSD",
+        "timeframe": "M15",
+        "parameters": {
+          "combined": true
+        }
+      },
+      "events": [
+        "on_bar"
+      ]
+    },
+    "upgrade_from": "9fa4602a08158317f300e189477d3fecbd2efd0b443c9cb85517b01a07239eb2",
+    "upgrade_from_v2": "4f923937e7902495bcc40292e043cf422b9721fdff9ae31cc5695d10954db2d6",
+    "upgrade_from_v3": "a0de25f8d6e2b48a4902af301acf93c00973c74afeec2bb19af4611008b9b8f9",
+    "upgrade_from_v4": "7fece15d60cb6b936b468b92d3997e64bb00cd3cafcba977e82778f7ee526578"
+  }
+}

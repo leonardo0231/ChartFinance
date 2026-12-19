@@ -1,0 +1,200 @@
+{
+  "dev_before_base": {
+    "closed": 173,
+    "first_ms_median": 33.0,
+    "first_ms_max": 180000751,
+    "late_first_quotes": 3
+  },
+  "dev_before_stress": {
+    "closed": 173,
+    "first_ms_median": 33.0,
+    "first_ms_max": 180000751,
+    "late_first_quotes": 3
+  },
+  "dev_fixed_base": {
+    "closed": 173,
+    "first_ms_median": 33.0,
+    "first_ms_max": 180000751,
+    "late_first_quotes": 3
+  },
+  "dev_fixed_stress": {
+    "closed": 173,
+    "first_ms_median": 33.0,
+    "first_ms_max": 180000751,
+    "late_first_quotes": 3,
+    "rolling_602_differences": [
+      {
+        "bar": "2026-04-01 04:45:00",
+        "expected_limit": "4691.03",
+        "status": "filled",
+        "signals": []
+      }
+    ]
+  },
+  "dev_body_base": {
+    "closed": 110,
+    "first_ms_median": 29.0,
+    "first_ms_max": 7202436,
+    "late_first_quotes": 1
+  },
+  "dev_body_stress": {
+    "closed": 110,
+    "first_ms_median": 29.0,
+    "first_ms_max": 7202436,
+    "late_first_quotes": 1
+  },
+  "dev_deadline_stress": {
+    "closed": 172,
+    "first_ms_median": 33.0,
+    "first_ms_max": 180000751,
+    "late_first_quotes": 3
+  },
+  "eval_before_base": {
+    "closed": 130,
+    "first_ms_median": 58.5,
+    "first_ms_max": 7200368,
+    "late_first_quotes": 1
+  },
+  "eval_before_stress": {
+    "closed": 130,
+    "first_ms_median": 59.0,
+    "first_ms_max": 7200368,
+    "late_first_quotes": 1
+  },
+  "eval_fixed_base": {
+    "closed": 130,
+    "first_ms_median": 58.5,
+    "first_ms_max": 7200368,
+    "late_first_quotes": 1
+  },
+  "eval_fixed_stress": {
+    "closed": 130,
+    "first_ms_median": 59.0,
+    "first_ms_max": 7200368,
+    "late_first_quotes": 1,
+    "rolling_602_differences": [
+      {
+        "bar": "2026-07-29 18:45:00",
+        "expected_limit": "4010.54",
+        "status": "filled",
+        "signals": []
+      }
+    ]
+  },
+  "eval_body_base": {
+    "closed": 97,
+    "first_ms_median": 56.0,
+    "first_ms_max": 7202792,
+    "late_first_quotes": 1
+  },
+  "eval_body_stress": {
+    "closed": 97,
+    "first_ms_median": 56.0,
+    "first_ms_max": 7202792,
+    "late_first_quotes": 1
+  },
+  "eval_deadline_stress": {
+    "closed": 129,
+    "first_ms_median": 59.0,
+    "first_ms_max": 7200368,
+    "late_first_quotes": 1
+  },
+  "exit_month_fixed_body_n_hits_net": {
+    "2026-07": [
+      [
+        19,
+        9,
+        -405.90000000000015
+      ],
+      [
+        11,
+        5,
+        -151.50000000000006
+      ]
+    ],
+    "2026-08": [
+      [
+        29,
+        13,
+        292.10000000000014
+      ],
+      [
+        23,
+        11,
+        571.7000000000002
+      ]
+    ],
+    "2026-09": [
+      [
+        22,
+        12,
+        -72.90000000000003
+      ],
+      [
+        13,
+        7,
+        -188.40000000000003
+      ]
+    ],
+    "2026-10": [
+      [
+        16,
+        8,
+        -9.299999999999969
+      ],
+      [
+        12,
+        7,
+        44.10000000000005
+      ]
+    ],
+    "2026-11": [
+      [
+        30,
+        17,
+        -314.7999999999999
+      ],
+      [
+        27,
+        14,
+        -1025.6
+      ]
+    ],
+    "2026-12": [
+      [
+        14,
+        6,
+        -895.3000000000001
+      ],
+      [
+        11,
+        5,
+        -678.6
+      ]
+    ]
+  },
+  "body_minus_fixed_95pct_hit_fraction_usd": {
+    "1": [
+      [
+        -0.023921568627450984,
+        -19.08074306645735
+      ],
+      [
+        0.04173913043478261,
+        11.097129843840374
+      ]
+    ],
+    "2": [
+      [
+        -0.014336313037611736,
+        -17.693192731992212
+      ],
+      [
+        0.023190621814475065,
+        11.823489010989013
+      ]
+    ]
+  },
+  "checked": 1927,
+  "script_hash": "7404ba382e01d11423f08bee66f04973fc674b5a37a196480443a6e994364c3d"
+}

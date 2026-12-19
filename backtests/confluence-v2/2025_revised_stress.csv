@@ -1,0 +1,2 @@
+bar,entry_time,exit_time,side,limit,fill,sl,tp1,tp,exit,outcome,net_usd,reason
+2025-07-07 13:30:00,2025-07-07 14:09:18,2025-07-07 15:21:38,sell,3306.77,3306.8199999999997,3311.5890921285163,3302.050907871483,3292.51272361445,3306.9900000000002,breakeven,-2.4,Arm limit | Price Action BOS | Swing retest 3305.66–3306.77 | setup 2025-07-07 13:30 UTC

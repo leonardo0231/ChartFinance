@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "task": "Describe closed-bar Smart Zones plot outputs",
+  "input_manifest_sha256": "32239dff1cdbb860fd26d4fe9146fbd0de5fd12e5a7ef8e551e628f1ed171b7e",
+  "readiness": "Closed-bar offline replay, rule-generated labels. No historical alert receipt or human review.",
+  "selection": "08:00 or 16:00 UTC on eligible XAUUSD M15 decision bars with confirmed native H1 context",
+  "replay_contract": "Per-anchor prefix, latest 600 M15 bars, up to 600 completed H1 bars, saved attachment defaults",
+  "source_sha256": {
+    "XAUUSD Pro v3.0 - Smart Zones.pine": "b69bf177bf85297255cbda6b704557d2094f1e121ad685bd2aafcb595cebe33e",
+    "smart-zones-signals.mjs": "3b57dce1798999ea34dd308522c88d21491f94ed55a10ffdaf3a8f4f1e6ded4a",
+    "pine-sources.mjs": "f358437d98a9f7309c508623ab9fda406cbf8bafcc208edd519df7310863e603",
+    "pinets.min.es.js": "bbfe5ede2c9bb8d4552145f1ce93cb7d79cdb6e49d8f311f899f568d191aec20",
+    "smart_zones_replay.mjs": "a0ea2fb09757660d474a2ccf9dbce772ffb053cad9b1dce678986aef2c6eb3e1",
+    "prepare_smart_zones.py": "185d1486de83d63d823dd41f924cbcb9f0b34ef3ca0cf9712a14b9b16601be09"
+  },
+  "complete_prefix_replays": 28,
+  "production_alert_parity_tested_anchors": 1,
+  "production_alert_parity_sample_signal_count": 0,
+  "pine_ts": "0.13.1",
+  "coverage": {
+    "scheduled_closed_candidates": 28
+  },
+  "replay_failures": [],
+  "alert_count": 0,
+  "splits": {
+    "train": {
+      "rows": 18,
+      "first_decision_utc": "2026-11-16T08:00:00Z",
+      "last_decision_utc": "2026-11-26T16:00:00Z"
+    },
+    "validation": {
+      "rows": 4,
+      "first_decision_utc": "2026-11-27T08:00:00Z",
+      "last_decision_utc": "2026-11-30T16:00:00Z"
+    },
+    "test": {
+      "rows": 6,
+      "first_decision_utc": "2026-12-01T08:00:00Z",
+      "last_decision_utc": "2026-12-03T16:00:00Z"
+    }
+  },
+  "artifact_sha256": {
+    "indicator_alerts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "observations.jsonl": "649f28a55e5ca1015a88b9cd0422c9c257c8ae663211726209af114dc68858f0",
+    "test.jsonl": "397d09f17ae72faaa7391a2012da71a631bade13edf5b7341e45bc1ccbfe08fa",
+    "train.jsonl": "41f097c53fcf301754ed68cdc741471256112aa72aa21d0af4e22b5961765f3b",
+    "validation.jsonl": "ca05e53cfc03ce93ba2ef5e68381d91c69234ee2f7d1e05771ff1b09b8f368f4"
+  }
+}

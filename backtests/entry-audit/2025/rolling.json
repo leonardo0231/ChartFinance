@@ -1,0 +1,37 @@
+{
+  "source_sha256": "2a3be4046e63014eaaeff09ed5fc8e6e4c64c0406685a249e47905bdc77c9cb3",
+  "no_portfolio": true,
+  "cases": [
+    {
+      "bar": "2025-06-24 16:30:00",
+      "paths": {
+        "continuous": [
+          {
+            "bar": "2025-06-24 16:30:00",
+            "side": "sell",
+            "limit": 3299.58
+          }
+        ],
+        "rolling": [
+          {
+            "bar": "2025-06-24 16:15:00",
+            "side": "sell",
+            "limit": 3311.14
+          },
+          {
+            "bar": "2025-06-24 16:30:00",
+            "side": "cancel",
+            "limit": null
+          }
+        ],
+        "rolling_with_zones": [
+          {
+            "bar": "2025-06-24 16:30:00",
+            "side": "sell",
+            "limit": 3299.58
+          }
+        ]
+      }
+    }
+  ]
+}

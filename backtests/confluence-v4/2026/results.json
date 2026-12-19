@@ -1,0 +1,326 @@
+{
+  "history_sha256": "97f3c048b82f142342e101fce7f0201b8e3e5e0d9f5bd9cdc5686fbe38c8da01",
+  "coverage": {
+    "ticks": 141088202,
+    "bars": 21909,
+    "extra_intervals": 16
+  },
+  "source_sha256": {
+    "v3": "a0de25f8d6e2b48a4902af301acf93c00973c74afeec2bb19af4611008b9b8f9",
+    "v4": "7fece15d60cb6b936b468b92d3997e64bb00cd3cafcba977e82778f7ee526578"
+  },
+  "parameters": {
+    "v3": {},
+    "v4": {
+      "entry_version": "V4"
+    }
+  },
+  "default_matches_v3": true,
+  "runs": {
+    "v3_base": {
+      "initial_cash": 10000,
+      "ending_equity": 13204.400000000012,
+      "net_return": 3204.4000000000124,
+      "return_pct": 32.044000000000125,
+      "realized_pnl": 3204.4000000000124,
+      "max_drawdown": 3361.0999999999694,
+      "max_drawdown_pct": 22.382157545080638,
+      "trade_count": 303,
+      "win_rate": 20.462046204620464,
+      "profit_factor": 1.1643905892492545,
+      "profit_factor_state": "defined",
+      "costs": 0.0,
+      "ambiguous_bars": 0,
+      "open_position": false,
+      "exits": {
+        "target": 62,
+        "stop": 148,
+        "breakeven": 93
+      },
+      "fills": 303,
+      "orders": {
+        "filled": 303,
+        "expired": 16,
+        "canceled": 5
+      },
+      "plans": 324,
+      "first_R_pct": 51.15511551155115,
+      "worst": -563.3
+    },
+    "v3_fixed": {
+      "initial_cash": 10000,
+      "ending_equity": 11561.700000000037,
+      "net_return": 1561.700000000037,
+      "return_pct": 15.617000000000372,
+      "realized_pnl": 1561.700000000037,
+      "max_drawdown": 4322.8999999999905,
+      "max_drawdown_pct": 28.995814846809868,
+      "trade_count": 282,
+      "win_rate": 27.659574468085108,
+      "profit_factor": 1.058022113569827,
+      "profit_factor_state": "defined",
+      "costs": 0.0,
+      "ambiguous_bars": 0,
+      "open_position": false,
+      "exits": {
+        "target": 78,
+        "stop": 204
+      },
+      "fills": 282,
+      "orders": {
+        "filled": 282,
+        "expired": 16,
+        "canceled": 3
+      },
+      "plans": 301,
+      "first_R_pct": null,
+      "worst": -693.3
+    },
+    "v3_stress": {
+      "initial_cash": 10000,
+      "ending_equity": 12290.499999999118,
+      "net_return": 2290.499999999118,
+      "return_pct": 22.904999999991176,
+      "realized_pnl": 2290.499999999118,
+      "max_drawdown": 3443.5000000001874,
+      "max_drawdown_pct": 24.275919165409068,
+      "trade_count": 303,
+      "win_rate": 20.13201320132013,
+      "profit_factor": 1.1133058292769418,
+      "profit_factor_state": "defined",
+      "costs": 212.09999999999778,
+      "ambiguous_bars": 0,
+      "open_position": false,
+      "exits": {
+        "target": 61,
+        "stop": 151,
+        "breakeven": 91
+      },
+      "fills": 303,
+      "orders": {
+        "filled": 303,
+        "expired": 16,
+        "canceled": 4
+      },
+      "plans": 323,
+      "first_R_pct": 50.165016501650165,
+      "worst": -565.0
+    },
+    "v4_base": {
+      "initial_cash": 10000,
+      "ending_equity": 19698.19999999999,
+      "net_return": 9698.19999999999,
+      "return_pct": 96.9819999999999,
+      "realized_pnl": 9698.19999999999,
+      "max_drawdown": 3063.700000000019,
+      "max_drawdown_pct": 14.780072415180252,
+      "trade_count": 289,
+      "win_rate": 23.875432525951556,
+      "profit_factor": 1.467308813538089,
+      "profit_factor_state": "defined",
+      "costs": 0.0,
+      "ambiguous_bars": 0,
+      "open_position": false,
+      "exits": {
+        "target": 69,
+        "breakeven": 85,
+        "stop": 135
+      },
+      "fills": 289,
+      "orders": {
+        "filled": 289,
+        "canceled": 6,
+        "expired": 19,
+        "missed": 2
+      },
+      "plans": 316,
+      "first_R_pct": 53.28719723183391,
+      "worst": -528.5
+    },
+    "v4_fixed": {
+      "initial_cash": 10000,
+      "ending_equity": 15245.399999999972,
+      "net_return": 5245.399999999972,
+      "return_pct": 52.45399999999972,
+      "realized_pnl": 5245.399999999972,
+      "max_drawdown": 4828.000000000042,
+      "max_drawdown_pct": 25.549626467449226,
+      "trade_count": 268,
+      "win_rate": 29.850746268656714,
+      "profit_factor": 1.1771651681674178,
+      "profit_factor_state": "defined",
+      "costs": 0.0,
+      "ambiguous_bars": 0,
+      "open_position": false,
+      "exits": {
+        "target": 80,
+        "stop": 188
+      },
+      "fills": 268,
+      "orders": {
+        "filled": 268,
+        "canceled": 5,
+        "expired": 20,
+        "missed": 2
+      },
+      "plans": 295,
+      "first_R_pct": null,
+      "worst": -1319.5
+    },
+    "v4_stress": {
+      "initial_cash": 10000,
+      "ending_equity": 19196.39999999969,
+      "net_return": 9196.399999999689,
+      "return_pct": 91.96399999999689,
+      "realized_pnl": 9196.399999999689,
+      "max_drawdown": 3288.200000000066,
+      "max_drawdown_pct": 14.839218847077431,
+      "trade_count": 288,
+      "win_rate": 23.958333333333336,
+      "profit_factor": 1.4334959579532431,
+      "profit_factor_state": "defined",
+      "costs": 201.59999999999795,
+      "ambiguous_bars": 0,
+      "open_position": false,
+      "exits": {
+        "target": 69,
+        "breakeven": 83,
+        "stop": 136
+      },
+      "fills": 288,
+      "orders": {
+        "filled": 288,
+        "canceled": 6,
+        "expired": 19,
+        "missed": 2
+      },
+      "plans": 315,
+      "first_R_pct": 52.77777777777778,
+      "worst": -530.2
+    },
+    "v3_rebuilt": {
+      "initial_cash": 10000,
+      "ending_equity": 13259.200000000008,
+      "net_return": 3259.200000000008,
+      "return_pct": 32.592000000000084,
+      "realized_pnl": 3259.200000000008,
+      "max_drawdown": 3551.8999999999687,
+      "max_drawdown_pct": 22.530717362207767,
+      "trade_count": 302,
+      "win_rate": 20.52980132450331,
+      "profit_factor": 1.1676732963607,
+      "profit_factor_state": "defined",
+      "costs": 0.0,
+      "ambiguous_bars": 0,
+      "open_position": false,
+      "exits": {
+        "target": 62,
+        "stop": 147,
+        "breakeven": 93
+      },
+      "fills": 302,
+      "orders": {
+        "filled": 302,
+        "expired": 16,
+        "canceled": 5
+      },
+      "plans": 323,
+      "first_R_pct": 51.324503311258276,
+      "worst": -563.3
+    },
+    "v4_rebuilt": {
+      "initial_cash": 10000,
+      "ending_equity": 19520.499999999985,
+      "net_return": 9520.499999999985,
+      "return_pct": 95.20499999999986,
+      "realized_pnl": 9520.499999999985,
+      "max_drawdown": 3063.700000000019,
+      "max_drawdown_pct": 14.780072415180252,
+      "trade_count": 288,
+      "win_rate": 23.958333333333336,
+      "profit_factor": 1.4548516554393012,
+      "profit_factor_state": "defined",
+      "costs": 0.0,
+      "ambiguous_bars": 0,
+      "open_position": false,
+      "exits": {
+        "target": 69,
+        "breakeven": 84,
+        "stop": 135
+      },
+      "fills": 288,
+      "orders": {
+        "filled": 288,
+        "canceled": 6,
+        "expired": 19,
+        "missed": 2
+      },
+      "plans": 315,
+      "first_R_pct": 53.125,
+      "worst": -528.5
+    }
+  },
+  "restart": {
+    "v3_july": {
+      "initial_cash": 10000,
+      "ending_equity": 9134.399999999983,
+      "net_return": -865.6000000000167,
+      "return_pct": -8.656000000000168,
+      "realized_pnl": -865.6000000000167,
+      "max_drawdown": 2039.700000000008,
+      "max_drawdown_pct": 18.253819099524883,
+      "trade_count": 130,
+      "win_rate": 17.692307692307693,
+      "profit_factor": 0.8855737834943871,
+      "profit_factor_state": "defined",
+      "costs": 0.0,
+      "ambiguous_bars": 0,
+      "open_position": false,
+      "exits": {
+        "breakeven": 45,
+        "stop": 62,
+        "target": 23
+      },
+      "fills": 130,
+      "orders": {
+        "filled": 130,
+        "canceled": 4,
+        "expired": 6
+      },
+      "plans": 140,
+      "first_R_pct": 52.30769230769231,
+      "worst": -495.2
+    },
+    "v4_july": {
+      "initial_cash": 10000,
+      "ending_equity": 8048.600000000012,
+      "net_return": -1951.3999999999878,
+      "return_pct": -19.51399999999988,
+      "realized_pnl": -1951.3999999999878,
+      "max_drawdown": 3063.7000000000053,
+      "max_drawdown_pct": 28.04584443284908,
+      "trade_count": 130,
+      "win_rate": 19.230769230769234,
+      "profit_factor": 0.8000225453725639,
+      "profit_factor_state": "defined",
+      "costs": 0.0,
+      "ambiguous_bars": 0,
+      "open_position": false,
+      "exits": {
+        "breakeven": 40,
+        "stop": 65,
+        "target": 25
+      },
+      "fills": 130,
+      "orders": {
+        "filled": 130,
+        "missed": 1,
+        "canceled": 5,
+        "expired": 4
+      },
+      "plans": 140,
+      "first_R_pct": 50.0,
+      "worst": -495.2
+    }
+  }
+}

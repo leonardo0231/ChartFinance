@@ -1,0 +1,39 @@
+{
+  "dev_current_research_stress": {
+    "rows": 156,
+    "bars": 1165,
+    "market_exits": 0,
+    "reached_tp1": 74
+  },
+  "dev_review_research_stress": {
+    "rows": 162,
+    "bars": 691,
+    "market_exits": 16,
+    "reached_tp1": 74
+  },
+  "dev_current_research_base": {
+    "rows": 158,
+    "bars": 943,
+    "market_exits": 0,
+    "reached_tp1": 75
+  },
+  "dev_review_research_base": {
+    "rows": 163,
+    "bars": 678,
+    "market_exits": 16,
+    "reached_tp1": 74
+  },
+  "dev_current_fixed_stress": {
+    "rows": 145,
+    "bars": 1494,
+    "market_exits": 0,
+    "reached_tp1": 67
+  },
+  "dev_review_fixed_stress": {
+    "rows": 151,
+    "bars": 917,
+    "market_exits": 26,
+    "reached_tp1": 66
+  },
+  "script_sha256": "026cd44e71a4d24c7e1f3e5c0992d14580b049d8fd7444f4b0e6a56088d5f815"
+}

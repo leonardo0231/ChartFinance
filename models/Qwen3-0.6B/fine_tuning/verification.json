@@ -1,0 +1,32 @@
+{
+  "status": "passed structural and retrospective replay checks",
+  "verified_source_candles": 18688,
+  "recorded_signals_matched_to_closed_source_bars": 2,
+  "examples_by_split": {
+    "market_brief_sft": {
+      "train": 424,
+      "validation": 92,
+      "test": 144
+    },
+    "price_action_sft": {
+      "train": 50,
+      "validation": 6,
+      "test": 18
+    },
+    "smart_zones_sft": {
+      "train": 18,
+      "validation": 4,
+      "test": 6
+    }
+  },
+  "unique_brief_anchors": 330,
+  "brief_examples_with_estimated_markov_metrics": {
+    "markov_zone": 652,
+    "markov_trend": 332
+  },
+  "future_price_perturbation_checked_at_utc_epoch": 1794501000,
+  "price_action_deterministic_full_and_prefix_replay": true,
+  "smart_zones_engine_alert_parity_anchors": 1,
+  "core_manifest_sha256": "32239dff1cdbb860fd26d4fe9146fbd0de5fd12e5a7ef8e551e628f1ed171b7e",
+  "smart_zones_manifest_sha256": "ef5f3ac01555c2ba20b8dcd33b6a5a7fa56e3e779746d3e1797b05ba51fe11a6"
+}

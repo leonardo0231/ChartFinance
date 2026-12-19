@@ -1,0 +1,31 @@
+{
+  "server": "MetaQuotes-Demo",
+  "retrieved_at_utc": "2026-12-03T23:21:09.492032+00:00",
+  "instrument_specs": {
+    "XAUUSD": {
+      "point": 0.01,
+      "tick_size": 0.01,
+      "contract_size": 100.0,
+      "volume_min": 0.01,
+      "volume_max": 100.0,
+      "volume_step": 0.01,
+      "currency_base": "XAU",
+      "currency_profit": "USD",
+      "chart_mode": 0,
+      "digits": 2
+    },
+    "EURUSD": {
+      "point": 1e-05,
+      "tick_size": 1e-05,
+      "contract_size": 100000.0,
+      "volume_min": 0.01,
+      "volume_max": 500.0,
+      "volume_step": 0.01,
+      "currency_base": "EUR",
+      "currency_profit": "USD",
+      "chart_mode": 0,
+      "digits": 5
+    }
+  },
+  "historical_terms": "Instrument properties observed at retrieval. No historical contract-property ledger."
+}

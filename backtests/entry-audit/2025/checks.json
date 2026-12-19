@@ -1,0 +1,61 @@
+{
+  "dev_before_base": {
+    "closed": 157,
+    "first_ms_median": 221.0,
+    "first_ms_max": 3900255,
+    "late_first_quotes": 3
+  },
+  "dev_before_stress": {
+    "closed": 155,
+    "first_ms_median": 221.0,
+    "first_ms_max": 3900255,
+    "late_first_quotes": 3
+  },
+  "dev_fixed_base": {
+    "closed": 158,
+    "first_ms_median": 221.0,
+    "first_ms_max": 3900255,
+    "late_first_quotes": 3
+  },
+  "dev_fixed_stress": {
+    "closed": 156,
+    "first_ms_median": 221.0,
+    "first_ms_max": 3900255,
+    "late_first_quotes": 3,
+    "rolling_602_differences": [
+      {
+        "bar": "2025-06-24 16:30:00",
+        "expected_limit": "3299.58",
+        "status": "filled",
+        "signals": [
+          {
+            "time": 1750782600,
+            "side": "cancel",
+            "reason": "Withdraw limit | first retest already occurred",
+            "provisional": false
+          }
+        ]
+      }
+    ]
+  },
+  "dev_body_base": {
+    "closed": 99,
+    "first_ms_median": 240.5,
+    "first_ms_max": 1416,
+    "late_first_quotes": 0
+  },
+  "dev_body_stress": {
+    "closed": 99,
+    "first_ms_median": 240.5,
+    "first_ms_max": 1416,
+    "late_first_quotes": 0
+  },
+  "dev_deadline_stress": {
+    "closed": 155,
+    "first_ms_median": 221.0,
+    "first_ms_max": 3900255,
+    "late_first_quotes": 3
+  },
+  "checked": 979,
+  "script_hash": "7404ba382e01d11423f08bee66f04973fc674b5a37a196480443a6e994364c3d"
+}

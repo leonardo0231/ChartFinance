@@ -1,0 +1,296 @@
+indicator("Price Action Signals", overlay = true)
+// Market structure limit entries (optimal trade entry):
+// 1. A close through the latest confirmed swing marks BOS (with trend) or CHoCH (reversal).
+// 2. The breaking leg runs from the last opposite extreme before the break to the leg's extreme.
+// 3. A limit order waits at the configured retracement of the leg (default 0.705, inside 0.618-0.786).
+//    While the leg keeps extending, the order follows it. The order fills on the first pullback touch.
+// 4. The stop sits beyond the leg's origin. TP1 is 1R (stop moves to entry), TP2 is the R multiple.
+// The setup is cancelled when price closes beyond the leg's origin before the fill.
+strength = input.int(3, "Pivot confirmation bars", minval = 1, maxval = 30)
+depth = input.float(0.705, "Limit entry retracement", minval = 0.3, maxval = 0.9)
+rr = input.float(3.0, "Final target (R multiple)", minval = 1.0, maxval = 10.0)
+bufferAtr = input.float(0.2, "Stop buffer beyond leg origin (ATR)", minval = 0.0, maxval = 3.0)
+minRiskAtr = input.float(0.5, "Minimum stop distance (ATR)", minval = 0.1, maxval = 5.0)
+maxRiskAtr = input.float(4.0, "Maximum stop distance (ATR)", minval = 0.5, maxval = 20.0)
+breakeven = input.bool(true, "Move stop to entry after TP1")
+
+atr = ta.atr(14)
+ph = ta.pivothigh(high, strength, strength)
+pl = ta.pivotlow(low, strength, strength)
+
+// Confirmed swings and the extremes formed since each one.
+var float swingHigh = na
+var int swingHighTime = na
+var float swingLow = na
+var int swingLowTime = na
+var bool highTaken = false
+var bool lowTaken = false
+var float lowSinceHigh = na
+var float highSinceLow = na
+var int trend = 0
+lowSinceHigh := math.min(lowSinceHigh, low)
+highSinceLow := math.max(highSinceLow, high)
+
+breakUp = barstate.isconfirmed and not highTaken and not na(swingHigh) and close > swingHigh
+breakDown = barstate.isconfirmed and not lowTaken and not na(swingLow) and close < swingLow
+
+// Break lines keep their last geometry so earlier breaks stay on the chart.
+var int bosUpStart = na
+var int bosUpEnd = na
+var float bosUpLevel = na
+var int chochUpStart = na
+var int chochUpEnd = na
+var float chochUpLevel = na
+var int bosDownStart = na
+var int bosDownEnd = na
+var float bosDownLevel = na
+var int chochDownStart = na
+var int chochDownEnd = na
+var float chochDownLevel = na
+
+// Armed setup: 1 waits with a buy limit, -1 with a sell limit.
+var int setup = 0
+var int setupTime = na
+var float legStart = na
+var float legEnd = na
+var bool touched = false
+
+if breakUp
+    if trend == 1
+        bosUpStart := swingHighTime
+        bosUpEnd := time
+        bosUpLevel := swingHigh
+    else
+        chochUpStart := swingHighTime
+        chochUpEnd := time
+        chochUpLevel := swingHigh
+    highTaken := true
+    trend := 1
+    setup := 1
+    setupTime := time
+    legStart := lowSinceHigh
+    legEnd := high
+    touched := false
+if breakDown
+    if trend == -1
+        bosDownStart := swingLowTime
+        bosDownEnd := time
+        bosDownLevel := swingLow
+    else
+        chochDownStart := swingLowTime
+        chochDownEnd := time
+        chochDownLevel := swingLow
+    lowTaken := true
+    trend := -1
+    setup := -1
+    setupTime := time
+    legStart := highSinceLow
+    legEnd := low
+    touched := false
+
+if barstate.isconfirmed and not na(ph)
+    swingHigh := ph
+    swingHighTime := time[strength]
+    highTaken := false
+    lowSinceHigh := ta.lowest(low, strength)
+if barstate.isconfirmed and not na(pl)
+    swingLow := pl
+    swingLowTime := time[strength]
+    lowTaken := false
+    highSinceLow := ta.highest(high, strength)
+
+// Track the armed limit order. A bar that extends the leg moves the order instead of filling it,
+// because the bar's high and low order is unknown.
+newSetup = breakUp or breakDown
+wasTouched = touched
+fillSide = 0
+float fillPrice = na
+float fillStop = na
+if barstate.isconfirmed and setup == 1 and not newSetup
+    extended = not touched and high > legEnd
+    if not touched
+        legEnd := math.max(legEnd, high)
+    longLevel = legEnd - (legEnd - legStart) * depth
+    if not extended and low <= longLevel
+        touched := true
+    if touched and not wasTouched
+        fillSide := 1
+        fillPrice := math.min(longLevel, open)
+        fillStop := legStart - bufferAtr * atr
+    if close < legStart
+        setup := 0
+if barstate.isconfirmed and setup == -1 and not newSetup
+    extended = not touched and low < legEnd
+    if not touched
+        legEnd := math.min(legEnd, low)
+    shortLevel = legEnd + (legStart - legEnd) * depth
+    if not extended and high >= shortLevel
+        touched := true
+    if touched and not wasTouched
+        fillSide := -1
+        fillPrice := math.max(shortLevel, open)
+        fillStop := legStart + bufferAtr * atr
+    if close > legStart
+        setup := 0
+
+// Open position state.
+var int pos = 0
+var float entry = na
+var float stop = na
+var float target1 = na
+var float target2 = na
+var float risk = na
+var int entryTime = na
+var bool tp1Done = false
+
+// Exits on bars after the entry bar. A bar that reaches both stop and target counts as a stop.
+exitStop = false
+exitBreakeven = false
+exitTarget = false
+partial = false
+exitSide = pos == 1 ? "LONG" : "SHORT"
+if barstate.isconfirmed and pos == 1 and time > entryTime
+    if low <= stop
+        if tp1Done and stop >= entry
+            exitBreakeven := true
+        else
+            exitStop := true
+    else
+        if not tp1Done and high >= target1
+            tp1Done := true
+            partial := true
+            if breakeven
+                stop := entry
+        if high >= target2
+            exitTarget := true
+if barstate.isconfirmed and pos == -1 and time > entryTime
+    if high >= stop
+        if tp1Done and stop <= entry
+            exitBreakeven := true
+        else
+            exitStop := true
+    else
+        if not tp1Done and low <= target1
+            tp1Done := true
+            partial := true
+            if breakeven
+                stop := entry
+        if low <= target2
+            exitTarget := true
+closed = exitStop or exitBreakeven or exitTarget
+if closed
+    pos := 0
+
+// Fills while flat. Orders with a stop outside the allowed ATR range are skipped.
+fillRisk = math.abs(fillPrice - fillStop)
+riskOk = fillRisk >= minRiskAtr * atr and fillRisk <= maxRiskAtr * atr
+longSignal = fillSide == 1 and pos == 0 and riskOk and fillPrice > fillStop
+shortSignal = fillSide == -1 and pos == 0 and riskOk and fillPrice < fillStop
+if longSignal or shortSignal
+    pos := fillSide
+    entry := fillPrice
+    stop := fillStop
+    risk := fillRisk
+    target1 := fillPrice + fillSide * fillRisk
+    target2 := fillPrice + fillSide * fillRisk * rr
+    entryTime := time
+    tp1Done := false
+    setup := 0
+// A stop reached on the fill bar counts as a loss.
+longStoppedOnFill = longSignal and low <= stop
+shortStoppedOnFill = shortSignal and high >= stop
+if longStoppedOnFill or shortStoppedOnFill
+    pos := 0
+
+// Pending order of the armed setup, shown until it fills or is cancelled.
+pendingEntry = setup == 1 ? legEnd - (legEnd - legStart) * depth : legEnd + (legStart - legEnd) * depth
+pendingStop = setup == 1 ? legStart - bufferAtr * atr : legStart + bufferAtr * atr
+pendingRisk = math.abs(pendingEntry - pendingStop)
+pending = setup != 0 and not touched and pos == 0 and pendingRisk >= minRiskAtr * atr and pendingRisk <= maxRiskAtr * atr
+pendingTarget = pendingEntry + setup * pendingRisk * rr
+zoneTop = setup == 1 ? legEnd - (legEnd - legStart) * 0.618 : legEnd + (legStart - legEnd) * 0.786
+zoneBottom = setup == 1 ? legEnd - (legEnd - legStart) * 0.786 : legEnd + (legStart - legEnd) * 0.618
+
+// Risk and reward boxes keep the entry time as their key and stretch until the exit.
+var int boxStart = na
+var int boxEnd = na
+var float riskTop = na
+var float riskBottom = na
+var float rewardTop = na
+var float rewardBottom = na
+// The risk box keeps the original stop, so a breakeven move or a close
+// after TP1 does not flatten it.
+initialStop = target2 > entry ? entry - risk : entry + risk
+if longSignal or shortSignal
+    boxStart := time
+if pos != 0 or closed or longStoppedOnFill or shortStoppedOnFill
+    boxEnd := time
+    riskTop := math.max(entry, initialStop)
+    riskBottom := math.min(entry, initialStop)
+    rewardTop := math.max(entry, target2)
+    rewardBottom := math.min(entry, target2)
+
+// Limit zones (0.618-0.786 of the leg) while an order is pending, closed on the fill bar.
+var int buyZoneStart = na
+var int buyZoneEnd = na
+var float buyZoneTop = na
+var float buyZoneBottom = na
+var int sellZoneStart = na
+var int sellZoneEnd = na
+var float sellZoneTop = na
+var float sellZoneBottom = na
+if pending and setup == 1
+    buyZoneStart := setupTime
+    buyZoneTop := zoneTop
+    buyZoneBottom := zoneBottom
+if (pending and setup == 1) or longSignal
+    buyZoneEnd := time
+if pending and setup == -1
+    sellZoneStart := setupTime
+    sellZoneTop := zoneTop
+    sellZoneBottom := zoneBottom
+if (pending and setup == -1) or shortSignal
+    sellZoneEnd := time
+
+bull = #38BFA7
+bear = #E0607E
+limitColor = #7B8CDE
+plotzone("buy_zone", buyZoneStart, buyZoneEnd, buyZoneTop, buyZoneBottom, color=color.new(limitColor, 84), text="Buy limit zone")
+plotzone("sell_zone", sellZoneStart, sellZoneEnd, sellZoneTop, sellZoneBottom, color=color.new(limitColor, 84), text="Sell limit zone")
+plotzone("risk", boxStart, boxEnd, riskTop, riskBottom, color=color.new(bear, 80), text="Risk")
+plotzone("reward", boxStart, boxEnd, rewardTop, rewardBottom, color=color.new(bull, 82), text="Reward")
+plotsegment("bos_up", bosUpStart, bosUpLevel, bosUpEnd, bosUpLevel, color=bull, text="BOS")
+plotsegment("choch_up", chochUpStart, chochUpLevel, chochUpEnd, chochUpLevel, color=bull, linewidth=2, text="CHoCH")
+plotsegment("bos_down", bosDownStart, bosDownLevel, bosDownEnd, bosDownLevel, color=bear, text="BOS")
+plotsegment("choch_down", chochDownStart, chochDownLevel, chochDownEnd, chochDownLevel, color=bear, linewidth=2, text="CHoCH")
+
+plot("pending_entry", pending ? pendingEntry : na, "Pending limit entry", color=limitColor, linewidth=2, style=plot.style_linebr)
+plot("pending_stop", pending ? pendingStop : na, "Pending stop loss", color=color.new(bear, 40), style=plot.style_linebr)
+plot("pending_target", pending ? pendingTarget : na, "Pending TP2", color=color.new(bull, 40), style=plot.style_linebr)
+
+active = pos != 0
+plot("entry", active ? entry : na, "Entry", color=#D8D4E6, linewidth=2, style=plot.style_linebr)
+plot("stop", active ? stop : na, "Stop loss", color=bear, linewidth=2, style=plot.style_linebr)
+plot("target1", active and not tp1Done ? target1 : na, "TP1 (1R)", color=color.new(bull, 30), style=plot.style_linebr)
+plot("target2", active ? target2 : na, "TP2", color=bull, linewidth=2, style=plot.style_linebr)
+
+plotshape("long", longSignal, "Long limit filled", style=shape.triangleup, location=location.belowbar, color=bull, text="LONG", textcolor=bull, size=size.small)
+plotshape("short", shortSignal, "Short limit filled", style=shape.triangledown, location=location.abovebar, color=bear, text="SHORT", textcolor=bear, size=size.small)
+wasLong = exitSide == "LONG"
+plotshape("tp1_long", partial and not closed and wasLong, "Long TP1 reached", style=shape.diamond, location=location.abovebar, color=bull, text="TP1", textcolor=bull, size=size.tiny)
+plotshape("tp1_short", partial and not closed and not wasLong, "Short TP1 reached", style=shape.diamond, location=location.belowbar, color=bull, text="TP1", textcolor=bull, size=size.tiny)
+plotshape("tp2_long", exitTarget and wasLong, "Long TP2 reached", style=shape.diamond, location=location.abovebar, color=bull, text="TP2", textcolor=bull, size=size.small)
+plotshape("tp2_short", exitTarget and not wasLong, "Short TP2 reached", style=shape.diamond, location=location.belowbar, color=bull, text="TP2", textcolor=bull, size=size.small)
+plotshape("sl_long", (exitStop and wasLong) or longStoppedOnFill, "Long stop hit", style=shape.xcross, location=location.belowbar, color=bear, text="SL", textcolor=bear, size=size.small)
+plotshape("sl_short", (exitStop and not wasLong) or shortStoppedOnFill, "Short stop hit", style=shape.xcross, location=location.abovebar, color=bear, text="SL", textcolor=bear, size=size.small)
+plotshape("be_long", exitBreakeven and wasLong, "Long closed at entry", style=shape.circle, location=location.belowbar, color=#A6A2B4, text="BE", textcolor=#A6A2B4, size=size.tiny)
+plotshape("be_short", exitBreakeven and not wasLong, "Short closed at entry", style=shape.circle, location=location.abovebar, color=#A6A2B4, text="BE", textcolor=#A6A2B4, size=size.tiny)
+
+// Hidden outputs for app alerts (chart indicators only bind scalar outputs, not alert events).
+// They carry the price on the bar the event happens and stay na otherwise, so they never
+// stretch the price scale.
+newPending = pending and not pending[1]
+plot("buy_limit_armed", newPending and setup == 1 ? pendingEntry : na, "Buy limit armed", display=display.none)
+plot("sell_limit_armed", newPending and setup == -1 ? pendingEntry : na, "Sell limit armed", display=display.none)
+plot("long_signal", longSignal ? entry : na, "Long signal price", display=display.none)
+plot("short_signal", shortSignal ? entry : na, "Short signal price", display=display.none)

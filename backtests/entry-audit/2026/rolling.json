@@ -1,0 +1,78 @@
+{
+  "source_sha256": "2a3be4046e63014eaaeff09ed5fc8e6e4c64c0406685a249e47905bdc77c9cb3",
+  "no_portfolio": true,
+  "cases": [
+    {
+      "bar": "2026-04-01 04:45:00",
+      "paths": {
+        "continuous": [
+          {
+            "bar": "2026-04-01 04:45:00",
+            "side": "buy",
+            "limit": 4691.03
+          }
+        ],
+        "rolling": [
+          {
+            "bar": "2026-04-01 02:30:00",
+            "side": "buy",
+            "limit": 4689.38
+          },
+          {
+            "bar": "2026-04-01 02:45:00",
+            "side": "cancel",
+            "limit": null
+          },
+          {
+            "bar": "2026-04-01 04:15:00",
+            "side": "buy",
+            "limit": 4706.55
+          },
+          {
+            "bar": "2026-04-01 04:30:00",
+            "side": "cancel",
+            "limit": null
+          }
+        ],
+        "rolling_with_zones": [
+          {
+            "bar": "2026-04-01 04:45:00",
+            "side": "buy",
+            "limit": 4691.03
+          }
+        ]
+      }
+    },
+    {
+      "bar": "2026-07-29 18:45:00",
+      "paths": {
+        "continuous": [
+          {
+            "bar": "2026-07-29 18:45:00",
+            "side": "sell",
+            "limit": 4010.54
+          }
+        ],
+        "rolling": [
+          {
+            "bar": "2026-07-29 17:30:00",
+            "side": "sell",
+            "limit": 4001.97
+          },
+          {
+            "bar": "2026-07-29 17:45:00",
+            "side": "cancel",
+            "limit": null
+          }
+        ],
+        "rolling_with_zones": [
+          {
+            "bar": "2026-07-29 18:45:00",
+            "side": "sell",
+            "limit": 4010.54
+          }
+        ]
+      }
+    }
+  ]
+}

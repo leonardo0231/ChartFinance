@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "provider": "MetaTrader 5",
+  "platform_version": [
+    500,
+    6368,
+    "2 Dec 2026"
+  ],
+  "python_api_version": "5.0.6231",
+  "server": "MetaQuotes-Demo",
+  "account_mode": "demo",
+  "max_bars_in_terminal": 100000000,
+  "requested_start_utc_inclusive": "2026-11-02T00:00:00+00:00",
+  "decision_cutoff_utc_inclusive": "2026-12-03T23:00:00+00:00",
+  "raw_timestamp_semantics": "Broker server-clock open time encoded as epoch seconds",
+  "normalized_time_policy": "Subtract 7200 seconds, then use aware UTC bar open and nominal open+period close",
+  "configured_server_offset_seconds": 7200,
+  "observed_tick_clock_minus_utc_seconds_at_acquisition": {
+    "XAUUSD": 7199.516,
+    "EURUSD": 7194.74
+  },
+  "historical_vintage": "Current broker history, retrieved after the decisions. No historical publication or revision tape.",
+  "feeds": [
+    {
+      "file": "XAUUSD_M5.jsonl",
+      "symbol": "XAUUSD",
+      "timeframe": "M5",
+      "period_seconds": 300,
+      "retrieved_at_utc": "2026-12-03T23:19:52.918846+00:00",
+      "rows": 6291,
+      "first_raw_open": 1793584800,
+      "last_raw_open": 1796338500,
+      "sha256": "5cf4ddeaec9451f5e4811f7452e062e338ef74a22cc0631fd76d843b6aee1593",
+      "instrument": {
+        "path": "Metals\\XAUUSD",
+        "description": "Gold vs US Dollar",
+        "base_currency": "XAU",
+        "quote_currency": "USD",
+        "digits": 2,
+        "point": 0.01,
+        "trade_tick_size": 0.01,
+        "chart_mode": 0,
+        "price_basis": "bid",
+        "tick_volume_unit": "broker tick count",
+        "spread_unit": "symbol points"
+      }
+    },
+    {
+      "file": "XAUUSD_M15.jsonl",
+      "symbol": "XAUUSD",
+      "timeframe": "M15",
+      "period_seconds": 900,
+      "retrieved_at_utc": "2026-12-03T23:19:52.966746+00:00",
+      "rows": 2097,
+      "first_raw_open": 1793584800,
+      "last_raw_open": 1796337900,
+      "sha256": "6b3802a82b11935d45b69cd85c4bb0c638b57c79fad0224e6bf2c7c5fd7f4797",
+      "instrument": {
+        "path": "Metals\\XAUUSD",
+        "description": "Gold vs US Dollar",
+        "base_currency": "XAU",
+        "quote_currency": "USD",
+        "digits": 2,
+        "point": 0.01,
+        "trade_tick_size": 0.01,
+        "chart_mode": 0,
+        "price_basis": "bid",
+        "tick_volume_unit": "broker tick count",
+        "spread_unit": "symbol points"
+      }
+    },
+    {
+      "file": "XAUUSD_H1.jsonl",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "period_seconds": 3600,
+      "retrieved_at_utc": "2026-12-03T23:19:52.987306+00:00",
+      "rows": 525,
+      "first_raw_open": 1793584800,
+      "last_raw_open": 1796335200,
+      "sha256": "255d2f101c439d63980984bfdf9ff4f76c28744c78fca8b873135b9bab810ba5",
+      "instrument": {
+        "path": "Metals\\XAUUSD",
+        "description": "Gold vs US Dollar",
+        "base_currency": "XAU",
+        "quote_currency": "USD",
+        "digits": 2,
+        "point": 0.01,
+        "trade_tick_size": 0.01,
+        "chart_mode": 0,
+        "price_basis": "bid",
+        "tick_volume_unit": "broker tick count",
+        "spread_unit": "symbol points"
+      }
+    },
+    {
+      "file": "EURUSD_M5.jsonl",
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "period_seconds": 300,
+      "retrieved_at_utc": "2026-12-03T23:19:53.153133+00:00",
+      "rows": 6900,
+      "first_raw_open": 1793584800,
+      "last_raw_open": 1796345700,
+      "sha256": "94aa56704f68dbe07744960e7e26fac9c115c43aae2eabf989184349fe836f22",
+      "instrument": {
+        "path": "Forex\\EURUSD",
+        "description": "Euro vs US Dollar",
+        "base_currency": "EUR",
+        "quote_currency": "USD",
+        "digits": 5,
+        "point": 1e-05,
+        "trade_tick_size": 1e-05,
+        "chart_mode": 0,
+        "price_basis": "bid",
+        "tick_volume_unit": "broker tick count",
+        "spread_unit": "symbol points"
+      }
+    },
+    {
+      "file": "EURUSD_M15.jsonl",
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "period_seconds": 900,
+      "retrieved_at_utc": "2026-12-03T23:19:53.202411+00:00",
+      "rows": 2300,
+      "first_raw_open": 1793584800,
+      "last_raw_open": 1796345100,
+      "sha256": "f9627e1c18faa2fb20dc6b5170cec2caca13dd63dda505fce15142c82b31b947",
+      "instrument": {
+        "path": "Forex\\EURUSD",
+        "description": "Euro vs US Dollar",
+        "base_currency": "EUR",
+        "quote_currency": "USD",
+        "digits": 5,
+        "point": 1e-05,
+        "trade_tick_size": 1e-05,
+        "chart_mode": 0,
+        "price_basis": "bid",
+        "tick_volume_unit": "broker tick count",
+        "spread_unit": "symbol points"
+      }
+    },
+    {
+      "file": "EURUSD_H1.jsonl",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "period_seconds": 3600,
+      "retrieved_at_utc": "2026-12-03T23:19:53.354788+00:00",
+      "rows": 575,
+      "first_raw_open": 1793584800,
+      "last_raw_open": 1796342400,
+      "sha256": "80cd568a17fa532c956cc9d49721d80e6004842f4241773d7a518c7d23edaee3",
+      "instrument": {
+        "path": "Forex\\EURUSD",
+        "description": "Euro vs US Dollar",
+        "base_currency": "EUR",
+        "quote_currency": "USD",
+        "digits": 5,
+        "point": 1e-05,
+        "trade_tick_size": 1e-05,
+        "chart_mode": 0,
+        "price_basis": "bid",
+        "tick_volume_unit": "broker tick count",
+        "spread_unit": "symbol points"
+      }
+    }
+  ]
+}

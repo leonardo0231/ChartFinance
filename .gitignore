@@ -1,0 +1,22 @@
+# Dependencies and Python caches
+/.venv/
+/web/node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Frontend build and browser test output
+/web/dist/
+/web/playwright-report/
+/web/test-results*/
+
+# Local database and configuration
+*.sqlite*
+.env
+/.chartfinance-gateway-key*
+/.chartfinance-live.ps1
+
+# Local archives and model downloads
+/artifacts/archives/
+/models/Qwen3-0.6B/.cache/
+/models/Qwen3-0.6B/model.safetensors

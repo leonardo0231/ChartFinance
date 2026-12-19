@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "tokenizer_path": "local Qwen3-0.6B tokenizer",
+  "transformers_version": "5.17.0",
+  "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "model_config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+  "prepare_source_sha256": "ecaf7c7965a3d8e676a30cf9b70e68394fc8f1cb51e5306f871cd5c6c0126c71",
+  "chat_template": "Qwen3 with enable_thinking=False; train on response JSON and final EOS only",
+  "labels_mask_value": -100,
+  "truncation_applied": false,
+  "splits": {
+    "market_brief_sft": {
+      "train": {
+        "rows": 424,
+        "tokens": 749870,
+        "supervised_tokens": 5928,
+        "max_length": 2100,
+        "source": "dataset_v1/market_brief_sft/train.jsonl",
+        "source_sha256": "d11fd424d636db222735f597ee36c1e6aa11362fe00fa0d58a37ee4778700ab1",
+        "tokenized_sha256": "f2ff68b6b4b3ecb2db28fd5c408ff56ef6c12f503a68a17b123a93c12850c6f6"
+      },
+      "validation": {
+        "rows": 92,
+        "tokens": 162700,
+        "supervised_tokens": 1372,
+        "max_length": 2097,
+        "source": "dataset_v1/market_brief_sft/validation.jsonl",
+        "source_sha256": "f2961deecb3f3c55c280f5b7dc8fd6906ba1772d7f29c570e42ae7c7573cda0a",
+        "tokenized_sha256": "83fdd8df43394da6f5a1dc7f9523ee231ad6521a180b17b47282ba39a3a85d5c"
+      },
+      "test": {
+        "rows": 144,
+        "tokens": 255270,
+        "supervised_tokens": 2026,
+        "max_length": 2150,
+        "source": "dataset_v1/market_brief_sft/test.jsonl",
+        "source_sha256": "636668a0ef7855528fb3c2f97a4528115ac4e9557a345582b4cd01c262304b5b",
+        "tokenized_sha256": "0b63c471bb95c268e39bca3df61f3f7509ffca5602b069dd7653a65a26c71c60"
+      }
+    },
+    "price_action_sft": {
+      "train": {
+        "rows": 50,
+        "tokens": 13683,
+        "supervised_tokens": 1679,
+        "max_length": 288,
+        "source": "dataset_v1/price_action_sft/train.jsonl",
+        "source_sha256": "bf258a13c9058b8a3272fffe8d2953e3e449419be60733ab4b4eceed14563b7e",
+        "tokenized_sha256": "d08e61db9cd5282906483e4df3bd2cfd7d451fb295bba872b34818989180327a"
+      },
+      "validation": {
+        "rows": 6,
+        "tokens": 1636,
+        "supervised_tokens": 198,
+        "max_length": 285,
+        "source": "dataset_v1/price_action_sft/validation.jsonl",
+        "source_sha256": "e2ba1339d6123f02dffe1265b3cba7f799c874e64d0574f46d65638ff2df9272",
+        "tokenized_sha256": "f151ee0283284ba3a6135ff4ca02ada785d9f3a4b43a16f900fce82280d58986"
+      },
+      "test": {
+        "rows": 18,
+        "tokens": 4888,
+        "supervised_tokens": 585,
+        "max_length": 286,
+        "source": "dataset_v1/price_action_sft/test.jsonl",
+        "source_sha256": "247fd793ed5d0ac51dd41764373dbe322e030e554a9df37ab2be0683f5cd0804",
+        "tokenized_sha256": "5c4bf0657805a3f7db28b2530bf00616b5c0d4a0ff723b70410b10d55207224e"
+      }
+    },
+    "smart_zones_sft": {
+      "train": {
+        "rows": 18,
+        "tokens": 7973,
+        "supervised_tokens": 2332,
+        "max_length": 476,
+        "source": "smart_zones_v1/train.jsonl",
+        "source_sha256": "41f097c53fcf301754ed68cdc741471256112aa72aa21d0af4e22b5961765f3b",
+        "tokenized_sha256": "b2cb0879e767a946a086f14502ddfc743e8cc5e672ebe0a468d5b999e252bcd1"
+      },
+      "validation": {
+        "rows": 4,
+        "tokens": 1881,
+        "supervised_tokens": 579,
+        "max_length": 473,
+        "source": "smart_zones_v1/validation.jsonl",
+        "source_sha256": "ca05e53cfc03ce93ba2ef5e68381d91c69234ee2f7d1e05771ff1b09b8f368f4",
+        "tokenized_sha256": "2c659a826795ed68f40ad11577a9806f5fa715a653cb8db17d1985d0aa1d1ffa"
+      },
+      "test": {
+        "rows": 6,
+        "tokens": 2737,
+        "supervised_tokens": 821,
+        "max_length": 473,
+        "source": "smart_zones_v1/test.jsonl",
+        "source_sha256": "397d09f17ae72faaa7391a2012da71a631bade13edf5b7341e45bc1ccbfe08fa",
+        "tokenized_sha256": "c32ae7cf6cbd0d8df09dfa438b02eaaaa45fc6b00d176893280ba8ff2eef69fd"
+      }
+    }
+  }
+}

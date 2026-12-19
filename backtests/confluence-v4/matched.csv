@@ -1,0 +1,9 @@
+period,version,group,fills,first_R,targets,hour_up,hour_n,rolling_matches,usd
+development,v3,common,158,88,41,89,155,157,6438.0
+development,v3,unique,172,74,31,82,164,171,-671.2
+development,v4,common,158,88,41,89,155,157,6438.0
+development,v4,unique,158,87,44,75,148,158,8767.3
+restart,v3,common,72,40,13,37,69,72,-350.8
+restart,v3,unique,58,28,10,24,56,57,-514.8
+restart,v4,common,72,40,13,37,69,72,-350.8
+restart,v4,unique,58,25,12,27,55,57,-1600.6

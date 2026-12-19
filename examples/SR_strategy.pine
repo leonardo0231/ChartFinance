@@ -1,0 +1,1341 @@
+// This Pine Script™ code is subject to the terms of the Mozilla Public License 2.0
+// © Advanced XAUUSD S/R & Trend System
+// Version: 3.0 - Professional Edition with Confluence & Smart Zones
+
+//@version=6
+strategy(
+    "SR Strategy",
+    overlay = true,
+    initial_capital = 10000,
+    default_qty_type = strategy.percent_of_equity,
+    default_qty_value = 100,
+    commission_type = strategy.commission.percent,
+    commission_value = 0.1,
+    process_orders_on_close = true
+)
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 📚 CONSTANTS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Psychological levels for Gold
+var float[] PSYCH_LEVELS = array.from(2000.0, 2050.0, 2100.0, 2150.0, 2200.0, 2250.0, 2300.0, 2350.0, 2400.0, 2450.0, 2500.0, 2550.0, 2600.0, 2650.0, 2700.0, 2750.0, 2800.0, 2850.0, 2900.0, 2950.0, 3000.0)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ⚙️ INPUTS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// === Main Settings ===
+grp_main = "Main Settings"
+autoAdaptive = input.bool(true, "Auto-Adapt to Timeframe", group=grp_main)
+sensitivity = input.string("Medium", "Sensitivity", options=["Low", "Medium", "High"], group=grp_main)
+
+// === Trade Entry Signals ===
+grp_signals = "Trade Entry Signals"
+showEntrySignals = input.bool(true, "Show Entry Signals", group=grp_signals)
+signalMode = input.string("Conservative", "Signal Mode", options=["Aggressive", "Moderate", "Conservative"], group=grp_signals)
+minSignalStrength = input.int(50, "Min Zone Strength %", minval=20, maxval=90, group=grp_signals)
+requireTrendAlign = input.bool(true, "Require Trend Alignment", group=grp_signals)
+showSLTP = input.bool(true, "Show SL/TP Levels", group=grp_signals)
+riskRewardRatio = input.float(2.0, "Risk:Reward Ratio", minval=1.0, maxval=5.0, step=0.5, group=grp_signals)
+slAtrMult = input.float(1.5, "SL ATR Multiplier", minval=0.5, maxval=3.0, step=0.25, group=grp_signals)
+
+// === Zone Detection Settings ===
+grp_zone = "Zone Detection"
+manualPivotLen = input.int(10, "Pivot Length (Manual)", minval=3, maxval=50, group=grp_zone)
+zoneWidthMult = input.float(1.0, "Zone Width Multiplier", minval=0.5, maxval=2.0, step=0.1, group=grp_zone)
+maxZones = input.int(8, "Max Zones (Each Side)", minval=2, maxval=15, group=grp_zone)
+useImbalanceDetection = input.bool(false, "Detect Imbalance Zones", group=grp_zone)
+imbalanceThreshold = input.float(0.5, "Imbalance Threshold (ATR Ratio)", minval=0.2, maxval=2.0, step=0.1, group=grp_zone)
+smartMerge = input.bool(true, "Smart Merge Nearby Zones", group=grp_zone)
+mergeDistance = input.float(0.5, "Merge Distance (Zone Width Ratio)", minval=0.2, maxval=1.5, step=0.1, group=grp_zone)
+
+// === Confluence Settings ===
+grp_conf = "Confluence (Advanced)"
+useConfluence = input.bool(false, "Calculate Confluence Score", group=grp_conf)
+usePsychLevels = input.bool(false, "Psychological Levels", group=grp_conf)
+psychProximity = input.float(3.0, "Psych Level Proximity ($)", minval=1.0, maxval=10.0, group=grp_conf)
+useFibonacci = input.bool(false, "Fibonacci Levels", group=grp_conf)
+fibLookback = input.int(100, "Fibonacci Lookback", minval=50, maxval=300, group=grp_conf)
+useRoundNumbers = input.bool(false, "Round Numbers ($5, $10)", group=grp_conf)
+
+// === Freshness & Institutional ===
+grp_fresh = "Zone Quality (Advanced)"
+trackFreshness = input.bool(false, "Track Freshness", group=grp_fresh)
+freshnessDecay = input.float(2.0, "Freshness Decay (% per 100 bars)", minval=0.5, maxval=5.0, step=0.5, group=grp_fresh)
+useInstitutional = input.bool(false, "Detect Institutional Fingerprint", group=grp_fresh)
+instVolumeThreshold = input.float(2.0, "Institutional Volume Threshold", minval=1.5, maxval=4.0, step=0.25, group=grp_fresh)
+
+// === Trend Settings ===
+grp_trend = "Trend Settings"
+trendConfirmation = input.string("EMA", "Trend Detection Method", options=["Price Structure", "EMA", "Advanced Combined"], group=grp_trend)
+showEMA = input.bool(false, "Show EMAs", group=grp_trend)
+
+// === Filter Settings ===
+grp_filter = "Filters (Advanced)"
+useVolumeFilter = input.bool(false, "Volume Filter", group=grp_filter)
+useSessionFilter = input.bool(false, "Session Filter", group=grp_filter)
+londonSession = input.session("0700-1600", "London Session", group=grp_filter)
+nySession = input.session("1200-2100", "New York Session", group=grp_filter)
+
+// === MTF Settings ===
+grp_mtf = "Multi-Timeframe (Advanced)"
+useMTF = input.bool(false, "Use MTF Analysis", group=grp_mtf)
+htfConfirm = input.timeframe("", "Higher TF (Empty=Auto)", group=grp_mtf)
+
+// === Visual Settings ===
+grp_visual = "Visual Settings"
+visualStyle = input.string("Simple", "Zone Color Style", options=["Simple", "Gradient", "Heatmap"], group=grp_visual)
+showLiquidity = input.bool(false, "Show Liquidity Levels", group=grp_visual)
+showConfluenceLabel = input.bool(false, "Show Confluence Details", group=grp_visual)
+showMitigationStatus = input.bool(false, "Show Mitigation Status", group=grp_visual)
+dashboardStyle = input.string("Minimal", "Dashboard Style", options=["Simple", "Professional", "Minimal"], group=grp_visual)
+dashboardPosition = input.string("Top Right", "Dashboard Position", options=["Top Right", "Top Left", "Bottom Right", "Bottom Left"], group=grp_visual)
+
+// Base Colors
+resistanceColor = input.color(color.new(#FF5252, 65), "Resistance Base Color", group=grp_visual)
+supportColor = input.color(color.new(#4CAF50, 65), "Support Base Color", group=grp_visual)
+uptrendColor = input.color(#00BCD4, "Uptrend Color", group=grp_visual)
+downtrendColor = input.color(#FF5722, "Downtrend Color", group=grp_visual)
+liquidityColor = input.color(color.new(#FFD700, 60), "Liquidity Color", group=grp_visual)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 📐 ADAPTIVE PARAMETERS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+tfInMinutes = timeframe.in_seconds() / 60
+
+isHighSens = sensitivity == "High"
+isMedSens = sensitivity == "Medium"
+
+// EMA Lengths
+emaFastLen = autoAdaptive ? (tfInMinutes <= 1 ? 13 : tfInMinutes <= 5 ? 21 : tfInMinutes <= 15 ? 21 : tfInMinutes <= 60 ? 21 : tfInMinutes <= 240 ? 21 : 13) : 21
+emaSlowLen = autoAdaptive ? (tfInMinutes <= 1 ? 34 : tfInMinutes <= 5 ? 50 : tfInMinutes <= 15 ? 55 : tfInMinutes <= 60 ? 50 : tfInMinutes <= 240 ? 50 : 34) : 50
+emaTrendLen = autoAdaptive ? (tfInMinutes <= 1 ? 89 : tfInMinutes <= 5 ? 144 : tfInMinutes <= 15 ? 200 : tfInMinutes <= 60 ? 200 : tfInMinutes <= 240 ? 200 : 89) : 200
+
+// Pivot Length
+pivotLength = not autoAdaptive ? manualPivotLen :
+     tfInMinutes <= 1 ? (isHighSens ? 8 : isMedSens ? 12 : 15) :
+     tfInMinutes <= 5 ? (isHighSens ? 10 : isMedSens ? 14 : 18) :
+     tfInMinutes <= 15 ? (isHighSens ? 12 : isMedSens ? 16 : 20) :
+     tfInMinutes <= 30 ? (isHighSens ? 14 : isMedSens ? 18 : 24) :
+     tfInMinutes <= 60 ? (isHighSens ? 16 : isMedSens ? 21 : 28) :
+     tfInMinutes <= 240 ? (isHighSens ? 18 : isMedSens ? 24 : 32) :
+     tfInMinutes <= 1440 ? (isHighSens ? 10 : isMedSens ? 14 : 20) :
+     (isHighSens ? 8 : isMedSens ? 12 : 16)
+
+// Zone Width
+baseZoneWidth = autoAdaptive ? (tfInMinutes <= 1 ? 0.8 : tfInMinutes <= 5 ? 1.2 : tfInMinutes <= 15 ? 1.8 : tfInMinutes <= 30 ? 2.5 : tfInMinutes <= 60 ? 4.0 : tfInMinutes <= 240 ? 8.0 : tfInMinutes <= 1440 ? 15.0 : 30.0) : 2.0
+atrMultiplier = autoAdaptive ? (tfInMinutes <= 1 ? 1.0 : tfInMinutes <= 5 ? 1.2 : tfInMinutes <= 15 ? 1.5 : tfInMinutes <= 30 ? 1.8 : tfInMinutes <= 60 ? 2.0 : tfInMinutes <= 240 ? 2.5 : tfInMinutes <= 1440 ? 3.0 : 4.0) : 1.5
+autoHTF = autoAdaptive ? (tfInMinutes <= 1 ? "5" : tfInMinutes <= 5 ? "15" : tfInMinutes <= 15 ? "60" : tfInMinutes <= 30 ? "240" : tfInMinutes <= 60 ? "240" : tfInMinutes <= 240 ? "D" : tfInMinutes <= 1440 ? "W" : "M") : "60"
+
+higherTF = htfConfirm == "" ? autoHTF : htfConfirm
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 📊 BASE CALCULATIONS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+atr = ta.atr(14)
+atrSma20 = ta.sma(atr, 20)
+zoneSize = (baseZoneWidth * zoneWidthMult) + (atr * atrMultiplier * 0.1)
+
+emaFast = ta.ema(close, emaFastLen)
+emaSlow = ta.ema(close, emaSlowLen)
+emaTrend = ta.ema(close, emaTrendLen)
+
+avgVolume = ta.sma(volume, 20)
+highVolume = volume > avgVolume * 1.5
+institutionalVolume = volume > avgVolume * instVolumeThreshold
+
+inLondonSession = time(timeframe.period, londonSession)
+inNYSession = time(timeframe.period, nySession)
+inActiveSession = not useSessionFilter or (not na(inLondonSession) or not na(inNYSession))
+
+// Fibonacci Levels
+highestHigh = ta.highest(high, fibLookback)
+lowestLow = ta.lowest(low, fibLookback)
+fibRange = highestHigh - lowestLow
+fib236 = highestHigh - fibRange * 0.236
+fib382 = highestHigh - fibRange * 0.382
+fib500 = highestHigh - fibRange * 0.500
+fib618 = highestHigh - fibRange * 0.618
+fib786 = highestHigh - fibRange * 0.786
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 🔍 MTF DATA
+// ═══════════════════════════════════════════════════════════════════════════════
+
+htfEmaFast = request.security(syminfo.tickerid, higherTF, ta.ema(close, emaFastLen), lookahead=barmerge.lookahead_off)
+htfEmaSlow = request.security(syminfo.tickerid, higherTF, ta.ema(close, emaSlowLen), lookahead=barmerge.lookahead_off)
+htfHigh = request.security(syminfo.tickerid, higherTF, high, lookahead=barmerge.lookahead_off)
+htfLow = request.security(syminfo.tickerid, higherTF, low, lookahead=barmerge.lookahead_off)
+
+htfTrend = htfEmaFast > htfEmaSlow ? 1 : htfEmaFast < htfEmaSlow ? -1 : 0
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 🎯 PIVOT & IMBALANCE DETECTION
+// ═══════════════════════════════════════════════════════════════════════════════
+
+pivotHighRaw = ta.pivothigh(high, pivotLength, pivotLength)
+pivotLowRaw = ta.pivotlow(low, pivotLength, pivotLength)
+
+// Volume Filter
+pivotHigh = pivotHighRaw
+pivotLow = pivotLowRaw
+
+if useVolumeFilter
+    pivotBarVolume = volume[pivotLength]
+    avgVolAtPivot = ta.sma(volume, 20)[pivotLength]
+    
+    if not na(pivotHighRaw) and pivotBarVolume < avgVolAtPivot * 0.7
+        pivotHigh := na
+    
+    if not na(pivotLowRaw) and pivotBarVolume < avgVolAtPivot * 0.7
+        pivotLow := na
+
+// Imbalance Detection (FVG-like zones)
+bullishImbalance = low[0] > high[2] and (low[0] - high[2]) > atr * imbalanceThreshold
+bearishImbalance = high[0] < low[2] and (low[2] - high[0]) > atr * imbalanceThreshold
+
+imbalanceHigh = bearishImbalance ? low[2] : na
+imbalanceLow = bullishImbalance ? high[2] : na
+imbalanceHighBottom = bearishImbalance ? high[0] : na
+imbalanceLowTop = bullishImbalance ? low[0] : na
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 🧮 CONFLUENCE CALCULATION FUNCTIONS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Check proximity to psychological level
+isPsychLevel(float price) =>
+    result = false
+    if usePsychLevels
+        for i = 0 to array.size(PSYCH_LEVELS) - 1
+            if math.abs(price - array.get(PSYCH_LEVELS, i)) <= psychProximity
+                result := true
+                break
+    result
+
+// Check proximity to Fibonacci level
+isFibLevel(float price) =>
+    result = false
+    if useFibonacci
+        fibTolerance = atr * 0.5
+        if math.abs(price - fib236) < fibTolerance or math.abs(price - fib382) < fibTolerance or math.abs(price - fib500) < fibTolerance or math.abs(price - fib618) < fibTolerance or math.abs(price - fib786) < fibTolerance
+            result := true
+    result
+
+// Check round numbers ($5, $10 intervals)
+isRoundNumber(float price) =>
+    result = false
+    if useRoundNumbers
+        mod5 = price % 5
+        mod10 = price % 10
+        if mod5 < 1 or mod5 > 4 or mod10 < 1.5 or mod10 > 8.5
+            result := true
+    result
+
+// Check MTF alignment
+isMTFAligned(bool isRes) =>
+    result = false
+    if useMTF
+        if isRes and htfTrend == -1
+            result := true
+        if not isRes and htfTrend == 1
+            result := true
+    result
+
+// Calculate comprehensive confluence score
+calcConfluenceScore(float level, bool isRes, int touches, int age, bool volConfirm, bool isImbalance) =>
+    score = 0.0
+    
+    // Base score from touches (max 25)
+    score += math.min(touches * 8, 25)
+    
+    // Age bonus (max 15)
+    if age > 100
+        score += 15
+    else if age > 50
+        score += 10
+    else if age > 20
+        score += 5
+    
+    // Volume confirmation (max 15)
+    if volConfirm
+        score += 15
+    
+    // Psychological level (max 12)
+    if isPsychLevel(level)
+        score += 12
+    
+    // Fibonacci confluence (max 10)
+    if isFibLevel(level)
+        score += 10
+    
+    // Round number (max 8)
+    if isRoundNumber(level)
+        score += 8
+    
+    // MTF alignment (max 10)
+    if isMTFAligned(isRes)
+        score += 10
+    
+    // Imbalance origin bonus (max 5)
+    if isImbalance
+        score += 5
+    
+    math.min(score, 100)
+
+// Calculate freshness score
+calcFreshness(int age, int mitigationCount) =>
+    baseFresh = 100.0
+    // Decay over time
+    ageDecay = (age / 100.0) * freshnessDecay
+    // Decay from mitigations
+    mitDecay = mitigationCount * 15.0
+    math.max(baseFresh - ageDecay - mitDecay, 0)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 🎨 COLOR FUNCTIONS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Get zone color based on style and strength
+getZoneColor(bool isRes, float strength, float freshness) =>
+    color result = na
+
+    if visualStyle == "Simple"
+        result := isRes ? resistanceColor : supportColor
+
+    else if visualStyle == "Gradient"
+        // Gradient from weak to strong
+        if strength >= 80
+            result := isRes ? color.new(#FF1744, 40) : color.new(#00E676, 40)
+        else if strength >= 60
+            result := isRes ? color.new(#FF5252, 55) : color.new(#4CAF50, 55)
+        else if strength >= 40
+            result := isRes ? color.new(#FF8A80, 65) : color.new(#81C784, 65)
+        else
+            result := isRes ? color.new(#FFCDD2, 75) : color.new(#C8E6C9, 75)
+
+    else if visualStyle == "Heatmap"
+        // Heat map style - combines strength and freshness
+        combined = (strength * 0.6 + freshness * 0.4)
+        if combined >= 80
+            result := color.new(#FFD700, 35)  // Gold - Very strong & fresh
+        else if combined >= 60
+            result := color.new(#FF6B35, 50)  // Orange
+        else if combined >= 40
+            result := isRes ? color.new(#FF5252, 60) : color.new(#4CAF50, 60)
+        else
+            result := color.new(#9E9E9E, 70)  // Gray - Weak
+    
+    result
+
+// Get border color based on zone quality
+getBorderColor(bool isRes, float strength, bool isInstitutional) =>
+    if isInstitutional
+        color.new(#FFD700, 20)  // Gold border for institutional
+    else if strength >= 70
+        isRes ? color.new(#D32F2F, 30) : color.new(#388E3C, 30)
+    else
+        isRes ? color.new(#EF5350, 50) : color.new(#66BB6A, 50)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 📦 ZONE MANAGEMENT SYSTEM
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Zone Arrays
+var array<box> zoneBoxes = array.new_box()
+var array<float> zoneLevels = array.new_float()
+var array<float> zoneTop = array.new_float()
+var array<float> zoneBottom = array.new_float()
+var array<int> zoneTouches = array.new_int()
+var array<int> zoneCreatedBar = array.new_int()
+var array<bool> zoneIsResistance = array.new_bool()
+var array<float> zoneStrength = array.new_float()
+var array<float> zoneFreshness = array.new_float()
+var array<int> zoneMitigations = array.new_int()
+var array<bool> zoneIsImbalance = array.new_bool()
+var array<bool> zoneIsInstitutional = array.new_bool()
+var array<label> zoneLabels = array.new_label()
+var array<line> liquidityLines = array.new_line()
+
+// Liquidity tracking
+var array<float> equalHighs = array.new_float()
+var array<float> equalLows = array.new_float()
+var array<int> equalHighBars = array.new_int()
+var array<int> equalLowBars = array.new_int()
+
+zonesCount() => array.size(zoneLevels)
+
+// Find nearby zone with improved logic
+findNearbyZone(float level, float threshold) =>
+    int result = -1
+    float minDist = threshold
+    int sz = zonesCount()
+    if sz > 0
+        for i = 0 to sz - 1
+            zTop = array.get(zoneTop, i)
+            zBottom = array.get(zoneBottom, i)
+            // Check if level is within zone or very close
+            if level >= zBottom - threshold and level <= zTop + threshold
+                lvl = array.get(zoneLevels, i)
+                dist = math.abs(level - lvl)
+                if dist < minDist
+                    minDist := dist
+                    result := i
+    result
+
+// Remove zone
+removeZone(int idx) =>
+    if idx >= 0 and idx < zonesCount()
+        b = array.get(zoneBoxes, idx)
+        box.delete(b)
+        array.remove(zoneBoxes, idx)
+        array.remove(zoneLevels, idx)
+        array.remove(zoneTop, idx)
+        array.remove(zoneBottom, idx)
+        array.remove(zoneTouches, idx)
+        array.remove(zoneCreatedBar, idx)
+        array.remove(zoneIsResistance, idx)
+        array.remove(zoneStrength, idx)
+        array.remove(zoneFreshness, idx)
+        array.remove(zoneMitigations, idx)
+        array.remove(zoneIsImbalance, idx)
+        array.remove(zoneIsInstitutional, idx)
+    
+
+// Smart merge nearby zones
+mergeZones(int idx1, int idx2) =>
+    if idx1 >= 0 and idx2 >= 0 and idx1 != idx2 and idx1 < zonesCount() and idx2 < zonesCount()
+        // Keep the stronger zone, merge properties
+        str1 = array.get(zoneStrength, idx1)
+        str2 = array.get(zoneStrength, idx2)
+        keepIdx = str1 >= str2 ? idx1 : idx2
+        removeIdx = str1 >= str2 ? idx2 : idx1
+        
+        // Combine touches and strength
+        combinedTouches = array.get(zoneTouches, idx1) + array.get(zoneTouches, idx2)
+        array.set(zoneTouches, keepIdx, combinedTouches)
+        
+        // Expand zone to cover both
+        newTop = math.max(array.get(zoneTop, idx1), array.get(zoneTop, idx2))
+        newBottom = math.min(array.get(zoneBottom, idx1), array.get(zoneBottom, idx2))
+        array.set(zoneTop, keepIdx, newTop)
+        array.set(zoneBottom, keepIdx, newBottom)
+        array.set(zoneLevels, keepIdx, (newTop + newBottom) / 2)
+        
+        // Update box
+        b = array.get(zoneBoxes, keepIdx)
+        box.set_top(b, newTop)
+        box.set_bottom(b, newBottom)
+        
+        // Remove the weaker zone
+        removeZone(removeIdx)
+
+
+// Add new zone with full properties
+addZone(float level, float top, float bottom, bool isRes, bool isImbalance, bool isInst) =>
+    age = 0
+    mitCount = 0
+    touches = 1
+    
+    strength = calcConfluenceScore(level, isRes, touches, age, highVolume, isImbalance)
+    freshness = calcFreshness(age, mitCount)
+    
+    zColor = getZoneColor(isRes, strength, freshness)
+    bColor = getBorderColor(isRes, strength, isInst)
+    
+    newBox = box.new(
+         bar_index - (isImbalance ? 2 : pivotLength), top,
+         bar_index + 50, bottom,
+         bgcolor = zColor,
+         border_color = bColor,
+         border_width = isInst ? 2 : 1,
+         border_style = isImbalance ? line.style_dashed : line.style_solid,
+         extend = extend.right
+         )
+    
+    array.push(zoneBoxes, newBox)
+    array.push(zoneLevels, level)
+    array.push(zoneTop, top)
+    array.push(zoneBottom, bottom)
+    array.push(zoneTouches, touches)
+    array.push(zoneCreatedBar, bar_index)
+    array.push(zoneIsResistance, isRes)
+    array.push(zoneStrength, strength)
+    array.push(zoneFreshness, freshness)
+    array.push(zoneMitigations, mitCount)
+    array.push(zoneIsImbalance, isImbalance)
+    array.push(zoneIsInstitutional, isInst)
+
+// Update all zones
+updateZones() =>
+    int sz = zonesCount()
+    if sz > 0
+        for i = sz - 1 to 0
+            if i < zonesCount()
+                lvl = array.get(zoneLevels, i)
+                top = array.get(zoneTop, i)
+                bottom = array.get(zoneBottom, i)
+                isRes = array.get(zoneIsResistance, i)
+                isImb = array.get(zoneIsImbalance, i)
+                isInst = array.get(zoneIsInstitutional, i)
+
+                // Check for break
+                broken = isRes ? (close > top and close[1] <= top and close > open) : (close < bottom and close[1] >= bottom and close < open)
+
+                if broken
+                    removeZone(i)
+                else
+                    // Check for touch/mitigation
+                    touched = false
+                    mitigated = false
+
+                    if isRes
+                        touched := high >= bottom and high <= top and close < lvl
+                        mitigated := high >= lvl and close < lvl  // Touched but rejected
+                    else
+                        touched := low <= top and low >= bottom and close > lvl
+                        mitigated := low <= lvl and close > lvl  // Touched but rejected
+
+                    if touched
+                        newTouches = array.get(zoneTouches, i) + 1
+                        array.set(zoneTouches, i, newTouches)
+
+                        if mitigated and trackFreshness
+                            newMit = array.get(zoneMitigations, i) + 1
+                            array.set(zoneMitigations, i, newMit)
+
+                        // Recalculate scores
+                        age = bar_index - array.get(zoneCreatedBar, i)
+                        mitCount = array.get(zoneMitigations, i)
+                        newStr = calcConfluenceScore(lvl, isRes, newTouches, age, highVolume, isImb)
+                        newFresh = calcFreshness(age, mitCount)
+                        array.set(zoneStrength, i, newStr)
+                        array.set(zoneFreshness, i, newFresh)
+
+                        // Update visuals
+                        b = array.get(zoneBoxes, i)
+                        box.set_bgcolor(b, getZoneColor(isRes, newStr, newFresh))
+                        box.set_border_color(b, getBorderColor(isRes, newStr, isInst))
+
+                    // Update box extension
+                    b = array.get(zoneBoxes, i)
+                    box.set_right(b, bar_index + 50)
+    true  // Return a consistent value
+
+// Execute zone update
+updateZones()
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 🆕 CREATE NEW ZONES
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Resistance from Pivot High
+if not na(pivotHigh) and inActiveSession
+    nearIdx = findNearbyZone(pivotHigh, zoneSize * mergeDistance * 2)
+    isInst = institutionalVolume[pivotLength]
+    
+    if nearIdx == -1
+        // Count resistance zones
+        resCount = 0
+        oldestIdx = -1
+        oldestBar = bar_index
+        
+        int currentSz = zonesCount()
+        if currentSz > 0
+            for i = 0 to currentSz - 1
+                if array.get(zoneIsResistance, i)
+                    resCount += 1
+                    cb = array.get(zoneCreatedBar, i)
+                    if cb < oldestBar
+                        oldestBar := cb
+                        oldestIdx := i
+        
+        if resCount >= maxZones and oldestIdx != -1
+            removeZone(oldestIdx)
+        
+        addZone(pivotHigh, pivotHigh + zoneSize, pivotHigh - zoneSize, true, false, isInst)
+    
+    else if nearIdx >= 0 and nearIdx < zonesCount()
+        if smartMerge
+            // Strengthen existing zone
+            newTouches = array.get(zoneTouches, nearIdx) + 1
+            array.set(zoneTouches, nearIdx, newTouches)
+            
+            age = bar_index - array.get(zoneCreatedBar, nearIdx)
+            isImb = array.get(zoneIsImbalance, nearIdx)
+            newStr = calcConfluenceScore(pivotHigh, true, newTouches, age, highVolume, isImb)
+            array.set(zoneStrength, nearIdx, newStr)
+            
+            b = array.get(zoneBoxes, nearIdx)
+            freshVal = array.get(zoneFreshness, nearIdx)
+            box.set_bgcolor(b, getZoneColor(true, newStr, freshVal))
+
+// Support from Pivot Low
+if not na(pivotLow) and inActiveSession
+    nearIdx = findNearbyZone(pivotLow, zoneSize * mergeDistance * 2)
+    isInst = institutionalVolume[pivotLength]
+    
+    if nearIdx == -1
+        // Count support zones
+        supCount = 0
+        oldestIdx = -1
+        oldestBar = bar_index
+        
+        int currentSz = zonesCount()
+        if currentSz > 0
+            for i = 0 to currentSz - 1
+                if not array.get(zoneIsResistance, i)
+                    supCount += 1
+                    cb = array.get(zoneCreatedBar, i)
+                    if cb < oldestBar
+                        oldestBar := cb
+                        oldestIdx := i
+        
+        if supCount >= maxZones and oldestIdx != -1
+            removeZone(oldestIdx)
+        
+        addZone(pivotLow, pivotLow + zoneSize, pivotLow - zoneSize, false, false, isInst)
+    
+    else if nearIdx >= 0 and nearIdx < zonesCount()
+        if smartMerge
+            newTouches = array.get(zoneTouches, nearIdx) + 1
+            array.set(zoneTouches, nearIdx, newTouches)
+            
+            age = bar_index - array.get(zoneCreatedBar, nearIdx)
+            isImb = array.get(zoneIsImbalance, nearIdx)
+            newStr = calcConfluenceScore(pivotLow, false, newTouches, age, highVolume, isImb)
+            array.set(zoneStrength, nearIdx, newStr)
+            
+            b = array.get(zoneBoxes, nearIdx)
+            freshVal = array.get(zoneFreshness, nearIdx)
+            box.set_bgcolor(b, getZoneColor(false, newStr, freshVal))
+
+// Imbalance Zones (Bearish)
+if useImbalanceDetection and bearishImbalance and inActiveSession
+    level = (imbalanceHigh + imbalanceHighBottom) / 2
+    nearIdx = findNearbyZone(level, zoneSize)
+    
+    if nearIdx == -1
+        resCount = 0
+        int cSz = zonesCount()
+        if cSz > 0
+            for i = 0 to cSz - 1
+                if array.get(zoneIsResistance, i)
+                    resCount += 1
+        
+        if resCount < maxZones
+            addZone(level, imbalanceHigh, imbalanceHighBottom, true, true, institutionalVolume)
+
+// Imbalance Zones (Bullish)
+if useImbalanceDetection and bullishImbalance and inActiveSession
+    level = (imbalanceLow + imbalanceLowTop) / 2
+    nearIdx = findNearbyZone(level, zoneSize)
+    
+    if nearIdx == -1
+        supCount = 0
+        int cSz = zonesCount()
+        if cSz > 0
+            for i = 0 to cSz - 1
+                if not array.get(zoneIsResistance, i)
+                    supCount += 1
+        
+        if supCount < maxZones
+            addZone(level, imbalanceLowTop, imbalanceLow, false, true, institutionalVolume)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 💧 LIQUIDITY DETECTION
+// ═══════════════════════════════════════════════════════════════════════════════
+
+if showLiquidity
+    // Find equal highs (potential buy-side liquidity)
+    if not na(pivotHigh)
+        float tolerance = atr * 0.2
+        bool foundEqual = false
+        
+        int ehSize = array.size(equalHighs)
+        if ehSize > 0
+            for i = 0 to ehSize - 1
+                if math.abs(pivotHigh - array.get(equalHighs, i)) < tolerance
+                    foundEqual := true
+                    break
+        
+        if foundEqual
+            // Create liquidity line
+            if array.size(liquidityLines) < 50
+                newLine = line.new(bar_index - pivotLength, pivotHigh, bar_index + 20, pivotHigh, 
+                     color=liquidityColor, style=line.style_dotted, width=2, extend=extend.right)
+                array.push(liquidityLines, newLine)
+        
+        // Store for comparison
+        if array.size(equalHighs) >= 10
+            array.shift(equalHighs)
+            array.shift(equalHighBars)
+        array.push(equalHighs, pivotHigh)
+        array.push(equalHighBars, bar_index)
+    
+    // Find equal lows (potential sell-side liquidity)
+    if not na(pivotLow)
+        float tolerance = atr * 0.2
+        bool foundEqual = false
+        
+        int elSize = array.size(equalLows)
+        if elSize > 0
+            for i = 0 to elSize - 1
+                if math.abs(pivotLow - array.get(equalLows, i)) < tolerance
+                    foundEqual := true
+                    break
+        
+        if foundEqual
+            if array.size(liquidityLines) < 50
+                newLine = line.new(bar_index - pivotLength, pivotLow, bar_index + 20, pivotLow, 
+                     color=liquidityColor, style=line.style_dotted, width=2, extend=extend.right)
+                array.push(liquidityLines, newLine)
+        
+        if array.size(equalLows) >= 10
+            array.shift(equalLows)
+            array.shift(equalLowBars)
+        array.push(equalLows, pivotLow)
+        array.push(equalLowBars, bar_index)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 📈 TREND DETECTION SYSTEM
+// ═══════════════════════════════════════════════════════════════════════════════
+
+var float lastHH = na
+var float lastHL = na
+var float lastLH = na
+var float lastLL = na
+var int structureTrend = 0
+
+if not na(pivotHigh)
+    if na(lastHH) or pivotHigh > lastHH
+        lastHH := pivotHigh
+        if not na(lastHL) and lastHL > nz(lastLL)
+            structureTrend := 1
+    else
+        lastLH := pivotHigh
+        if pivotHigh < nz(lastHH) * 0.998
+            structureTrend := structureTrend == 1 ? 0 : structureTrend
+
+if not na(pivotLow)
+    if na(lastLL) or pivotLow < lastLL
+        lastLL := pivotLow
+        if not na(lastLH) and lastLH < nz(lastHH)
+            structureTrend := -1
+    else
+        lastHL := pivotLow
+        if pivotLow > nz(lastLL) * 1.002
+            structureTrend := structureTrend == -1 ? 0 : structureTrend
+
+emaTrendVal = emaFast > emaSlow and close > emaTrend ? 1 : emaFast < emaSlow and close < emaTrend ? -1 : 0
+
+advancedTrend = 0
+if trendConfirmation == "Advanced Combined"
+    score = 0
+    score += structureTrend * 2
+    score += emaTrendVal * 2
+    if useMTF
+        score += htfTrend * 3
+    score += close > emaTrend ? 1 : close < emaTrend ? -1 : 0
+
+    threshold = useMTF ? 4 : 3
+    advancedTrend := score >= threshold ? 1 : score <= -threshold ? -1 : 0
+else if trendConfirmation == "Price Structure"
+    advancedTrend := structureTrend
+else
+    advancedTrend := emaTrendVal
+
+trendColor = advancedTrend == 1 ? uptrendColor : advancedTrend == -1 ? downtrendColor : color.gray
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 🎨 VISUAL DISPLAY
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// EMAs
+plot(showEMA ? emaFast : na, "EMA Fast", color=color.new(color.blue, 30), linewidth=1)
+plot(showEMA ? emaSlow : na, "EMA Slow", color=color.new(color.orange, 30), linewidth=1)
+plot(showEMA ? emaTrend : na, "EMA Trend", color=color.new(color.purple, 50), linewidth=2)
+
+// Pivots
+plotshape(pivotHigh, "Pivot High", shape.triangledown, location.abovebar, color.new(color.red, 20), offset=-pivotLength, size=size.tiny)
+plotshape(pivotLow, "Pivot Low", shape.triangleup, location.belowbar, color.new(color.green, 20), offset=-pivotLength, size=size.tiny)
+
+// Trend Background
+bgcolor(color.new(trendColor, 95), title="Trend Background")
+bgcolor(useSessionFilter and inActiveSession ? color.new(color.blue, 97) : na, title="Active Session")
+
+// Zone Labels with Confluence Details
+if showConfluenceLabel and barstate.islast
+    // Delete old labels
+    for lbl in zoneLabels
+        label.delete(lbl)
+    array.clear(zoneLabels)
+
+    int labelSz = zonesCount()
+    if labelSz > 0
+        for i = 0 to labelSz - 1
+            lvl = array.get(zoneLevels, i)
+            top = array.get(zoneTop, i)
+            bottom = array.get(zoneBottom, i)
+            isRes = array.get(zoneIsResistance, i)
+            zStr = array.get(zoneStrength, i)
+            zFresh = array.get(zoneFreshness, i)
+            touches = array.get(zoneTouches, i)
+            mitCount = array.get(zoneMitigations, i)
+            isImb = array.get(zoneIsImbalance, i)
+            isInst = array.get(zoneIsInstitutional, i)
+            
+            // Build label text
+            labelText = ""
+
+            // Strength indicator
+            strengthIcon = zStr >= 80 ? "**" : zStr >= 60 ? "*" : zStr >= 40 ? "+" : ""
+            labelText += strengthIcon + str.tostring(zStr, "#") + "%"
+
+            // Confluence indicators
+            confIcons = ""
+            if isPsychLevel(lvl)
+                confIcons += " $"
+            if isFibLevel(lvl)
+                confIcons += " Fib"
+            if isMTFAligned(isRes)
+                confIcons += " MTF"
+            if isInst
+                confIcons += " Inst"
+            if isImb
+                confIcons += " Imb"
+
+            labelText += confIcons
+
+            // Mitigation status
+            if showMitigationStatus and trackFreshness
+                freshIcon = zFresh >= 80 ? "F" : zFresh >= 50 ? "f" : "x"
+                labelText += "\n" + freshIcon + ":" + str.tostring(touches) + "T"
+                if mitCount > 0
+                    labelText += " " + str.tostring(mitCount) + "M"
+            
+            labelY = isRes ? top + zoneSize * 0.3 : bottom - zoneSize * 0.3
+            labelStyle = isRes ? label.style_label_down : label.style_label_up
+            
+            // Label color based on strength
+            labelBgColor = zStr >= 70 ? color.new(#FFD700, 15) : 
+                           isRes ? color.new(#FF5252, 30) : color.new(#4CAF50, 30)
+            
+            newLabel = label.new(bar_index + 8, labelY, labelText,
+                 style=labelStyle, color=labelBgColor, textcolor=color.white, size=size.small)
+            array.push(zoneLabels, newLabel)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 📊 PROFESSIONAL DASHBOARD
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Dashboard position
+tablePos = dashboardPosition == "Top Right" ? position.top_right :
+           dashboardPosition == "Top Left" ? position.top_left :
+           dashboardPosition == "Bottom Right" ? position.bottom_right :
+           position.bottom_left
+
+var table mainDash = na
+
+if dashboardStyle != "Minimal"
+    if na(mainDash)
+        mainDash := table.new(tablePos, 3, 12, 
+             bgcolor=color.new(#0d1117, 5), 
+             border_color=color.new(#30363d, 50), 
+             border_width=1,
+             frame_color=color.new(#58a6ff, 30),
+             frame_width=2)
+
+if barstate.islast and dashboardStyle != "Minimal"
+    // Header
+    table.cell(mainDash, 0, 0, "XAUUSD Pro v3", text_color=#FFD700, text_size=size.small, bgcolor=color.new(#161b22, 10))
+    table.merge_cells(mainDash, 0, 0, 2, 0)
+
+    // Timeframe & Trend
+    trendText = advancedTrend == 1 ? "BULL" : advancedTrend == -1 ? "BEAR" : "NEUTRAL"
+    trendBg = advancedTrend == 1 ? color.new(#238636, 50) : advancedTrend == -1 ? color.new(#da3633, 50) : color.new(#6e7681, 50)
+    table.cell(mainDash, 0, 1, "Timeframe", text_color=#8b949e, text_size=size.tiny, bgcolor=color.new(#21262d, 10))
+    table.cell(mainDash, 1, 1, timeframe.period, text_color=#c9d1d9, text_size=size.tiny, bgcolor=color.new(#21262d, 10))
+    table.cell(mainDash, 2, 1, trendText, text_color=color.white, text_size=size.tiny, bgcolor=trendBg)
+
+    // HTF Trend
+    if useMTF
+        htfTrendText = htfTrend == 1 ? "UP" : htfTrend == -1 ? "DOWN" : "FLAT"
+        htfColor = htfTrend == 1 ? #3fb950 : htfTrend == -1 ? #f85149 : #8b949e
+        table.cell(mainDash, 0, 2, "HTF " + higherTF, text_color=#8b949e, text_size=size.tiny)
+        table.cell(mainDash, 1, 2, htfTrendText, text_color=htfColor, text_size=size.tiny)
+        table.cell(mainDash, 2, 2, htfTrend == advancedTrend and htfTrend != 0 ? "Aligned" : "Divergent",
+             text_color=htfTrend == advancedTrend and htfTrend != 0 ? #3fb950 : #f85149, text_size=size.tiny)
+    
+    // Separator
+    table.cell(mainDash, 0, 3, "───────────────────", text_color=#30363d, text_size=size.tiny)
+    table.merge_cells(mainDash, 0, 3, 2, 3)
+    
+    // Find nearest zones
+    nearestRes = 0.0
+    nearestResStr = 0.0
+    nearestResFresh = 0.0
+    nearestSup = 0.0
+    nearestSupStr = 0.0
+    nearestSupFresh = 0.0
+    
+    int tableSz = zonesCount()
+    if tableSz > 0
+        for i = 0 to tableSz - 1
+            if array.get(zoneIsResistance, i)
+                lvl = array.get(zoneLevels, i)
+                if lvl > close and (nearestRes == 0.0 or lvl < nearestRes)
+                    nearestRes := lvl
+                    nearestResStr := array.get(zoneStrength, i)
+                    nearestResFresh := array.get(zoneFreshness, i)
+            else
+                lvl = array.get(zoneLevels, i)
+                if lvl < close and (nearestSup == 0.0 or lvl > nearestSup)
+                    nearestSup := lvl
+                    nearestSupStr := array.get(zoneStrength, i)
+                    nearestSupFresh := array.get(zoneFreshness, i)
+    
+    // Resistance info
+    table.cell(mainDash, 0, 4, "Resistance", text_color=#f85149, text_size=size.tiny)
+    if nearestRes > 0
+        resIcon = nearestResStr >= 70 ? "* " : nearestResStr >= 50 ? "+ " : ""
+        table.cell(mainDash, 1, 4, str.tostring(nearestRes, "#.##"), text_color=#f85149, text_size=size.tiny)
+        table.cell(mainDash, 2, 4, resIcon + str.tostring(nearestResStr, "#") + "% F:" + str.tostring(nearestResFresh, "#") + "%",
+             text_color=#c9d1d9, text_size=size.tiny)
+
+        distRes = ((nearestRes - close) / close) * 100
+        table.cell(mainDash, 0, 5, "  Distance", text_color=#8b949e, text_size=size.tiny)
+        table.cell(mainDash, 1, 5, str.tostring(distRes, "#.##") + "%", text_color=#f85149, text_size=size.tiny)
+        table.cell(mainDash, 2, 5, str.tostring(nearestRes - close, "#.#") + "$", text_color=#8b949e, text_size=size.tiny)
+    else
+        table.cell(mainDash, 1, 4, "---", text_color=#6e7681, text_size=size.tiny)
+        table.cell(mainDash, 2, 4, "", text_color=#6e7681, text_size=size.tiny)
+
+    // Support info
+    table.cell(mainDash, 0, 6, "Support", text_color=#3fb950, text_size=size.tiny)
+    if nearestSup > 0
+        supIcon = nearestSupStr >= 70 ? "* " : nearestSupStr >= 50 ? "+ " : ""
+        table.cell(mainDash, 1, 6, str.tostring(nearestSup, "#.##"), text_color=#3fb950, text_size=size.tiny)
+        table.cell(mainDash, 2, 6, supIcon + str.tostring(nearestSupStr, "#") + "% F:" + str.tostring(nearestSupFresh, "#") + "%",
+             text_color=#c9d1d9, text_size=size.tiny)
+
+        distSup = ((close - nearestSup) / close) * 100
+        table.cell(mainDash, 0, 7, "  Distance", text_color=#8b949e, text_size=size.tiny)
+        table.cell(mainDash, 1, 7, str.tostring(distSup, "#.##") + "%", text_color=#3fb950, text_size=size.tiny)
+        table.cell(mainDash, 2, 7, str.tostring(close - nearestSup, "#.#") + "$", text_color=#8b949e, text_size=size.tiny)
+    else
+        table.cell(mainDash, 1, 6, "---", text_color=#6e7681, text_size=size.tiny)
+        table.cell(mainDash, 2, 6, "", text_color=#6e7681, text_size=size.tiny)
+    
+    // Separator
+    table.cell(mainDash, 0, 8, "───────────────────", text_color=#30363d, text_size=size.tiny)
+    table.merge_cells(mainDash, 0, 8, 2, 8)
+    
+    // Zone stats
+    resZones = 0
+    supZones = 0
+    strongZones = 0
+    freshZones = 0
+    
+    if tableSz > 0
+        for i = 0 to tableSz - 1
+            if array.get(zoneIsResistance, i)
+                resZones += 1
+            else
+                supZones += 1
+            if array.get(zoneStrength, i) >= 70
+                strongZones += 1
+            if array.get(zoneFreshness, i) >= 70
+                freshZones += 1
+    
+    table.cell(mainDash, 0, 9, "Zones", text_color=#8b949e, text_size=size.tiny)
+    table.cell(mainDash, 1, 9, "R:" + str.tostring(resZones) + " S:" + str.tostring(supZones), text_color=#c9d1d9, text_size=size.tiny)
+    table.cell(mainDash, 2, 9, "Str:" + str.tostring(strongZones) + " Frsh:" + str.tostring(freshZones), text_color=#c9d1d9, text_size=size.tiny)
+
+    // ATR & Volatility
+    table.cell(mainDash, 0, 10, "ATR", text_color=#8b949e, text_size=size.tiny)
+    table.cell(mainDash, 1, 10, str.tostring(atr, "#.##"), text_color=#f0883e, text_size=size.tiny)
+    volStatus = atr > atrSma20 * 1.2 ? "High" : atr < atrSma20 * 0.8 ? "Low" : "Normal"
+    table.cell(mainDash, 2, 10, volStatus, text_color=#8b949e, text_size=size.tiny)
+
+    // Price info
+    table.cell(mainDash, 0, 11, "Price", text_color=#8b949e, text_size=size.tiny)
+    table.cell(mainDash, 1, 11, str.tostring(close, "#.##"), text_color=#FFD700, text_size=size.tiny)
+    priceVsEma = close > emaTrend ? "Above EMA" : "Below EMA"
+    table.cell(mainDash, 2, 11, priceVsEma, text_color=close > emaTrend ? #3fb950 : #f85149, text_size=size.tiny)
+
+// Minimal Dashboard
+var table miniDash = na
+if dashboardStyle == "Minimal"
+    if na(miniDash)
+        miniDash := table.new(tablePos, 2, 3, bgcolor=color.new(#0d1117, 20))
+
+if barstate.islast and dashboardStyle == "Minimal"
+    trendIcon = advancedTrend == 1 ? "UP" : advancedTrend == -1 ? "DN" : "--"
+    trendClr = advancedTrend == 1 ? #3fb950 : advancedTrend == -1 ? #f85149 : #8b949e
+    table.cell(miniDash, 0, 0, timeframe.period, text_color=#FFD700, text_size=size.tiny)
+    table.cell(miniDash, 1, 0, trendIcon, text_color=trendClr, text_size=size.tiny)
+
+    int mSz = zonesCount()
+    nearR = 0.0
+    nearS = 0.0
+    if mSz > 0
+        for i = 0 to mSz - 1
+            if array.get(zoneIsResistance, i)
+                lvl = array.get(zoneLevels, i)
+                if lvl > close and (nearR == 0.0 or lvl < nearR)
+                    nearR := lvl
+            else
+                lvl = array.get(zoneLevels, i)
+                if lvl < close and (nearS == 0.0 or lvl > nearS)
+                    nearS := lvl
+
+    table.cell(miniDash, 0, 1, "R: " + (nearR > 0 ? str.tostring(nearR, "#") : "---"), text_color=#f85149, text_size=size.tiny)
+    table.cell(miniDash, 1, 1, "S: " + (nearS > 0 ? str.tostring(nearS, "#") : "---"), text_color=#3fb950, text_size=size.tiny)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 🔔 ALERTS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+nearStrongZone = false
+nearFreshZone = false
+int alertSz = zonesCount()
+if alertSz > 0
+    for i = 0 to alertSz - 1
+        zStr = array.get(zoneStrength, i)
+        zFresh = array.get(zoneFreshness, i)
+        lvl = array.get(zoneLevels, i)
+        dist = math.abs(close - lvl)
+        
+        if zStr >= 70 and dist < zoneSize * 2
+            nearStrongZone := true
+        if zFresh >= 80 and dist < zoneSize * 2
+            nearFreshZone := true
+
+trendChange = advancedTrend != advancedTrend[1] and advancedTrend != 0
+trendAlignment = advancedTrend == htfTrend and advancedTrend != 0
+
+alertcondition(nearStrongZone, "Near Strong Zone", "Price approaching strong zone (70%+)")
+alertcondition(nearFreshZone, "Near Fresh Zone", "Price approaching fresh zone")
+alertcondition(trendChange, "Trend Change", "Trend has changed")
+alertcondition(trendAlignment and advancedTrend == 1, "Bullish Alignment", "Trends aligned - Bullish")
+alertcondition(trendAlignment and advancedTrend == -1, "Bearish Alignment", "Trends aligned - Bearish")
+alertcondition(bullishImbalance, "Bullish Imbalance", "Bullish imbalance detected")
+alertcondition(bearishImbalance, "Bearish Imbalance", "Bearish imbalance detected")
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 📡 WEBHOOK SR ZONE UPDATES (3, 5, 15 min timeframes)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Calculate nearest zones for webhook
+var float webhookNearRes = na
+var float webhookNearSup = na
+var float webhookNearResStr = 0.0
+var float webhookNearSupStr = 0.0
+var float webhookNearResTop = na
+var float webhookNearResBottom = na
+var float webhookNearSupTop = na
+var float webhookNearSupBottom = na
+
+// Update webhook zone data
+if barstate.islast
+    webhookNearRes := na
+    webhookNearSup := na
+    webhookNearResStr := 0.0
+    webhookNearSupStr := 0.0
+    webhookNearResTop := na
+    webhookNearResBottom := na
+    webhookNearSupTop := na
+    webhookNearSupBottom := na
+
+    int whSz = zonesCount()
+    if whSz > 0
+        for i = 0 to whSz - 1
+            lvl = array.get(zoneLevels, i)
+            zStr = array.get(zoneStrength, i)
+            zTop = array.get(zoneTop, i)
+            zBottom = array.get(zoneBottom, i)
+            isRes = array.get(zoneIsResistance, i)
+
+            if isRes
+                if lvl > close and (na(webhookNearRes) or lvl < webhookNearRes)
+                    webhookNearRes := lvl
+                    webhookNearResStr := zStr
+                    webhookNearResTop := zTop
+                    webhookNearResBottom := zBottom
+            else
+                if lvl < close and (na(webhookNearSup) or lvl > webhookNearSup)
+                    webhookNearSup := lvl
+                    webhookNearSupStr := zStr
+                    webhookNearSupTop := zTop
+                    webhookNearSupBottom := zBottom
+
+// Trend values for webhook (numeric for plotting)
+trendNumeric = advancedTrend
+htfTrendNumeric = htfTrend
+
+// Hidden plots for webhook alert placeholders
+plot(nz(webhookNearRes, 0), "NearRes", display=display.none)
+plot(nz(webhookNearResStr, 0), "NearResStr", display=display.none)
+plot(nz(webhookNearResTop, 0), "NearResTop", display=display.none)
+plot(nz(webhookNearResBottom, 0), "NearResBot", display=display.none)
+plot(nz(webhookNearSup, 0), "NearSup", display=display.none)
+plot(nz(webhookNearSupStr, 0), "NearSupStr", display=display.none)
+plot(nz(webhookNearSupTop, 0), "NearSupTop", display=display.none)
+plot(nz(webhookNearSupBottom, 0), "NearSupBot", display=display.none)
+plot(atr, "ATR", display=display.none)
+plot(trendNumeric, "Trend", display=display.none)
+plot(htfTrendNumeric, "HTFTrend", display=display.none)
+
+// SR Zone Update Alert - fires every bar close for webhook consumption
+// Use this alert with "Once Per Bar Close" setting
+// Set up 3 alerts on 3min, 5min, and 15min charts pointing to your webhook URL
+srZoneUpdate = barstate.isconfirmed
+
+alertcondition(srZoneUpdate, "SR Zone Update [Webhook]",
+     '{"type":"sr_update","symbol":"{{ticker}}","timeframe":"{{interval}}","price":{{close}},"resistance":{{plot("NearRes")}},"resistance_strength":{{plot("NearResStr")}},"resistance_top":{{plot("NearResTop")}},"resistance_bottom":{{plot("NearResBot")}},"support":{{plot("NearSup")}},"support_strength":{{plot("NearSupStr")}},"support_top":{{plot("NearSupTop")}},"support_bottom":{{plot("NearSupBot")}},"atr":{{plot("ATR")}},"trend":{{plot("Trend")}},"htf_trend":{{plot("HTFTrend")}},"time":"{{time}}"}')
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 📍 TRADE ENTRY SIGNALS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Signal detection variables
+var int lastLongBar = na
+var int lastShortBar = na
+var float lastLongEntry = na
+var float lastShortEntry = na
+var float lastLongSL = na
+var float lastShortSL = na
+var float lastLongTP = na
+var float lastShortTP = na
+
+// Signal mode thresholds
+aggressiveMode = signalMode == "Aggressive"
+moderateMode = signalMode == "Moderate"
+conservativeMode = signalMode == "Conservative"
+
+// Calculate entry conditions based on mode
+getSignalThreshold() =>
+    aggressiveMode ? 30 : moderateMode ? 50 : 60
+
+// Find nearest support and resistance for entry signals
+findNearestZones() =>
+    float nearRes = na
+    float nearSup = na
+    float nearResStr = 0.0
+    float nearSupStr = 0.0
+    int nearResIdx = -1
+    int nearSupIdx = -1
+
+    int sz = zonesCount()
+    if sz > 0
+        for i = 0 to sz - 1
+            lvl = array.get(zoneLevels, i)
+            zStr = array.get(zoneStrength, i)
+            isRes = array.get(zoneIsResistance, i)
+
+            if isRes
+                if lvl > close and (na(nearRes) or lvl < nearRes)
+                    nearRes := lvl
+                    nearResStr := zStr
+                    nearResIdx := i
+            else
+                if lvl < close and (na(nearSup) or lvl > nearSup)
+                    nearSup := lvl
+                    nearSupStr := zStr
+                    nearSupIdx := i
+
+    [nearRes, nearSup, nearResStr, nearSupStr, nearResIdx, nearSupIdx]
+
+[nearestRes, nearestSup, nearestResStr, nearestSupStr, nearestResIdx, nearestSupIdx] = findNearestZones()
+
+// Check if price touched and bounced from zone
+priceTouchedSupport() =>
+    result = false
+    if not na(nearestSup) and nearestSupIdx >= 0
+        zoneBottom = array.get(zoneBottom, nearestSupIdx)
+        zoneTop = array.get(zoneTop, nearestSupIdx)
+        // Price entered zone and closed above it (bounce)
+        result := low <= zoneTop and close > zoneTop and close > open
+    result
+
+priceTouchedResistance() =>
+    result = false
+    if not na(nearestRes) and nearestResIdx >= 0
+        zoneBottom = array.get(zoneBottom, nearestResIdx)
+        zoneTop = array.get(zoneTop, nearestResIdx)
+        // Price entered zone and closed below it (rejection)
+        result := high >= zoneBottom and close < zoneBottom and close < open
+    result
+
+// Bullish entry conditions
+bullishTouch = priceTouchedSupport()
+bullishStrengthOk = nearestSupStr >= minSignalStrength
+bullishTrendOk = not requireTrendAlign or advancedTrend >= 0
+bullishModeOk = aggressiveMode or (moderateMode and nearestSupStr >= 40) or (conservativeMode and nearestSupStr >= 60)
+
+// Bearish entry conditions
+bearishTouch = priceTouchedResistance()
+bearishStrengthOk = nearestResStr >= minSignalStrength
+bearishTrendOk = not requireTrendAlign or advancedTrend <= 0
+bearishModeOk = aggressiveMode or (moderateMode and nearestResStr >= 40) or (conservativeMode and nearestResStr >= 60)
+
+// Generate signals on bar close
+longSignal = barstate.isconfirmed and bullishTouch and bullishStrengthOk and bullishTrendOk and bullishModeOk
+shortSignal = barstate.isconfirmed and bearishTouch and bearishStrengthOk and bearishTrendOk and bearishModeOk
+
+// Prevent duplicate signals
+longSignal := longSignal and (na(lastLongBar) or bar_index - lastLongBar > 5)
+shortSignal := shortSignal and (na(lastShortBar) or bar_index - lastShortBar > 5)
+
+// Calculate SL and TP
+if longSignal
+    lastLongBar := bar_index
+    lastLongEntry := close
+    lastLongSL := close - atr * slAtrMult
+    lastLongTP := close + (close - lastLongSL) * riskRewardRatio
+
+if shortSignal
+    lastShortBar := bar_index
+    lastShortEntry := close
+    lastShortSL := close + atr * slAtrMult
+    lastShortTP := close - (lastShortSL - close) * riskRewardRatio
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 📊 ENTRY SIGNAL VISUALIZATION
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Keep one drawing per issued signal until its own protection is reached.
+var array<int> activeDirections = array.new_int()
+var array<float> activeStops = array.new_float()
+var array<float> activeTargets = array.new_float()
+var array<label> activeEntries = array.new_label()
+var array<line> activeStopLines = array.new_line()
+var array<line> activeTargetLines = array.new_line()
+var array<label> activeStopLabels = array.new_label()
+var array<label> activeTargetLabels = array.new_label()
+
+trackEntry(int direction, float stop, float target, float strength) =>
+    bool buying = direction == 1
+    color ink = buying ? #087451 : #b92448
+    entryLabel = label.new(bar_index, buying ? low - atr * 0.5 : high + atr * 0.5,
+         (buying ? "LONG" : "SHORT") + "\n" + str.tostring(close, "#.##") + "\nStr: " + str.tostring(strength, "#") + "%",
+         style=buying ? label.style_label_up : label.style_label_down, color=ink, textcolor=color.white, size=size.normal)
+    line slLine = na
+    line tpLine = na
+    label slLabel = na
+    label tpLabel = na
+    if showSLTP
+        slLine := line.new(bar_index, stop, bar_index + 20, stop, color=#b92448, style=line.style_dashed, width=1)
+        tpLine := line.new(bar_index, target, bar_index + 20, target, color=#087451, style=line.style_dashed, width=1)
+        slLabel := label.new(bar_index + 21, stop, "SL " + str.tostring(stop, "#.##"),
+             style=label.style_label_left, color=#b92448, textcolor=color.white, size=size.tiny)
+        tpLabel := label.new(bar_index + 21, target, "TP " + str.tostring(target, "#.##"),
+             style=label.style_label_left, color=#087451, textcolor=color.white, size=size.tiny)
+    array.push(activeDirections, direction)
+    array.push(activeStops, stop)
+    array.push(activeTargets, target)
+    array.push(activeEntries, entryLabel)
+    array.push(activeStopLines, slLine)
+    array.push(activeTargetLines, tpLine)
+    array.push(activeStopLabels, slLabel)
+    array.push(activeTargetLabels, tpLabel)
+
+// Resolve earlier signals before adding entries confirmed at this candle's close.
+if showEntrySignals and barstate.isconfirmed and array.size(activeDirections) > 0
+    for i = array.size(activeDirections) - 1 to 0
+        bool buying = array.get(activeDirections, i) == 1
+        float stop = array.get(activeStops, i)
+        float target = array.get(activeTargets, i)
+        bool stopped = buying ? low <= stop : high >= stop
+        bool reachedTarget = buying ? high >= target : low <= target
+        if stopped or reachedTarget
+            // OHLC cannot tell which occurred first. Use the stop when both levels were touched.
+            string outcome = stopped ? "SL" : "TP"
+            color ink = stopped ? #b92448 : #087451
+            label.delete(array.remove(activeEntries, i))
+            line slLine = array.remove(activeStopLines, i)
+            line tpLine = array.remove(activeTargetLines, i)
+            label slLabel = array.remove(activeStopLabels, i)
+            label tpLabel = array.remove(activeTargetLabels, i)
+            if showSLTP
+                line.delete(slLine)
+                line.delete(tpLine)
+                label.delete(slLabel)
+                label.delete(tpLabel)
+            array.remove(activeDirections, i)
+            array.remove(activeStops, i)
+            array.remove(activeTargets, i)
+            label.new(bar_index, stopped ? stop : target, (buying ? "Long " : "Short ") + outcome,
+                 style=buying == stopped ? label.style_label_up : label.style_label_down,
+                 color=ink, textcolor=color.white, size=size.small)
+
+if showEntrySignals and longSignal
+    trackEntry(1, lastLongSL, lastLongTP, nearestSupStr)
+if showEntrySignals and shortSignal
+    trackEntry(-1, lastShortSL, lastShortTP, nearestResStr)
+
+plotshape(showEntrySignals and longSignal, "Long Signal", shape.triangleup, location.belowbar, display=display.none)
+plotshape(showEntrySignals and shortSignal, "Short Signal", shape.triangledown, location.abovebar, display=display.none)
+
+// Entry signal alerts
+alertcondition(longSignal, "Long Entry Signal", "LONG entry signal at support zone")
+alertcondition(shortSignal, "Short Entry Signal", "SHORT entry signal at resistance zone")
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 📡 WEBHOOK SIGNAL ALERTS (5, 15 min timeframes)
+// ═══════════════════════════════════════════════════════════════════════════════
+// Set up alerts on 5min and 15min charts pointing to your Cloudflare Worker URL
+// Use "Once Per Bar Close" setting for all alerts
+
+// Additional plots for webhook
+plot(nz(lastLongSL, 0), "LongSL", display=display.none)
+plot(nz(lastLongTP, 0), "LongTP", display=display.none)
+plot(nz(lastShortSL, 0), "ShortSL", display=display.none)
+plot(nz(lastShortTP, 0), "ShortTP", display=display.none)
+
+// Buy Signal Webhook Alert
+alertcondition(longSignal, "Buy Signal [Webhook]",
+     '{"type":"signal","signal":"buy","symbol":"{{ticker}}","timeframe":"{{interval}}","price":{{close}},"sl":{{plot("LongSL")}},"tp":{{plot("LongTP")}},"resistance":{{plot("NearRes")}},"resistance_top":{{plot("NearResTop")}},"resistance_bottom":{{plot("NearResBot")}},"support":{{plot("NearSup")}},"support_top":{{plot("NearSupTop")}},"support_bottom":{{plot("NearSupBot")}},"atr":{{plot("ATR")}},"trend":{{plot("Trend")}},"time":"{{time}}","timenow":"{{timenow}}"}')
+
+// Sell Signal Webhook Alert
+alertcondition(shortSignal, "Sell Signal [Webhook]",
+     '{"type":"signal","signal":"sell","symbol":"{{ticker}}","timeframe":"{{interval}}","price":{{close}},"sl":{{plot("ShortSL")}},"tp":{{plot("ShortTP")}},"resistance":{{plot("NearRes")}},"resistance_top":{{plot("NearResTop")}},"resistance_bottom":{{plot("NearResBot")}},"support":{{plot("NearSup")}},"support_top":{{plot("NearSupTop")}},"support_bottom":{{plot("NearSupBot")}},"atr":{{plot("ATR")}},"trend":{{plot("Trend")}},"time":"{{time}}","timenow":"{{timenow}}"}')
+
+if longSignal
+    strategy.entry("Long", strategy.long)
+
+if shortSignal
+    strategy.entry("Short", strategy.short)
+
+if strategy.position_size > 0
+    strategy.exit(
+        "Long Exit",
+        from_entry = "Long",
+        stop = lastLongSL,
+        limit = lastLongTP
+    )
+
+if strategy.position_size < 0
+    strategy.exit(
+        "Short Exit",
+        from_entry = "Short",
+        stop = lastShortSL,
+        limit = lastShortTP
+    )
+
+longCond  = longSignal  and strategy.position_size <= 0
+shortCond = shortSignal and strategy.position_size >= 0
+if longCond
+    strategy.entry("Long", strategy.long)
+
+if shortCond
+    strategy.entry("Short", strategy.short)
+
+
+if barstate.isconfirmed and longSignal
+    strategy.entry("TestLong", strategy.long)

@@ -1,0 +1,30 @@
+{
+  "name": "chartfinance-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.90.10",
+    "lightweight-charts": "5.3.0",
+    "lucide-react": "0.554.0",
+    "monaco-editor": "0.55.1",
+    "pinets": "0.13.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "@types/react": "19.2.5",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "typescript": "5.9.3",
+    "vite": "7.2.2"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
+}

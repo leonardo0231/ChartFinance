@@ -1,0 +1,3558 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "hashes": {
+    "before": "7fece15d60cb6b936b468b92d3997e64bb00cd3cafcba977e82778f7ee526578",
+    "fixed": "2a3be4046e63014eaaeff09ed5fc8e6e4c64c0406685a249e47905bdc77c9cb3",
+    "body": "ee4c0db26618a2c25f00b82469b576887373841f3971d195d9a643ac4ed67575"
+  },
+  "code": {
+    "run.py": "0228802751cd6166f44daac62185fe9c8d0ffdc4e72c39fb708034d7a90ed930",
+    "simulator.py": "e10fc90b14491ec20567645fdd77d86372c1191b5d03346fb82c26c84bccee61",
+    "program.py": "70c465cc6b9dc675089cfbeab84560bebadaae09e49ce960beb7a608801a466c",
+    "replay.py": "566e6a9fb21ce9552688dc75ee35e229fb1500fec6c3f421dc401f0da42db8c9",
+    "compare.py": "c5f5c03405981defc275a5000b615dca29c3f6742386b79f5983e6532b67f83b",
+    "protocol.md": "2f37b851569b31caf5a81424cbfa6b6c11ecc82dfaac85595c82f6f9e76f2927"
+  },
+  "runs": {
+    "dev_before_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 14070.000000000027,
+        "net_return": 4070.0000000000273,
+        "return_pct": 40.70000000000027,
+        "realized_pnl": 4070.0000000000273,
+        "max_drawdown": 3361.0999999999694,
+        "max_drawdown_pct": 22.382157545080638,
+        "trade_count": 173,
+        "win_rate": 22.54335260115607,
+        "profit_factor": 1.3412168110061322,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 11357,
+      "reasons": {
+        "no fresh impulse": 3827,
+        "trend unavailable": 2025,
+        "no retest in range": 956,
+        "waiting for rejection close": 2522,
+        "submitted": 184,
+        "pending or resolving": 319,
+        "insufficient room": 223,
+        "potential reversal": 699,
+        "impulse failed or stale": 451,
+        "opposite swing broken": 118,
+        "occupied": 22,
+        "Withdraw limit | setup expired": 10,
+        "Withdraw limit | first retest already occurred": 1
+      },
+      "samples": {
+        "no fresh impulse": {
+          "bar": {
+            "time": 1767315600,
+            "open": 4318.72,
+            "high": 4335.34,
+            "low": 4318.72,
+            "close": 4330.89,
+            "tick_volume": 2189,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 01:15:00",
+          "atr": 9.030229704883416,
+          "fast": 4319.422737033373,
+          "slow": 4324.151741794422
+        },
+        "trend unavailable": {
+          "bar": {
+            "time": 1767319200,
+            "open": 4348.4,
+            "high": 4353.01,
+            "low": 4344.42,
+            "close": 4348.0,
+            "tick_volume": 2213,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 02:15:00",
+          "atr": 9.173252046053134,
+          "fast": 4327.831580515929,
+          "slow": 4327.079658184365
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1767329100,
+            "open": 4351.42,
+            "high": 4363.17,
+            "low": 4351.13,
+            "close": 4362.89,
+            "tick_volume": 4581,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:00:00",
+          "atr": 8.09214154869596,
+          "fast": 4342.697428660733,
+          "slow": 4334.728401653099
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1767330900,
+            "open": 4369.07,
+            "high": 4370.94,
+            "low": 4365.62,
+            "close": 4369.03,
+            "tick_volume": 4545,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:30:00",
+          "atr": 8.001438376171498,
+          "fast": 4347.269197240275,
+          "slow": 4337.135452557538
+        },
+        "submitted": {
+          "bar": {
+            "time": 1767348900,
+            "open": 4385.14,
+            "high": 4385.77,
+            "low": 4381.69,
+            "close": 4385.35,
+            "tick_volume": 3751,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 10:30:00",
+          "atr": 6.05790332540059,
+          "fast": 4373.941171408232,
+          "slow": 4358.142852622873
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1767349800,
+            "open": 4385.35,
+            "high": 4390.6,
+            "low": 4384.19,
+            "close": 4390.6,
+            "tick_volume": 4228,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 10:45:00",
+          "atr": 6.083053087872031,
+          "fast": 4375.455610371119,
+          "slow": 4359.302036457771
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1767357000,
+            "open": 4386.4,
+            "high": 4396.58,
+            "low": 4384.89,
+            "close": 4393.71,
+            "tick_volume": 5195,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 12:45:00",
+          "atr": 6.239032013557038,
+          "fast": 4382.523219541913,
+          "slow": 4366.697251501872
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1767364200,
+            "open": 4393.25,
+            "high": 4394.54,
+            "low": 4385.29,
+            "close": 4388.12,
+            "tick_volume": 5109,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 14:45:00",
+          "atr": 5.947803676348015,
+          "fast": 4388.322881440175,
+          "slow": 4373.499671501126
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1767366900,
+            "open": 4399.83,
+            "high": 4402.31,
+            "low": 4373.22,
+            "close": 4374.54,
+            "tick_volume": 8057,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 15:30:00",
+          "atr": 7.977027943490034,
+          "fast": 4388.475974034691,
+          "slow": 4375.137021417486
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1767685500,
+            "open": 4463.24,
+            "high": 4464.8,
+            "low": 4449.51,
+            "close": 4452.47,
+            "tick_volume": 7068,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 08:00:00",
+          "atr": 7.526913391286134,
+          "fast": 4458.470529304478,
+          "slow": 4447.656735883212
+        },
+        "occupied": {
+          "bar": {
+            "time": 1767731400,
+            "open": 4486.0,
+            "high": 4487.9,
+            "low": 4482.23,
+            "close": 4486.25,
+            "tick_volume": 5487,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 20:45:00",
+          "atr": 8.001869797588432,
+          "fast": 4480.9168750586205,
+          "slow": 4469.946547966727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1769649300,
+            "open": 5474.76,
+            "high": 5496.18,
+            "low": 5472.09,
+            "close": 5490.46,
+            "tick_volume": 11554,
+            "real_volume": 0
+          },
+          "decision": "2026-01-29 01:30:00",
+          "atr": 24.702447883355465,
+          "fast": 5364.450250433618,
+          "slow": 5310.871413725957
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1770797700,
+            "open": 5054.61,
+            "high": 5061.65,
+            "low": 5053.51,
+            "close": 5056.6,
+            "tick_volume": 5115,
+            "real_volume": 0
+          },
+          "decision": "2026-02-11 08:30:00",
+          "atr": 10.044892114736534,
+          "fast": 5050.815826928966,
+          "slow": 5043.600924924347
+        }
+      },
+      "plans": 184,
+      "statuses": {
+        "filled": 173,
+        "expired": 10,
+        "canceled": 1
+      },
+      "buys": 79,
+      "hit_1R": 87,
+      "expectancy": 23.5260115606938,
+      "ledger_sha256": "e5be1092d07955e0a25bb61ea4b30d5c55c799e01b29281b023a0179d95acb43"
+    },
+    "dev_before_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 13696.599999999495,
+        "net_return": 3696.5999999994947,
+        "return_pct": 36.96599999999495,
+        "realized_pnl": 3696.5999999994947,
+        "max_drawdown": 3443.5000000001874,
+        "max_drawdown_pct": 24.275919165409068,
+        "trade_count": 173,
+        "win_rate": 21.965317919075144,
+        "profit_factor": 1.3049672889871151,
+        "profit_factor_state": "defined",
+        "costs": 121.09999999999926,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 11357,
+      "reasons": {
+        "no fresh impulse": 3827,
+        "trend unavailable": 2025,
+        "no retest in range": 956,
+        "waiting for rejection close": 2522,
+        "submitted": 184,
+        "pending or resolving": 319,
+        "insufficient room": 223,
+        "potential reversal": 699,
+        "impulse failed or stale": 451,
+        "opposite swing broken": 118,
+        "occupied": 22,
+        "Withdraw limit | setup expired": 10,
+        "Withdraw limit | first retest already occurred": 1
+      },
+      "samples": {
+        "no fresh impulse": {
+          "bar": {
+            "time": 1767315600,
+            "open": 4318.72,
+            "high": 4335.34,
+            "low": 4318.72,
+            "close": 4330.89,
+            "tick_volume": 2189,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 01:15:00",
+          "atr": 9.030229704883416,
+          "fast": 4319.422737033373,
+          "slow": 4324.151741794422
+        },
+        "trend unavailable": {
+          "bar": {
+            "time": 1767319200,
+            "open": 4348.4,
+            "high": 4353.01,
+            "low": 4344.42,
+            "close": 4348.0,
+            "tick_volume": 2213,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 02:15:00",
+          "atr": 9.173252046053134,
+          "fast": 4327.831580515929,
+          "slow": 4327.079658184365
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1767329100,
+            "open": 4351.42,
+            "high": 4363.17,
+            "low": 4351.13,
+            "close": 4362.89,
+            "tick_volume": 4581,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:00:00",
+          "atr": 8.09214154869596,
+          "fast": 4342.697428660733,
+          "slow": 4334.728401653099
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1767330900,
+            "open": 4369.07,
+            "high": 4370.94,
+            "low": 4365.62,
+            "close": 4369.03,
+            "tick_volume": 4545,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:30:00",
+          "atr": 8.001438376171498,
+          "fast": 4347.269197240275,
+          "slow": 4337.135452557538
+        },
+        "submitted": {
+          "bar": {
+            "time": 1767348900,
+            "open": 4385.14,
+            "high": 4385.77,
+            "low": 4381.69,
+            "close": 4385.35,
+            "tick_volume": 3751,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 10:30:00",
+          "atr": 6.05790332540059,
+          "fast": 4373.941171408232,
+          "slow": 4358.142852622873
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1767349800,
+            "open": 4385.35,
+            "high": 4390.6,
+            "low": 4384.19,
+            "close": 4390.6,
+            "tick_volume": 4228,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 10:45:00",
+          "atr": 6.083053087872031,
+          "fast": 4375.455610371119,
+          "slow": 4359.302036457771
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1767357000,
+            "open": 4386.4,
+            "high": 4396.58,
+            "low": 4384.89,
+            "close": 4393.71,
+            "tick_volume": 5195,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 12:45:00",
+          "atr": 6.239032013557038,
+          "fast": 4382.523219541913,
+          "slow": 4366.697251501872
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1767364200,
+            "open": 4393.25,
+            "high": 4394.54,
+            "low": 4385.29,
+            "close": 4388.12,
+            "tick_volume": 5109,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 14:45:00",
+          "atr": 5.947803676348015,
+          "fast": 4388.322881440175,
+          "slow": 4373.499671501126
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1767366900,
+            "open": 4399.83,
+            "high": 4402.31,
+            "low": 4373.22,
+            "close": 4374.54,
+            "tick_volume": 8057,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 15:30:00",
+          "atr": 7.977027943490034,
+          "fast": 4388.475974034691,
+          "slow": 4375.137021417486
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1767685500,
+            "open": 4463.24,
+            "high": 4464.8,
+            "low": 4449.51,
+            "close": 4452.47,
+            "tick_volume": 7068,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 08:00:00",
+          "atr": 7.526913391286134,
+          "fast": 4458.470529304478,
+          "slow": 4447.656735883212
+        },
+        "occupied": {
+          "bar": {
+            "time": 1767731400,
+            "open": 4486.0,
+            "high": 4487.9,
+            "low": 4482.23,
+            "close": 4486.25,
+            "tick_volume": 5487,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 20:45:00",
+          "atr": 8.001869797588432,
+          "fast": 4480.9168750586205,
+          "slow": 4469.946547966727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1769649300,
+            "open": 5474.76,
+            "high": 5496.18,
+            "low": 5472.09,
+            "close": 5490.46,
+            "tick_volume": 11554,
+            "real_volume": 0
+          },
+          "decision": "2026-01-29 01:30:00",
+          "atr": 24.702447883355465,
+          "fast": 5364.450250433618,
+          "slow": 5310.871413725957
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1770797700,
+            "open": 5054.61,
+            "high": 5061.65,
+            "low": 5053.51,
+            "close": 5056.6,
+            "tick_volume": 5115,
+            "real_volume": 0
+          },
+          "decision": "2026-02-11 08:30:00",
+          "atr": 10.044892114736534,
+          "fast": 5050.815826928966,
+          "slow": 5043.600924924347
+        }
+      },
+      "plans": 184,
+      "statuses": {
+        "filled": 173,
+        "expired": 10,
+        "canceled": 1
+      },
+      "buys": 79,
+      "hit_1R": 87,
+      "expectancy": 21.36763005780126,
+      "ledger_sha256": "f8780e46c2180ed393772d9fc28a93355cb274e31a2191a94b8981d4fcb0f594"
+    },
+    "dev_fixed_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 14070.000000000027,
+        "net_return": 4070.0000000000273,
+        "return_pct": 40.70000000000027,
+        "realized_pnl": 4070.0000000000273,
+        "max_drawdown": 3361.0999999999694,
+        "max_drawdown_pct": 22.382157545080638,
+        "trade_count": 173,
+        "win_rate": 22.54335260115607,
+        "profit_factor": 1.3412168110061322,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 11357,
+      "reasons": {
+        "no fresh impulse": 3827,
+        "trend unavailable": 2025,
+        "no retest in range": 955,
+        "waiting for rejection close": 2522,
+        "submitted": 184,
+        "pending or resolving": 319,
+        "insufficient room": 222,
+        "potential reversal": 698,
+        "impulse failed or stale": 451,
+        "opposite swing broken": 121,
+        "occupied": 22,
+        "Withdraw limit | setup expired": 10,
+        "Withdraw limit | first retest already occurred": 1
+      },
+      "samples": {
+        "no fresh impulse": {
+          "bar": {
+            "time": 1767315600,
+            "open": 4318.72,
+            "high": 4335.34,
+            "low": 4318.72,
+            "close": 4330.89,
+            "tick_volume": 2189,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 01:15:00",
+          "atr": 9.030229704883416,
+          "fast": 4319.422737033373,
+          "slow": 4324.151741794422
+        },
+        "trend unavailable": {
+          "bar": {
+            "time": 1767319200,
+            "open": 4348.4,
+            "high": 4353.01,
+            "low": 4344.42,
+            "close": 4348.0,
+            "tick_volume": 2213,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 02:15:00",
+          "atr": 9.173252046053134,
+          "fast": 4327.831580515929,
+          "slow": 4327.079658184365
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1767329100,
+            "open": 4351.42,
+            "high": 4363.17,
+            "low": 4351.13,
+            "close": 4362.89,
+            "tick_volume": 4581,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:00:00",
+          "atr": 8.09214154869596,
+          "fast": 4342.697428660733,
+          "slow": 4334.728401653099
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1767330900,
+            "open": 4369.07,
+            "high": 4370.94,
+            "low": 4365.62,
+            "close": 4369.03,
+            "tick_volume": 4545,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:30:00",
+          "atr": 8.001438376171498,
+          "fast": 4347.269197240275,
+          "slow": 4337.135452557538
+        },
+        "submitted": {
+          "bar": {
+            "time": 1767348900,
+            "open": 4385.14,
+            "high": 4385.77,
+            "low": 4381.69,
+            "close": 4385.35,
+            "tick_volume": 3751,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 10:30:00",
+          "atr": 6.05790332540059,
+          "fast": 4373.941171408232,
+          "slow": 4358.142852622873
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1767349800,
+            "open": 4385.35,
+            "high": 4390.6,
+            "low": 4384.19,
+            "close": 4390.6,
+            "tick_volume": 4228,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 10:45:00",
+          "atr": 6.083053087872031,
+          "fast": 4375.455610371119,
+          "slow": 4359.302036457771
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1767357000,
+            "open": 4386.4,
+            "high": 4396.58,
+            "low": 4384.89,
+            "close": 4393.71,
+            "tick_volume": 5195,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 12:45:00",
+          "atr": 6.239032013557038,
+          "fast": 4382.523219541913,
+          "slow": 4366.697251501872
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1767364200,
+            "open": 4393.25,
+            "high": 4394.54,
+            "low": 4385.29,
+            "close": 4388.12,
+            "tick_volume": 5109,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 14:45:00",
+          "atr": 5.947803676348015,
+          "fast": 4388.322881440175,
+          "slow": 4373.499671501126
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1767366900,
+            "open": 4399.83,
+            "high": 4402.31,
+            "low": 4373.22,
+            "close": 4374.54,
+            "tick_volume": 8057,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 15:30:00",
+          "atr": 7.977027943490034,
+          "fast": 4388.475974034691,
+          "slow": 4375.137021417486
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1767685500,
+            "open": 4463.24,
+            "high": 4464.8,
+            "low": 4449.51,
+            "close": 4452.47,
+            "tick_volume": 7068,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 08:00:00",
+          "atr": 7.526913391286134,
+          "fast": 4458.470529304478,
+          "slow": 4447.656735883212
+        },
+        "occupied": {
+          "bar": {
+            "time": 1767731400,
+            "open": 4486.0,
+            "high": 4487.9,
+            "low": 4482.23,
+            "close": 4486.25,
+            "tick_volume": 5487,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 20:45:00",
+          "atr": 8.001869797588432,
+          "fast": 4480.9168750586205,
+          "slow": 4469.946547966727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1769649300,
+            "open": 5474.76,
+            "high": 5496.18,
+            "low": 5472.09,
+            "close": 5490.46,
+            "tick_volume": 11554,
+            "real_volume": 0
+          },
+          "decision": "2026-01-29 01:30:00",
+          "atr": 24.702447883355465,
+          "fast": 5364.450250433618,
+          "slow": 5310.871413725957
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1770797700,
+            "open": 5054.61,
+            "high": 5061.65,
+            "low": 5053.51,
+            "close": 5056.6,
+            "tick_volume": 5115,
+            "real_volume": 0
+          },
+          "decision": "2026-02-11 08:30:00",
+          "atr": 10.044892114736534,
+          "fast": 5050.815826928966,
+          "slow": 5043.600924924347
+        }
+      },
+      "plans": 184,
+      "statuses": {
+        "filled": 173,
+        "expired": 10,
+        "canceled": 1
+      },
+      "buys": 79,
+      "hit_1R": 87,
+      "expectancy": 23.5260115606938,
+      "ledger_sha256": "43a265104f831c484d543deb9709fe9d4ec2179209c131b17a89347c414ad986"
+    },
+    "dev_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 13696.599999999495,
+        "net_return": 3696.5999999994947,
+        "return_pct": 36.96599999999495,
+        "realized_pnl": 3696.5999999994947,
+        "max_drawdown": 3443.5000000001874,
+        "max_drawdown_pct": 24.275919165409068,
+        "trade_count": 173,
+        "win_rate": 21.965317919075144,
+        "profit_factor": 1.3049672889871151,
+        "profit_factor_state": "defined",
+        "costs": 121.09999999999926,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 11357,
+      "reasons": {
+        "no fresh impulse": 3827,
+        "trend unavailable": 2025,
+        "no retest in range": 955,
+        "waiting for rejection close": 2522,
+        "submitted": 184,
+        "pending or resolving": 319,
+        "insufficient room": 222,
+        "potential reversal": 698,
+        "impulse failed or stale": 451,
+        "opposite swing broken": 121,
+        "occupied": 22,
+        "Withdraw limit | setup expired": 10,
+        "Withdraw limit | first retest already occurred": 1
+      },
+      "samples": {
+        "no fresh impulse": {
+          "bar": {
+            "time": 1767315600,
+            "open": 4318.72,
+            "high": 4335.34,
+            "low": 4318.72,
+            "close": 4330.89,
+            "tick_volume": 2189,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 01:15:00",
+          "atr": 9.030229704883416,
+          "fast": 4319.422737033373,
+          "slow": 4324.151741794422
+        },
+        "trend unavailable": {
+          "bar": {
+            "time": 1767319200,
+            "open": 4348.4,
+            "high": 4353.01,
+            "low": 4344.42,
+            "close": 4348.0,
+            "tick_volume": 2213,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 02:15:00",
+          "atr": 9.173252046053134,
+          "fast": 4327.831580515929,
+          "slow": 4327.079658184365
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1767329100,
+            "open": 4351.42,
+            "high": 4363.17,
+            "low": 4351.13,
+            "close": 4362.89,
+            "tick_volume": 4581,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:00:00",
+          "atr": 8.09214154869596,
+          "fast": 4342.697428660733,
+          "slow": 4334.728401653099
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1767330900,
+            "open": 4369.07,
+            "high": 4370.94,
+            "low": 4365.62,
+            "close": 4369.03,
+            "tick_volume": 4545,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:30:00",
+          "atr": 8.001438376171498,
+          "fast": 4347.269197240275,
+          "slow": 4337.135452557538
+        },
+        "submitted": {
+          "bar": {
+            "time": 1767348900,
+            "open": 4385.14,
+            "high": 4385.77,
+            "low": 4381.69,
+            "close": 4385.35,
+            "tick_volume": 3751,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 10:30:00",
+          "atr": 6.05790332540059,
+          "fast": 4373.941171408232,
+          "slow": 4358.142852622873
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1767349800,
+            "open": 4385.35,
+            "high": 4390.6,
+            "low": 4384.19,
+            "close": 4390.6,
+            "tick_volume": 4228,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 10:45:00",
+          "atr": 6.083053087872031,
+          "fast": 4375.455610371119,
+          "slow": 4359.302036457771
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1767357000,
+            "open": 4386.4,
+            "high": 4396.58,
+            "low": 4384.89,
+            "close": 4393.71,
+            "tick_volume": 5195,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 12:45:00",
+          "atr": 6.239032013557038,
+          "fast": 4382.523219541913,
+          "slow": 4366.697251501872
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1767364200,
+            "open": 4393.25,
+            "high": 4394.54,
+            "low": 4385.29,
+            "close": 4388.12,
+            "tick_volume": 5109,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 14:45:00",
+          "atr": 5.947803676348015,
+          "fast": 4388.322881440175,
+          "slow": 4373.499671501126
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1767366900,
+            "open": 4399.83,
+            "high": 4402.31,
+            "low": 4373.22,
+            "close": 4374.54,
+            "tick_volume": 8057,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 15:30:00",
+          "atr": 7.977027943490034,
+          "fast": 4388.475974034691,
+          "slow": 4375.137021417486
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1767685500,
+            "open": 4463.24,
+            "high": 4464.8,
+            "low": 4449.51,
+            "close": 4452.47,
+            "tick_volume": 7068,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 08:00:00",
+          "atr": 7.526913391286134,
+          "fast": 4458.470529304478,
+          "slow": 4447.656735883212
+        },
+        "occupied": {
+          "bar": {
+            "time": 1767731400,
+            "open": 4486.0,
+            "high": 4487.9,
+            "low": 4482.23,
+            "close": 4486.25,
+            "tick_volume": 5487,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 20:45:00",
+          "atr": 8.001869797588432,
+          "fast": 4480.9168750586205,
+          "slow": 4469.946547966727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1769649300,
+            "open": 5474.76,
+            "high": 5496.18,
+            "low": 5472.09,
+            "close": 5490.46,
+            "tick_volume": 11554,
+            "real_volume": 0
+          },
+          "decision": "2026-01-29 01:30:00",
+          "atr": 24.702447883355465,
+          "fast": 5364.450250433618,
+          "slow": 5310.871413725957
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1770797700,
+            "open": 5054.61,
+            "high": 5061.65,
+            "low": 5053.51,
+            "close": 5056.6,
+            "tick_volume": 5115,
+            "real_volume": 0
+          },
+          "decision": "2026-02-11 08:30:00",
+          "atr": 10.044892114736534,
+          "fast": 5050.815826928966,
+          "slow": 5043.600924924347
+        }
+      },
+      "plans": 184,
+      "statuses": {
+        "filled": 173,
+        "expired": 10,
+        "canceled": 1
+      },
+      "buys": 79,
+      "hit_1R": 87,
+      "expectancy": 21.36763005780126,
+      "ledger_sha256": "4096b8e1653058ba5e163ea4144798378d87a66dcd4091b5e7e75e1ba829a6f7"
+    },
+    "dev_body_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 15961.600000000084,
+        "net_return": 5961.600000000084,
+        "return_pct": 59.61600000000084,
+        "realized_pnl": 5961.600000000084,
+        "max_drawdown": 2912.899999999936,
+        "max_drawdown_pct": 17.548118919244143,
+        "trade_count": 110,
+        "win_rate": 26.36363636363636,
+        "profit_factor": 1.7390382684369252,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 11357,
+      "reasons": {
+        "impulse failed or stale": 473,
+        "no fresh impulse": 3644,
+        "trend unavailable": 2027,
+        "no retest in range": 684,
+        "waiting for rejection close": 3150,
+        "insufficient room": 175,
+        "potential reversal": 728,
+        "submitted": 119,
+        "pending or resolving": 202,
+        "opposite swing broken": 135,
+        "Withdraw limit | first retest already occurred": 1,
+        "occupied": 11,
+        "Withdraw limit | setup expired": 8
+      },
+      "samples": {
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1767315600,
+            "open": 4318.72,
+            "high": 4335.34,
+            "low": 4318.72,
+            "close": 4330.89,
+            "tick_volume": 2189,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 01:15:00",
+          "atr": 9.030229704883416,
+          "fast": 4319.422737033373,
+          "slow": 4324.151741794422
+        },
+        "no fresh impulse": {
+          "bar": {
+            "time": 1767316500,
+            "open": 4330.89,
+            "high": 4342.68,
+            "low": 4328.26,
+            "close": 4341.03,
+            "tick_volume": 2808,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 01:30:00",
+          "atr": 9.415213297391748,
+          "fast": 4321.387033666702,
+          "slow": 4324.7545367303355
+        },
+        "trend unavailable": {
+          "bar": {
+            "time": 1767319200,
+            "open": 4348.4,
+            "high": 4353.01,
+            "low": 4344.42,
+            "close": 4348.0,
+            "tick_volume": 2213,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 02:15:00",
+          "atr": 9.173252046053134,
+          "fast": 4327.831580515929,
+          "slow": 4327.079658184365
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1767329100,
+            "open": 4351.42,
+            "high": 4363.17,
+            "low": 4351.13,
+            "close": 4362.89,
+            "tick_volume": 4581,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:00:00",
+          "atr": 8.09214154869596,
+          "fast": 4342.697428660733,
+          "slow": 4334.728401653099
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1767330900,
+            "open": 4369.07,
+            "high": 4370.94,
+            "low": 4365.62,
+            "close": 4369.03,
+            "tick_volume": 4545,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:30:00",
+          "atr": 8.001438376171498,
+          "fast": 4347.269197240275,
+          "slow": 4337.135452557538
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1767357000,
+            "open": 4386.4,
+            "high": 4396.58,
+            "low": 4384.89,
+            "close": 4393.71,
+            "tick_volume": 5195,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 12:45:00",
+          "atr": 6.239032013557038,
+          "fast": 4382.523219541913,
+          "slow": 4366.697251501872
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1767364200,
+            "open": 4393.25,
+            "high": 4394.54,
+            "low": 4385.29,
+            "close": 4388.12,
+            "tick_volume": 5109,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 14:45:00",
+          "atr": 5.947803676348015,
+          "fast": 4388.322881440175,
+          "slow": 4373.499671501126
+        },
+        "submitted": {
+          "bar": {
+            "time": 1767637800,
+            "open": 4440.74,
+            "high": 4445.92,
+            "low": 4440.09,
+            "close": 4445.14,
+            "tick_volume": 4917,
+            "real_volume": 0
+          },
+          "decision": "2026-01-05 18:45:00",
+          "atr": 10.150794284216058,
+          "fast": 4433.130052342308,
+          "slow": 4418.919696685745
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1767638700,
+            "open": 4445.12,
+            "high": 4454.42,
+            "low": 4440.81,
+            "close": 4441.82,
+            "tick_volume": 7760,
+            "real_volume": 0
+          },
+          "decision": "2026-01-05 19:00:00",
+          "atr": 10.39788040677203,
+          "fast": 4433.920047583916,
+          "slow": 4419.7375646612545
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1767685500,
+            "open": 4463.24,
+            "high": 4464.8,
+            "low": 4449.51,
+            "close": 4452.47,
+            "tick_volume": 7068,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 08:00:00",
+          "atr": 7.526913391286134,
+          "fast": 4458.470529304478,
+          "slow": 4447.656735883212
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1767724200,
+            "open": 4483.43,
+            "high": 4488.88,
+            "low": 4482.46,
+            "close": 4488.12,
+            "tick_volume": 8361,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 18:45:00",
+          "atr": 9.151772576085042,
+          "fast": 4473.369694018325,
+          "slow": 4464.001407043514
+        },
+        "occupied": {
+          "bar": {
+            "time": 1768540500,
+            "open": 4598.53,
+            "high": 4599.66,
+            "low": 4595.24,
+            "close": 4595.57,
+            "tick_volume": 5167,
+            "real_volume": 0
+          },
+          "decision": "2026-01-16 05:30:00",
+          "atr": 6.378733637597306,
+          "fast": 4602.9454873146915,
+          "slow": 4607.079690481041
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1769649300,
+            "open": 5474.76,
+            "high": 5496.18,
+            "low": 5472.09,
+            "close": 5490.46,
+            "tick_volume": 11554,
+            "real_volume": 0
+          },
+          "decision": "2026-01-29 01:30:00",
+          "atr": 24.702447883355465,
+          "fast": 5364.450250433618,
+          "slow": 5310.871413725957
+        }
+      },
+      "plans": 119,
+      "statuses": {
+        "filled": 110,
+        "canceled": 1,
+        "expired": 8
+      },
+      "buys": 47,
+      "hit_1R": 62,
+      "expectancy": 54.19636363636441,
+      "ledger_sha256": "8e83478d5e6fda6dc4b5ccca9b6e44b1fc31ca0868110d770ad2b7ab6c3b18b8"
+    },
+    "dev_body_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 15825.399999999696,
+        "net_return": 5825.399999999696,
+        "return_pct": 58.253999999996964,
+        "realized_pnl": 5825.399999999696,
+        "max_drawdown": 2977.8000000001393,
+        "max_drawdown_pct": 18.003137762274687,
+        "trade_count": 110,
+        "win_rate": 26.36363636363636,
+        "profit_factor": 1.7121341776484253,
+        "profit_factor_state": "defined",
+        "costs": 76.99999999999997,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 11357,
+      "reasons": {
+        "impulse failed or stale": 473,
+        "no fresh impulse": 3644,
+        "trend unavailable": 2027,
+        "no retest in range": 684,
+        "waiting for rejection close": 3150,
+        "insufficient room": 175,
+        "potential reversal": 728,
+        "submitted": 119,
+        "pending or resolving": 202,
+        "opposite swing broken": 135,
+        "Withdraw limit | first retest already occurred": 1,
+        "occupied": 11,
+        "Withdraw limit | setup expired": 8
+      },
+      "samples": {
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1767315600,
+            "open": 4318.72,
+            "high": 4335.34,
+            "low": 4318.72,
+            "close": 4330.89,
+            "tick_volume": 2189,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 01:15:00",
+          "atr": 9.030229704883416,
+          "fast": 4319.422737033373,
+          "slow": 4324.151741794422
+        },
+        "no fresh impulse": {
+          "bar": {
+            "time": 1767316500,
+            "open": 4330.89,
+            "high": 4342.68,
+            "low": 4328.26,
+            "close": 4341.03,
+            "tick_volume": 2808,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 01:30:00",
+          "atr": 9.415213297391748,
+          "fast": 4321.387033666702,
+          "slow": 4324.7545367303355
+        },
+        "trend unavailable": {
+          "bar": {
+            "time": 1767319200,
+            "open": 4348.4,
+            "high": 4353.01,
+            "low": 4344.42,
+            "close": 4348.0,
+            "tick_volume": 2213,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 02:15:00",
+          "atr": 9.173252046053134,
+          "fast": 4327.831580515929,
+          "slow": 4327.079658184365
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1767329100,
+            "open": 4351.42,
+            "high": 4363.17,
+            "low": 4351.13,
+            "close": 4362.89,
+            "tick_volume": 4581,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:00:00",
+          "atr": 8.09214154869596,
+          "fast": 4342.697428660733,
+          "slow": 4334.728401653099
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1767330900,
+            "open": 4369.07,
+            "high": 4370.94,
+            "low": 4365.62,
+            "close": 4369.03,
+            "tick_volume": 4545,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:30:00",
+          "atr": 8.001438376171498,
+          "fast": 4347.269197240275,
+          "slow": 4337.135452557538
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1767357000,
+            "open": 4386.4,
+            "high": 4396.58,
+            "low": 4384.89,
+            "close": 4393.71,
+            "tick_volume": 5195,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 12:45:00",
+          "atr": 6.239032013557038,
+          "fast": 4382.523219541913,
+          "slow": 4366.697251501872
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1767364200,
+            "open": 4393.25,
+            "high": 4394.54,
+            "low": 4385.29,
+            "close": 4388.12,
+            "tick_volume": 5109,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 14:45:00",
+          "atr": 5.947803676348015,
+          "fast": 4388.322881440175,
+          "slow": 4373.499671501126
+        },
+        "submitted": {
+          "bar": {
+            "time": 1767637800,
+            "open": 4440.74,
+            "high": 4445.92,
+            "low": 4440.09,
+            "close": 4445.14,
+            "tick_volume": 4917,
+            "real_volume": 0
+          },
+          "decision": "2026-01-05 18:45:00",
+          "atr": 10.150794284216058,
+          "fast": 4433.130052342308,
+          "slow": 4418.919696685745
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1767638700,
+            "open": 4445.12,
+            "high": 4454.42,
+            "low": 4440.81,
+            "close": 4441.82,
+            "tick_volume": 7760,
+            "real_volume": 0
+          },
+          "decision": "2026-01-05 19:00:00",
+          "atr": 10.39788040677203,
+          "fast": 4433.920047583916,
+          "slow": 4419.7375646612545
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1767685500,
+            "open": 4463.24,
+            "high": 4464.8,
+            "low": 4449.51,
+            "close": 4452.47,
+            "tick_volume": 7068,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 08:00:00",
+          "atr": 7.526913391286134,
+          "fast": 4458.470529304478,
+          "slow": 4447.656735883212
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1767724200,
+            "open": 4483.43,
+            "high": 4488.88,
+            "low": 4482.46,
+            "close": 4488.12,
+            "tick_volume": 8361,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 18:45:00",
+          "atr": 9.151772576085042,
+          "fast": 4473.369694018325,
+          "slow": 4464.001407043514
+        },
+        "occupied": {
+          "bar": {
+            "time": 1768540500,
+            "open": 4598.53,
+            "high": 4599.66,
+            "low": 4595.24,
+            "close": 4595.57,
+            "tick_volume": 5167,
+            "real_volume": 0
+          },
+          "decision": "2026-01-16 05:30:00",
+          "atr": 6.378733637597306,
+          "fast": 4602.9454873146915,
+          "slow": 4607.079690481041
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1769649300,
+            "open": 5474.76,
+            "high": 5496.18,
+            "low": 5472.09,
+            "close": 5490.46,
+            "tick_volume": 11554,
+            "real_volume": 0
+          },
+          "decision": "2026-01-29 01:30:00",
+          "atr": 24.702447883355465,
+          "fast": 5364.450250433618,
+          "slow": 5310.871413725957
+        }
+      },
+      "plans": 119,
+      "statuses": {
+        "filled": 110,
+        "canceled": 1,
+        "expired": 8
+      },
+      "buys": 47,
+      "hit_1R": 62,
+      "expectancy": 52.958181818179774,
+      "ledger_sha256": "8635414c1734439c29ac0bcc1fcf4a8688fc3835275ba669588f18877f92a2fa"
+    },
+    "dev_deadline_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 13893.499999999494,
+        "net_return": 3893.4999999994943,
+        "return_pct": 38.93499999999494,
+        "realized_pnl": 3893.4999999994943,
+        "max_drawdown": 3443.5000000001874,
+        "max_drawdown_pct": 22.54173620866675,
+        "trade_count": 172,
+        "win_rate": 22.093023255813954,
+        "profit_factor": 1.3265153802287335,
+        "profit_factor_state": "defined",
+        "costs": 120.39999999999927,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 11357,
+      "reasons": {
+        "no fresh impulse": 3827,
+        "trend unavailable": 2025,
+        "no retest in range": 955,
+        "waiting for rejection close": 2522,
+        "submitted": 184,
+        "pending or resolving": 318,
+        "insufficient room": 222,
+        "potential reversal": 698,
+        "impulse failed or stale": 451,
+        "opposite swing broken": 121,
+        "occupied": 22,
+        "Withdraw limit | setup expired": 10,
+        "Withdraw limit | first retest already occurred": 2
+      },
+      "samples": {
+        "no fresh impulse": {
+          "bar": {
+            "time": 1767315600,
+            "open": 4318.72,
+            "high": 4335.34,
+            "low": 4318.72,
+            "close": 4330.89,
+            "tick_volume": 2189,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 01:15:00",
+          "atr": 9.030229704883416,
+          "fast": 4319.422737033373,
+          "slow": 4324.151741794422
+        },
+        "trend unavailable": {
+          "bar": {
+            "time": 1767319200,
+            "open": 4348.4,
+            "high": 4353.01,
+            "low": 4344.42,
+            "close": 4348.0,
+            "tick_volume": 2213,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 02:15:00",
+          "atr": 9.173252046053134,
+          "fast": 4327.831580515929,
+          "slow": 4327.079658184365
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1767329100,
+            "open": 4351.42,
+            "high": 4363.17,
+            "low": 4351.13,
+            "close": 4362.89,
+            "tick_volume": 4581,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:00:00",
+          "atr": 8.09214154869596,
+          "fast": 4342.697428660733,
+          "slow": 4334.728401653099
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1767330900,
+            "open": 4369.07,
+            "high": 4370.94,
+            "low": 4365.62,
+            "close": 4369.03,
+            "tick_volume": 4545,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 05:30:00",
+          "atr": 8.001438376171498,
+          "fast": 4347.269197240275,
+          "slow": 4337.135452557538
+        },
+        "submitted": {
+          "bar": {
+            "time": 1767348900,
+            "open": 4385.14,
+            "high": 4385.77,
+            "low": 4381.69,
+            "close": 4385.35,
+            "tick_volume": 3751,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 10:30:00",
+          "atr": 6.05790332540059,
+          "fast": 4373.941171408232,
+          "slow": 4358.142852622873
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1767349800,
+            "open": 4385.35,
+            "high": 4390.6,
+            "low": 4384.19,
+            "close": 4390.6,
+            "tick_volume": 4228,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 10:45:00",
+          "atr": 6.083053087872031,
+          "fast": 4375.455610371119,
+          "slow": 4359.302036457771
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1767357000,
+            "open": 4386.4,
+            "high": 4396.58,
+            "low": 4384.89,
+            "close": 4393.71,
+            "tick_volume": 5195,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 12:45:00",
+          "atr": 6.239032013557038,
+          "fast": 4382.523219541913,
+          "slow": 4366.697251501872
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1767364200,
+            "open": 4393.25,
+            "high": 4394.54,
+            "low": 4385.29,
+            "close": 4388.12,
+            "tick_volume": 5109,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 14:45:00",
+          "atr": 5.947803676348015,
+          "fast": 4388.322881440175,
+          "slow": 4373.499671501126
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1767366900,
+            "open": 4399.83,
+            "high": 4402.31,
+            "low": 4373.22,
+            "close": 4374.54,
+            "tick_volume": 8057,
+            "real_volume": 0
+          },
+          "decision": "2026-01-02 15:30:00",
+          "atr": 7.977027943490034,
+          "fast": 4388.475974034691,
+          "slow": 4375.137021417486
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1767685500,
+            "open": 4463.24,
+            "high": 4464.8,
+            "low": 4449.51,
+            "close": 4452.47,
+            "tick_volume": 7068,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 08:00:00",
+          "atr": 7.526913391286134,
+          "fast": 4458.470529304478,
+          "slow": 4447.656735883212
+        },
+        "occupied": {
+          "bar": {
+            "time": 1767731400,
+            "open": 4486.0,
+            "high": 4487.9,
+            "low": 4482.23,
+            "close": 4486.25,
+            "tick_volume": 5487,
+            "real_volume": 0
+          },
+          "decision": "2026-01-06 20:45:00",
+          "atr": 8.001869797588432,
+          "fast": 4480.9168750586205,
+          "slow": 4469.946547966727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1769649300,
+            "open": 5474.76,
+            "high": 5496.18,
+            "low": 5472.09,
+            "close": 5490.46,
+            "tick_volume": 11554,
+            "real_volume": 0
+          },
+          "decision": "2026-01-29 01:30:00",
+          "atr": 24.702447883355465,
+          "fast": 5364.450250433618,
+          "slow": 5310.871413725957
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1770166800,
+            "open": 4946.26,
+            "high": 4972.25,
+            "low": 4910.22,
+            "close": 4932.82,
+            "tick_volume": 8588,
+            "real_volume": 0
+          },
+          "decision": "2026-02-04 01:15:00",
+          "atr": 28.53967461703003,
+          "fast": 4936.935441685884,
+          "slow": 4915.53653202537
+        }
+      },
+      "plans": 184,
+      "statuses": {
+        "filled": 172,
+        "expired": 8,
+        "late_submission": 3,
+        "canceled": 1
+      },
+      "buys": 79,
+      "hit_1R": 87,
+      "expectancy": 22.636627906974518,
+      "ledger_sha256": "c1c27e7f2e9ba7952dfc21b1f864f9f96cccfc5dba351461523f4fe2bed9a045"
+    },
+    "eval_before_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 9134.399999999983,
+        "net_return": -865.6000000000167,
+        "return_pct": -8.656000000000168,
+        "realized_pnl": -865.6000000000167,
+        "max_drawdown": 2039.700000000008,
+        "max_drawdown_pct": 18.253819099524883,
+        "trade_count": 130,
+        "win_rate": 17.692307692307693,
+        "profit_factor": 0.8855737834943871,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 10552,
+      "reasons": {
+        "trend unavailable": 1711,
+        "waiting for rejection close": 2546,
+        "no retest in range": 1009,
+        "no fresh impulse": 3394,
+        "insufficient room": 251,
+        "potential reversal": 571,
+        "impulse failed or stale": 557,
+        "opposite swing broken": 85,
+        "submitted": 140,
+        "pending or resolving": 253,
+        "stop too far": 3,
+        "occupied": 22,
+        "Withdraw limit | first retest already occurred": 4,
+        "Withdraw limit | setup expired": 6
+      },
+      "samples": {
+        "trend unavailable": {
+          "bar": {
+            "time": 1782867600,
+            "open": 3997.53,
+            "high": 4017.51,
+            "low": 3997.53,
+            "close": 4014.59,
+            "tick_volume": 2573,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 01:15:00",
+          "atr": 7.49474141543115,
+          "fast": 4025.6650863760974,
+          "slow": 4023.449899405641
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1782871200,
+            "open": 4013.14,
+            "high": 4018.55,
+            "low": 4011.01,
+            "close": 4014.21,
+            "tick_volume": 3168,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 02:15:00",
+          "atr": 6.997109526398618,
+          "fast": 4021.913651646812,
+          "slow": 4022.147295674383
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1782873900,
+            "open": 4009.39,
+            "high": 4010.17,
+            "low": 4005.38,
+            "close": 4005.77,
+            "tick_volume": 3157,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:00:00",
+          "atr": 6.642980914540012,
+          "fast": 4018.5910756174394,
+          "slow": 4020.7528580885055
+        },
+        "no fresh impulse": {
+          "bar": {
+            "time": 1782875700,
+            "open": 4008.47,
+            "high": 4009.18,
+            "low": 4001.26,
+            "close": 4001.89,
+            "tick_volume": 4770,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:30:00",
+          "atr": 6.582111094679875,
+          "fast": 4016.2363434854874,
+          "slow": 4019.656177993011
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1782900000,
+            "open": 3971.9,
+            "high": 3973.85,
+            "low": 3960.16,
+            "close": 3961.57,
+            "tick_volume": 5178,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 10:15:00",
+          "atr": 8.001564981293784,
+          "fast": 3976.6290045913524,
+          "slow": 3992.305048983522
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1782902700,
+            "open": 3971.1,
+            "high": 3978.47,
+            "low": 3968.94,
+            "close": 3976.13,
+            "tick_volume": 4855,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:00:00",
+          "atr": 8.519820795882783,
+          "fast": 3975.2034069055994,
+          "slow": 3990.0684064842685
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1782904500,
+            "open": 3974.28,
+            "high": 3984.51,
+            "low": 3974.21,
+            "close": 3978.82,
+            "tick_volume": 4951,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:30:00",
+          "atr": 8.536223033184653,
+          "fast": 3975.455873475702,
+          "slow": 3989.1229442946833
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1782934200,
+            "open": 4081.46,
+            "high": 4083.4,
+            "low": 4072.8,
+            "close": 4074.55,
+            "tick_volume": 4914,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 19:45:00",
+          "atr": 12.635666054316799,
+          "fast": 4063.4386550420686,
+          "slow": 4032.3769172849725
+        },
+        "submitted": {
+          "bar": {
+            "time": 1782970200,
+            "open": 4051.59,
+            "high": 4057.17,
+            "low": 4047.77,
+            "close": 4056.26,
+            "tick_volume": 5154,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 05:45:00",
+          "atr": 10.31865327789786,
+          "fast": 4050.3263662718473,
+          "slow": 4045.034336831979
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1782971100,
+            "open": 4056.26,
+            "high": 4060.95,
+            "low": 4054.31,
+            "close": 4057.16,
+            "tick_volume": 5265,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 06:00:00",
+          "atr": 10.055892329476576,
+          "fast": 4050.9476057016795,
+          "slow": 4045.467396230837
+        },
+        "stop too far": {
+          "bar": {
+            "time": 1784043000,
+            "open": 4029.36,
+            "high": 4102.56,
+            "low": 4029.2,
+            "close": 4092.7,
+            "tick_volume": 12509,
+            "real_volume": 0
+          },
+          "decision": "2026-07-14 15:45:00",
+          "atr": 11.53519490755145,
+          "fast": 4029.306475877076,
+          "slow": 4023.5731680210715
+        },
+        "occupied": {
+          "bar": {
+            "time": 1785511800,
+            "open": 4047.18,
+            "high": 4051.49,
+            "low": 4042.46,
+            "close": 4044.53,
+            "tick_volume": 4874,
+            "real_volume": 0
+          },
+          "decision": "2026-07-31 15:45:00",
+          "atr": 6.602391843952596,
+          "fast": 4057.793586068436,
+          "slow": 4069.228578551387
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1785869100,
+            "open": 4083.97,
+            "high": 4088.78,
+            "low": 4082.77,
+            "close": 4087.18,
+            "tick_volume": 6143,
+            "real_volume": 0
+          },
+          "decision": "2026-08-04 19:00:00",
+          "atr": 9.713733651523137,
+          "fast": 4076.1493487944895,
+          "slow": 4066.7942064995727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1793377800,
+            "open": 3905.09,
+            "high": 3917.38,
+            "low": 3898.55,
+            "close": 3916.93,
+            "tick_volume": 9737,
+            "real_volume": 0
+          },
+          "decision": "2026-10-30 16:45:00",
+          "atr": 11.746364722699694,
+          "fast": 3948.7605748038504,
+          "slow": 3973.971173640428
+        }
+      },
+      "plans": 140,
+      "statuses": {
+        "filled": 130,
+        "canceled": 4,
+        "expired": 6
+      },
+      "buys": 65,
+      "hit_1R": 68,
+      "expectancy": -6.658461538461639,
+      "ledger_sha256": "f85c65367bc5078ce1d35b4cc968bc71b38ff50d588e73620a8cbf2a0c605209"
+    },
+    "eval_before_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8593.899999999623,
+        "net_return": -1406.100000000377,
+        "return_pct": -14.061000000003768,
+        "realized_pnl": -1406.100000000377,
+        "max_drawdown": 2103.3500000003205,
+        "max_drawdown_pct": 19.662530089512085,
+        "trade_count": 130,
+        "win_rate": 17.692307692307693,
+        "profit_factor": 0.82627657865797,
+        "profit_factor_state": "defined",
+        "costs": 90.99999999999974,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 10552,
+      "reasons": {
+        "trend unavailable": 1711,
+        "waiting for rejection close": 2546,
+        "no retest in range": 1009,
+        "no fresh impulse": 3394,
+        "insufficient room": 251,
+        "potential reversal": 571,
+        "impulse failed or stale": 557,
+        "opposite swing broken": 85,
+        "submitted": 139,
+        "pending or resolving": 254,
+        "stop too far": 3,
+        "occupied": 23,
+        "Withdraw limit | first retest already occurred": 3,
+        "Withdraw limit | setup expired": 6
+      },
+      "samples": {
+        "trend unavailable": {
+          "bar": {
+            "time": 1782867600,
+            "open": 3997.53,
+            "high": 4017.51,
+            "low": 3997.53,
+            "close": 4014.59,
+            "tick_volume": 2573,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 01:15:00",
+          "atr": 7.49474141543115,
+          "fast": 4025.6650863760974,
+          "slow": 4023.449899405641
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1782871200,
+            "open": 4013.14,
+            "high": 4018.55,
+            "low": 4011.01,
+            "close": 4014.21,
+            "tick_volume": 3168,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 02:15:00",
+          "atr": 6.997109526398618,
+          "fast": 4021.913651646812,
+          "slow": 4022.147295674383
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1782873900,
+            "open": 4009.39,
+            "high": 4010.17,
+            "low": 4005.38,
+            "close": 4005.77,
+            "tick_volume": 3157,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:00:00",
+          "atr": 6.642980914540012,
+          "fast": 4018.5910756174394,
+          "slow": 4020.7528580885055
+        },
+        "no fresh impulse": {
+          "bar": {
+            "time": 1782875700,
+            "open": 4008.47,
+            "high": 4009.18,
+            "low": 4001.26,
+            "close": 4001.89,
+            "tick_volume": 4770,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:30:00",
+          "atr": 6.582111094679875,
+          "fast": 4016.2363434854874,
+          "slow": 4019.656177993011
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1782900000,
+            "open": 3971.9,
+            "high": 3973.85,
+            "low": 3960.16,
+            "close": 3961.57,
+            "tick_volume": 5178,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 10:15:00",
+          "atr": 8.001564981293784,
+          "fast": 3976.6290045913524,
+          "slow": 3992.305048983522
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1782902700,
+            "open": 3971.1,
+            "high": 3978.47,
+            "low": 3968.94,
+            "close": 3976.13,
+            "tick_volume": 4855,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:00:00",
+          "atr": 8.519820795882783,
+          "fast": 3975.2034069055994,
+          "slow": 3990.0684064842685
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1782904500,
+            "open": 3974.28,
+            "high": 3984.51,
+            "low": 3974.21,
+            "close": 3978.82,
+            "tick_volume": 4951,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:30:00",
+          "atr": 8.536223033184653,
+          "fast": 3975.455873475702,
+          "slow": 3989.1229442946833
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1782934200,
+            "open": 4081.46,
+            "high": 4083.4,
+            "low": 4072.8,
+            "close": 4074.55,
+            "tick_volume": 4914,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 19:45:00",
+          "atr": 12.635666054316799,
+          "fast": 4063.4386550420686,
+          "slow": 4032.3769172849725
+        },
+        "submitted": {
+          "bar": {
+            "time": 1782970200,
+            "open": 4051.59,
+            "high": 4057.17,
+            "low": 4047.77,
+            "close": 4056.26,
+            "tick_volume": 5154,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 05:45:00",
+          "atr": 10.31865327789786,
+          "fast": 4050.3263662718473,
+          "slow": 4045.034336831979
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1782971100,
+            "open": 4056.26,
+            "high": 4060.95,
+            "low": 4054.31,
+            "close": 4057.16,
+            "tick_volume": 5265,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 06:00:00",
+          "atr": 10.055892329476576,
+          "fast": 4050.9476057016795,
+          "slow": 4045.467396230837
+        },
+        "stop too far": {
+          "bar": {
+            "time": 1784043000,
+            "open": 4029.36,
+            "high": 4102.56,
+            "low": 4029.2,
+            "close": 4092.7,
+            "tick_volume": 12509,
+            "real_volume": 0
+          },
+          "decision": "2026-07-14 15:45:00",
+          "atr": 11.53519490755145,
+          "fast": 4029.306475877076,
+          "slow": 4023.5731680210715
+        },
+        "occupied": {
+          "bar": {
+            "time": 1785511800,
+            "open": 4047.18,
+            "high": 4051.49,
+            "low": 4042.46,
+            "close": 4044.53,
+            "tick_volume": 4874,
+            "real_volume": 0
+          },
+          "decision": "2026-07-31 15:45:00",
+          "atr": 6.602391843952596,
+          "fast": 4057.793586068436,
+          "slow": 4069.228578551387
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1785869100,
+            "open": 4083.97,
+            "high": 4088.78,
+            "low": 4082.77,
+            "close": 4087.18,
+            "tick_volume": 6143,
+            "real_volume": 0
+          },
+          "decision": "2026-08-04 19:00:00",
+          "atr": 9.713733651523137,
+          "fast": 4076.1493487944895,
+          "slow": 4066.7942064995727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1793377800,
+            "open": 3905.09,
+            "high": 3917.38,
+            "low": 3898.55,
+            "close": 3916.93,
+            "tick_volume": 9737,
+            "real_volume": 0
+          },
+          "decision": "2026-10-30 16:45:00",
+          "atr": 11.746364722699694,
+          "fast": 3948.7605748038504,
+          "slow": 3973.971173640428
+        }
+      },
+      "plans": 139,
+      "statuses": {
+        "filled": 130,
+        "canceled": 3,
+        "expired": 6
+      },
+      "buys": 64,
+      "hit_1R": 65,
+      "expectancy": -10.816153846156242,
+      "ledger_sha256": "0fb16f97ca655ba99e9969091b3d1b6155eb0805acccb6b57619b067bc5d39cf"
+    },
+    "eval_fixed_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 9134.399999999983,
+        "net_return": -865.6000000000167,
+        "return_pct": -8.656000000000168,
+        "realized_pnl": -865.6000000000167,
+        "max_drawdown": 2039.700000000008,
+        "max_drawdown_pct": 18.253819099524883,
+        "trade_count": 130,
+        "win_rate": 17.692307692307693,
+        "profit_factor": 0.8855737834943871,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 10552,
+      "reasons": {
+        "trend unavailable": 1711,
+        "waiting for rejection close": 2546,
+        "no retest in range": 1009,
+        "no fresh impulse": 3394,
+        "insufficient room": 251,
+        "potential reversal": 570,
+        "impulse failed or stale": 557,
+        "opposite swing broken": 86,
+        "submitted": 140,
+        "pending or resolving": 253,
+        "stop too far": 3,
+        "occupied": 22,
+        "Withdraw limit | first retest already occurred": 4,
+        "Withdraw limit | setup expired": 6
+      },
+      "samples": {
+        "trend unavailable": {
+          "bar": {
+            "time": 1782867600,
+            "open": 3997.53,
+            "high": 4017.51,
+            "low": 3997.53,
+            "close": 4014.59,
+            "tick_volume": 2573,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 01:15:00",
+          "atr": 7.49474141543115,
+          "fast": 4025.6650863760974,
+          "slow": 4023.449899405641
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1782871200,
+            "open": 4013.14,
+            "high": 4018.55,
+            "low": 4011.01,
+            "close": 4014.21,
+            "tick_volume": 3168,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 02:15:00",
+          "atr": 6.997109526398618,
+          "fast": 4021.913651646812,
+          "slow": 4022.147295674383
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1782873900,
+            "open": 4009.39,
+            "high": 4010.17,
+            "low": 4005.38,
+            "close": 4005.77,
+            "tick_volume": 3157,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:00:00",
+          "atr": 6.642980914540012,
+          "fast": 4018.5910756174394,
+          "slow": 4020.7528580885055
+        },
+        "no fresh impulse": {
+          "bar": {
+            "time": 1782875700,
+            "open": 4008.47,
+            "high": 4009.18,
+            "low": 4001.26,
+            "close": 4001.89,
+            "tick_volume": 4770,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:30:00",
+          "atr": 6.582111094679875,
+          "fast": 4016.2363434854874,
+          "slow": 4019.656177993011
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1782900000,
+            "open": 3971.9,
+            "high": 3973.85,
+            "low": 3960.16,
+            "close": 3961.57,
+            "tick_volume": 5178,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 10:15:00",
+          "atr": 8.001564981293784,
+          "fast": 3976.6290045913524,
+          "slow": 3992.305048983522
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1782902700,
+            "open": 3971.1,
+            "high": 3978.47,
+            "low": 3968.94,
+            "close": 3976.13,
+            "tick_volume": 4855,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:00:00",
+          "atr": 8.519820795882783,
+          "fast": 3975.2034069055994,
+          "slow": 3990.0684064842685
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1782904500,
+            "open": 3974.28,
+            "high": 3984.51,
+            "low": 3974.21,
+            "close": 3978.82,
+            "tick_volume": 4951,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:30:00",
+          "atr": 8.536223033184653,
+          "fast": 3975.455873475702,
+          "slow": 3989.1229442946833
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1782934200,
+            "open": 4081.46,
+            "high": 4083.4,
+            "low": 4072.8,
+            "close": 4074.55,
+            "tick_volume": 4914,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 19:45:00",
+          "atr": 12.635666054316799,
+          "fast": 4063.4386550420686,
+          "slow": 4032.3769172849725
+        },
+        "submitted": {
+          "bar": {
+            "time": 1782970200,
+            "open": 4051.59,
+            "high": 4057.17,
+            "low": 4047.77,
+            "close": 4056.26,
+            "tick_volume": 5154,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 05:45:00",
+          "atr": 10.31865327789786,
+          "fast": 4050.3263662718473,
+          "slow": 4045.034336831979
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1782971100,
+            "open": 4056.26,
+            "high": 4060.95,
+            "low": 4054.31,
+            "close": 4057.16,
+            "tick_volume": 5265,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 06:00:00",
+          "atr": 10.055892329476576,
+          "fast": 4050.9476057016795,
+          "slow": 4045.467396230837
+        },
+        "stop too far": {
+          "bar": {
+            "time": 1784043000,
+            "open": 4029.36,
+            "high": 4102.56,
+            "low": 4029.2,
+            "close": 4092.7,
+            "tick_volume": 12509,
+            "real_volume": 0
+          },
+          "decision": "2026-07-14 15:45:00",
+          "atr": 11.53519490755145,
+          "fast": 4029.306475877076,
+          "slow": 4023.5731680210715
+        },
+        "occupied": {
+          "bar": {
+            "time": 1785511800,
+            "open": 4047.18,
+            "high": 4051.49,
+            "low": 4042.46,
+            "close": 4044.53,
+            "tick_volume": 4874,
+            "real_volume": 0
+          },
+          "decision": "2026-07-31 15:45:00",
+          "atr": 6.602391843952596,
+          "fast": 4057.793586068436,
+          "slow": 4069.228578551387
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1785869100,
+            "open": 4083.97,
+            "high": 4088.78,
+            "low": 4082.77,
+            "close": 4087.18,
+            "tick_volume": 6143,
+            "real_volume": 0
+          },
+          "decision": "2026-08-04 19:00:00",
+          "atr": 9.713733651523137,
+          "fast": 4076.1493487944895,
+          "slow": 4066.7942064995727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1793377800,
+            "open": 3905.09,
+            "high": 3917.38,
+            "low": 3898.55,
+            "close": 3916.93,
+            "tick_volume": 9737,
+            "real_volume": 0
+          },
+          "decision": "2026-10-30 16:45:00",
+          "atr": 11.746364722699694,
+          "fast": 3948.7605748038504,
+          "slow": 3973.971173640428
+        }
+      },
+      "plans": 140,
+      "statuses": {
+        "filled": 130,
+        "canceled": 4,
+        "expired": 6
+      },
+      "buys": 65,
+      "hit_1R": 68,
+      "expectancy": -6.658461538461639,
+      "ledger_sha256": "1cf5d3bb48775ba554c2b715fe658efa4e76d000982eaf6a3309cdfb81d229df"
+    },
+    "eval_fixed_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8593.899999999623,
+        "net_return": -1406.100000000377,
+        "return_pct": -14.061000000003768,
+        "realized_pnl": -1406.100000000377,
+        "max_drawdown": 2103.3500000003205,
+        "max_drawdown_pct": 19.662530089512085,
+        "trade_count": 130,
+        "win_rate": 17.692307692307693,
+        "profit_factor": 0.82627657865797,
+        "profit_factor_state": "defined",
+        "costs": 90.99999999999974,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 10552,
+      "reasons": {
+        "trend unavailable": 1711,
+        "waiting for rejection close": 2546,
+        "no retest in range": 1009,
+        "no fresh impulse": 3394,
+        "insufficient room": 251,
+        "potential reversal": 570,
+        "impulse failed or stale": 557,
+        "opposite swing broken": 86,
+        "submitted": 139,
+        "pending or resolving": 254,
+        "stop too far": 3,
+        "occupied": 23,
+        "Withdraw limit | first retest already occurred": 3,
+        "Withdraw limit | setup expired": 6
+      },
+      "samples": {
+        "trend unavailable": {
+          "bar": {
+            "time": 1782867600,
+            "open": 3997.53,
+            "high": 4017.51,
+            "low": 3997.53,
+            "close": 4014.59,
+            "tick_volume": 2573,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 01:15:00",
+          "atr": 7.49474141543115,
+          "fast": 4025.6650863760974,
+          "slow": 4023.449899405641
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1782871200,
+            "open": 4013.14,
+            "high": 4018.55,
+            "low": 4011.01,
+            "close": 4014.21,
+            "tick_volume": 3168,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 02:15:00",
+          "atr": 6.997109526398618,
+          "fast": 4021.913651646812,
+          "slow": 4022.147295674383
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1782873900,
+            "open": 4009.39,
+            "high": 4010.17,
+            "low": 4005.38,
+            "close": 4005.77,
+            "tick_volume": 3157,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:00:00",
+          "atr": 6.642980914540012,
+          "fast": 4018.5910756174394,
+          "slow": 4020.7528580885055
+        },
+        "no fresh impulse": {
+          "bar": {
+            "time": 1782875700,
+            "open": 4008.47,
+            "high": 4009.18,
+            "low": 4001.26,
+            "close": 4001.89,
+            "tick_volume": 4770,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:30:00",
+          "atr": 6.582111094679875,
+          "fast": 4016.2363434854874,
+          "slow": 4019.656177993011
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1782900000,
+            "open": 3971.9,
+            "high": 3973.85,
+            "low": 3960.16,
+            "close": 3961.57,
+            "tick_volume": 5178,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 10:15:00",
+          "atr": 8.001564981293784,
+          "fast": 3976.6290045913524,
+          "slow": 3992.305048983522
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1782902700,
+            "open": 3971.1,
+            "high": 3978.47,
+            "low": 3968.94,
+            "close": 3976.13,
+            "tick_volume": 4855,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:00:00",
+          "atr": 8.519820795882783,
+          "fast": 3975.2034069055994,
+          "slow": 3990.0684064842685
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1782904500,
+            "open": 3974.28,
+            "high": 3984.51,
+            "low": 3974.21,
+            "close": 3978.82,
+            "tick_volume": 4951,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:30:00",
+          "atr": 8.536223033184653,
+          "fast": 3975.455873475702,
+          "slow": 3989.1229442946833
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1782934200,
+            "open": 4081.46,
+            "high": 4083.4,
+            "low": 4072.8,
+            "close": 4074.55,
+            "tick_volume": 4914,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 19:45:00",
+          "atr": 12.635666054316799,
+          "fast": 4063.4386550420686,
+          "slow": 4032.3769172849725
+        },
+        "submitted": {
+          "bar": {
+            "time": 1782970200,
+            "open": 4051.59,
+            "high": 4057.17,
+            "low": 4047.77,
+            "close": 4056.26,
+            "tick_volume": 5154,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 05:45:00",
+          "atr": 10.31865327789786,
+          "fast": 4050.3263662718473,
+          "slow": 4045.034336831979
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1782971100,
+            "open": 4056.26,
+            "high": 4060.95,
+            "low": 4054.31,
+            "close": 4057.16,
+            "tick_volume": 5265,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 06:00:00",
+          "atr": 10.055892329476576,
+          "fast": 4050.9476057016795,
+          "slow": 4045.467396230837
+        },
+        "stop too far": {
+          "bar": {
+            "time": 1784043000,
+            "open": 4029.36,
+            "high": 4102.56,
+            "low": 4029.2,
+            "close": 4092.7,
+            "tick_volume": 12509,
+            "real_volume": 0
+          },
+          "decision": "2026-07-14 15:45:00",
+          "atr": 11.53519490755145,
+          "fast": 4029.306475877076,
+          "slow": 4023.5731680210715
+        },
+        "occupied": {
+          "bar": {
+            "time": 1785511800,
+            "open": 4047.18,
+            "high": 4051.49,
+            "low": 4042.46,
+            "close": 4044.53,
+            "tick_volume": 4874,
+            "real_volume": 0
+          },
+          "decision": "2026-07-31 15:45:00",
+          "atr": 6.602391843952596,
+          "fast": 4057.793586068436,
+          "slow": 4069.228578551387
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1785869100,
+            "open": 4083.97,
+            "high": 4088.78,
+            "low": 4082.77,
+            "close": 4087.18,
+            "tick_volume": 6143,
+            "real_volume": 0
+          },
+          "decision": "2026-08-04 19:00:00",
+          "atr": 9.713733651523137,
+          "fast": 4076.1493487944895,
+          "slow": 4066.7942064995727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1793377800,
+            "open": 3905.09,
+            "high": 3917.38,
+            "low": 3898.55,
+            "close": 3916.93,
+            "tick_volume": 9737,
+            "real_volume": 0
+          },
+          "decision": "2026-10-30 16:45:00",
+          "atr": 11.746364722699694,
+          "fast": 3948.7605748038504,
+          "slow": 3973.971173640428
+        }
+      },
+      "plans": 139,
+      "statuses": {
+        "filled": 130,
+        "canceled": 3,
+        "expired": 6
+      },
+      "buys": 64,
+      "hit_1R": 65,
+      "expectancy": -10.816153846156242,
+      "ledger_sha256": "6ae4aff8d7ad1f1017c7986199bc3fa793055be0c90852ce7abb452b072c0ebf"
+    },
+    "eval_body_base": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8976.200000000015,
+        "net_return": -1023.7999999999847,
+        "return_pct": -10.237999999999847,
+        "realized_pnl": -1023.7999999999847,
+        "max_drawdown": 2494.5,
+        "max_drawdown_pct": 22.10985348732082,
+        "trade_count": 97,
+        "win_rate": 18.556701030927837,
+        "profit_factor": 0.8542342958027247,
+        "profit_factor_state": "defined",
+        "costs": 0.0,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 10552,
+      "reasons": {
+        "trend unavailable": 1712,
+        "waiting for rejection close": 3070,
+        "no retest in range": 723,
+        "no fresh impulse": 3299,
+        "insufficient room": 183,
+        "potential reversal": 595,
+        "impulse failed or stale": 566,
+        "opposite swing broken": 89,
+        "submitted": 105,
+        "pending or resolving": 183,
+        "stop too far": 3,
+        "occupied": 16,
+        "Withdraw limit | first retest already occurred": 4,
+        "Withdraw limit | setup expired": 4
+      },
+      "samples": {
+        "trend unavailable": {
+          "bar": {
+            "time": 1782867600,
+            "open": 3997.53,
+            "high": 4017.51,
+            "low": 3997.53,
+            "close": 4014.59,
+            "tick_volume": 2573,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 01:15:00",
+          "atr": 7.49474141543115,
+          "fast": 4025.6650863760974,
+          "slow": 4023.449899405641
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1782871200,
+            "open": 4013.14,
+            "high": 4018.55,
+            "low": 4011.01,
+            "close": 4014.21,
+            "tick_volume": 3168,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 02:15:00",
+          "atr": 6.997109526398618,
+          "fast": 4021.913651646812,
+          "slow": 4022.147295674383
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1782873900,
+            "open": 4009.39,
+            "high": 4010.17,
+            "low": 4005.38,
+            "close": 4005.77,
+            "tick_volume": 3157,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:00:00",
+          "atr": 6.642980914540012,
+          "fast": 4018.5910756174394,
+          "slow": 4020.7528580885055
+        },
+        "no fresh impulse": {
+          "bar": {
+            "time": 1782875700,
+            "open": 4008.47,
+            "high": 4009.18,
+            "low": 4001.26,
+            "close": 4001.89,
+            "tick_volume": 4770,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:30:00",
+          "atr": 6.582111094679875,
+          "fast": 4016.2363434854874,
+          "slow": 4019.656177993011
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1782900000,
+            "open": 3971.9,
+            "high": 3973.85,
+            "low": 3960.16,
+            "close": 3961.57,
+            "tick_volume": 5178,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 10:15:00",
+          "atr": 8.001564981293784,
+          "fast": 3976.6290045913524,
+          "slow": 3992.305048983522
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1782902700,
+            "open": 3971.1,
+            "high": 3978.47,
+            "low": 3968.94,
+            "close": 3976.13,
+            "tick_volume": 4855,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:00:00",
+          "atr": 8.519820795882783,
+          "fast": 3975.2034069055994,
+          "slow": 3990.0684064842685
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1782904500,
+            "open": 3974.28,
+            "high": 3984.51,
+            "low": 3974.21,
+            "close": 3978.82,
+            "tick_volume": 4951,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:30:00",
+          "atr": 8.536223033184653,
+          "fast": 3975.455873475702,
+          "slow": 3989.1229442946833
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1782934200,
+            "open": 4081.46,
+            "high": 4083.4,
+            "low": 4072.8,
+            "close": 4074.55,
+            "tick_volume": 4914,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 19:45:00",
+          "atr": 12.635666054316799,
+          "fast": 4063.4386550420686,
+          "slow": 4032.3769172849725
+        },
+        "submitted": {
+          "bar": {
+            "time": 1782970200,
+            "open": 4051.59,
+            "high": 4057.17,
+            "low": 4047.77,
+            "close": 4056.26,
+            "tick_volume": 5154,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 05:45:00",
+          "atr": 10.31865327789786,
+          "fast": 4050.3263662718473,
+          "slow": 4045.034336831979
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1782971100,
+            "open": 4056.26,
+            "high": 4060.95,
+            "low": 4054.31,
+            "close": 4057.16,
+            "tick_volume": 5265,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 06:00:00",
+          "atr": 10.055892329476576,
+          "fast": 4050.9476057016795,
+          "slow": 4045.467396230837
+        },
+        "stop too far": {
+          "bar": {
+            "time": 1784043000,
+            "open": 4029.36,
+            "high": 4102.56,
+            "low": 4029.2,
+            "close": 4092.7,
+            "tick_volume": 12509,
+            "real_volume": 0
+          },
+          "decision": "2026-07-14 15:45:00",
+          "atr": 11.53519490755145,
+          "fast": 4029.306475877076,
+          "slow": 4023.5731680210715
+        },
+        "occupied": {
+          "bar": {
+            "time": 1785511800,
+            "open": 4047.18,
+            "high": 4051.49,
+            "low": 4042.46,
+            "close": 4044.53,
+            "tick_volume": 4874,
+            "real_volume": 0
+          },
+          "decision": "2026-07-31 15:45:00",
+          "atr": 6.602391843952596,
+          "fast": 4057.793586068436,
+          "slow": 4069.228578551387
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1785869100,
+            "open": 4083.97,
+            "high": 4088.78,
+            "low": 4082.77,
+            "close": 4087.18,
+            "tick_volume": 6143,
+            "real_volume": 0
+          },
+          "decision": "2026-08-04 19:00:00",
+          "atr": 9.713733651523137,
+          "fast": 4076.1493487944895,
+          "slow": 4066.7942064995727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1793377800,
+            "open": 3905.09,
+            "high": 3917.38,
+            "low": 3898.55,
+            "close": 3916.93,
+            "tick_volume": 9737,
+            "real_volume": 0
+          },
+          "decision": "2026-10-30 16:45:00",
+          "atr": 11.746364722699694,
+          "fast": 3948.7605748038504,
+          "slow": 3973.971173640428
+        }
+      },
+      "plans": 105,
+      "statuses": {
+        "filled": 97,
+        "canceled": 4,
+        "expired": 4
+      },
+      "buys": 45,
+      "hit_1R": 51,
+      "expectancy": -10.554639175257556,
+      "ledger_sha256": "fcc27f5886bf43b2609fdbd99c832ea836e24e5836c044d438b109bbc6200e88"
+    },
+    "eval_body_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8571.699999999752,
+        "net_return": -1428.3000000002485,
+        "return_pct": -14.283000000002485,
+        "realized_pnl": -1428.3000000002485,
+        "max_drawdown": 2615.800000000214,
+        "max_drawdown_pct": 23.77751416897526,
+        "trade_count": 97,
+        "win_rate": 18.556701030927837,
+        "profit_factor": 0.8074107034504863,
+        "profit_factor_state": "defined",
+        "costs": 67.90000000000012,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 10552,
+      "reasons": {
+        "trend unavailable": 1712,
+        "waiting for rejection close": 3070,
+        "no retest in range": 723,
+        "no fresh impulse": 3299,
+        "insufficient room": 183,
+        "potential reversal": 595,
+        "impulse failed or stale": 566,
+        "opposite swing broken": 89,
+        "submitted": 105,
+        "pending or resolving": 183,
+        "stop too far": 3,
+        "occupied": 16,
+        "Withdraw limit | first retest already occurred": 4,
+        "Withdraw limit | setup expired": 4
+      },
+      "samples": {
+        "trend unavailable": {
+          "bar": {
+            "time": 1782867600,
+            "open": 3997.53,
+            "high": 4017.51,
+            "low": 3997.53,
+            "close": 4014.59,
+            "tick_volume": 2573,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 01:15:00",
+          "atr": 7.49474141543115,
+          "fast": 4025.6650863760974,
+          "slow": 4023.449899405641
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1782871200,
+            "open": 4013.14,
+            "high": 4018.55,
+            "low": 4011.01,
+            "close": 4014.21,
+            "tick_volume": 3168,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 02:15:00",
+          "atr": 6.997109526398618,
+          "fast": 4021.913651646812,
+          "slow": 4022.147295674383
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1782873900,
+            "open": 4009.39,
+            "high": 4010.17,
+            "low": 4005.38,
+            "close": 4005.77,
+            "tick_volume": 3157,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:00:00",
+          "atr": 6.642980914540012,
+          "fast": 4018.5910756174394,
+          "slow": 4020.7528580885055
+        },
+        "no fresh impulse": {
+          "bar": {
+            "time": 1782875700,
+            "open": 4008.47,
+            "high": 4009.18,
+            "low": 4001.26,
+            "close": 4001.89,
+            "tick_volume": 4770,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:30:00",
+          "atr": 6.582111094679875,
+          "fast": 4016.2363434854874,
+          "slow": 4019.656177993011
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1782900000,
+            "open": 3971.9,
+            "high": 3973.85,
+            "low": 3960.16,
+            "close": 3961.57,
+            "tick_volume": 5178,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 10:15:00",
+          "atr": 8.001564981293784,
+          "fast": 3976.6290045913524,
+          "slow": 3992.305048983522
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1782902700,
+            "open": 3971.1,
+            "high": 3978.47,
+            "low": 3968.94,
+            "close": 3976.13,
+            "tick_volume": 4855,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:00:00",
+          "atr": 8.519820795882783,
+          "fast": 3975.2034069055994,
+          "slow": 3990.0684064842685
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1782904500,
+            "open": 3974.28,
+            "high": 3984.51,
+            "low": 3974.21,
+            "close": 3978.82,
+            "tick_volume": 4951,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:30:00",
+          "atr": 8.536223033184653,
+          "fast": 3975.455873475702,
+          "slow": 3989.1229442946833
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1782934200,
+            "open": 4081.46,
+            "high": 4083.4,
+            "low": 4072.8,
+            "close": 4074.55,
+            "tick_volume": 4914,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 19:45:00",
+          "atr": 12.635666054316799,
+          "fast": 4063.4386550420686,
+          "slow": 4032.3769172849725
+        },
+        "submitted": {
+          "bar": {
+            "time": 1782970200,
+            "open": 4051.59,
+            "high": 4057.17,
+            "low": 4047.77,
+            "close": 4056.26,
+            "tick_volume": 5154,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 05:45:00",
+          "atr": 10.31865327789786,
+          "fast": 4050.3263662718473,
+          "slow": 4045.034336831979
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1782971100,
+            "open": 4056.26,
+            "high": 4060.95,
+            "low": 4054.31,
+            "close": 4057.16,
+            "tick_volume": 5265,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 06:00:00",
+          "atr": 10.055892329476576,
+          "fast": 4050.9476057016795,
+          "slow": 4045.467396230837
+        },
+        "stop too far": {
+          "bar": {
+            "time": 1784043000,
+            "open": 4029.36,
+            "high": 4102.56,
+            "low": 4029.2,
+            "close": 4092.7,
+            "tick_volume": 12509,
+            "real_volume": 0
+          },
+          "decision": "2026-07-14 15:45:00",
+          "atr": 11.53519490755145,
+          "fast": 4029.306475877076,
+          "slow": 4023.5731680210715
+        },
+        "occupied": {
+          "bar": {
+            "time": 1785511800,
+            "open": 4047.18,
+            "high": 4051.49,
+            "low": 4042.46,
+            "close": 4044.53,
+            "tick_volume": 4874,
+            "real_volume": 0
+          },
+          "decision": "2026-07-31 15:45:00",
+          "atr": 6.602391843952596,
+          "fast": 4057.793586068436,
+          "slow": 4069.228578551387
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1785869100,
+            "open": 4083.97,
+            "high": 4088.78,
+            "low": 4082.77,
+            "close": 4087.18,
+            "tick_volume": 6143,
+            "real_volume": 0
+          },
+          "decision": "2026-08-04 19:00:00",
+          "atr": 9.713733651523137,
+          "fast": 4076.1493487944895,
+          "slow": 4066.7942064995727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1793377800,
+            "open": 3905.09,
+            "high": 3917.38,
+            "low": 3898.55,
+            "close": 3916.93,
+            "tick_volume": 9737,
+            "real_volume": 0
+          },
+          "decision": "2026-10-30 16:45:00",
+          "atr": 11.746364722699694,
+          "fast": 3948.7605748038504,
+          "slow": 3973.971173640428
+        }
+      },
+      "plans": 105,
+      "statuses": {
+        "filled": 97,
+        "canceled": 4,
+        "expired": 4
+      },
+      "buys": 45,
+      "hit_1R": 49,
+      "expectancy": -14.724742268043297,
+      "ledger_sha256": "3134612855907d167765095579689a1f29bb86d4b9f63fef17100b425ece0b36"
+    },
+    "eval_deadline_stress": {
+      "metrics": {
+        "initial_cash": 10000,
+        "ending_equity": 8623.299999999623,
+        "net_return": -1376.7000000003773,
+        "return_pct": -13.767000000003774,
+        "realized_pnl": -1376.7000000003773,
+        "max_drawdown": 2076.3500000000695,
+        "max_drawdown_pct": 19.405774955256753,
+        "trade_count": 129,
+        "win_rate": 17.829457364341085,
+        "profit_factor": 0.8292888585776851,
+        "profit_factor_state": "defined",
+        "costs": 90.29999999999976,
+        "ambiguous_bars": 0,
+        "open_position": false
+      },
+      "bars": 10552,
+      "reasons": {
+        "trend unavailable": 1711,
+        "waiting for rejection close": 2546,
+        "no retest in range": 1009,
+        "no fresh impulse": 3394,
+        "insufficient room": 251,
+        "potential reversal": 570,
+        "impulse failed or stale": 557,
+        "opposite swing broken": 86,
+        "submitted": 139,
+        "pending or resolving": 253,
+        "stop too far": 3,
+        "occupied": 23,
+        "Withdraw limit | first retest already occurred": 4,
+        "Withdraw limit | setup expired": 6
+      },
+      "samples": {
+        "trend unavailable": {
+          "bar": {
+            "time": 1782867600,
+            "open": 3997.53,
+            "high": 4017.51,
+            "low": 3997.53,
+            "close": 4014.59,
+            "tick_volume": 2573,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 01:15:00",
+          "atr": 7.49474141543115,
+          "fast": 4025.6650863760974,
+          "slow": 4023.449899405641
+        },
+        "waiting for rejection close": {
+          "bar": {
+            "time": 1782871200,
+            "open": 4013.14,
+            "high": 4018.55,
+            "low": 4011.01,
+            "close": 4014.21,
+            "tick_volume": 3168,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 02:15:00",
+          "atr": 6.997109526398618,
+          "fast": 4021.913651646812,
+          "slow": 4022.147295674383
+        },
+        "no retest in range": {
+          "bar": {
+            "time": 1782873900,
+            "open": 4009.39,
+            "high": 4010.17,
+            "low": 4005.38,
+            "close": 4005.77,
+            "tick_volume": 3157,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:00:00",
+          "atr": 6.642980914540012,
+          "fast": 4018.5910756174394,
+          "slow": 4020.7528580885055
+        },
+        "no fresh impulse": {
+          "bar": {
+            "time": 1782875700,
+            "open": 4008.47,
+            "high": 4009.18,
+            "low": 4001.26,
+            "close": 4001.89,
+            "tick_volume": 4770,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 03:30:00",
+          "atr": 6.582111094679875,
+          "fast": 4016.2363434854874,
+          "slow": 4019.656177993011
+        },
+        "insufficient room": {
+          "bar": {
+            "time": 1782900000,
+            "open": 3971.9,
+            "high": 3973.85,
+            "low": 3960.16,
+            "close": 3961.57,
+            "tick_volume": 5178,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 10:15:00",
+          "atr": 8.001564981293784,
+          "fast": 3976.6290045913524,
+          "slow": 3992.305048983522
+        },
+        "potential reversal": {
+          "bar": {
+            "time": 1782902700,
+            "open": 3971.1,
+            "high": 3978.47,
+            "low": 3968.94,
+            "close": 3976.13,
+            "tick_volume": 4855,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:00:00",
+          "atr": 8.519820795882783,
+          "fast": 3975.2034069055994,
+          "slow": 3990.0684064842685
+        },
+        "impulse failed or stale": {
+          "bar": {
+            "time": 1782904500,
+            "open": 3974.28,
+            "high": 3984.51,
+            "low": 3974.21,
+            "close": 3978.82,
+            "tick_volume": 4951,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 11:30:00",
+          "atr": 8.536223033184653,
+          "fast": 3975.455873475702,
+          "slow": 3989.1229442946833
+        },
+        "opposite swing broken": {
+          "bar": {
+            "time": 1782934200,
+            "open": 4081.46,
+            "high": 4083.4,
+            "low": 4072.8,
+            "close": 4074.55,
+            "tick_volume": 4914,
+            "real_volume": 0
+          },
+          "decision": "2026-07-01 19:45:00",
+          "atr": 12.635666054316799,
+          "fast": 4063.4386550420686,
+          "slow": 4032.3769172849725
+        },
+        "submitted": {
+          "bar": {
+            "time": 1782970200,
+            "open": 4051.59,
+            "high": 4057.17,
+            "low": 4047.77,
+            "close": 4056.26,
+            "tick_volume": 5154,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 05:45:00",
+          "atr": 10.31865327789786,
+          "fast": 4050.3263662718473,
+          "slow": 4045.034336831979
+        },
+        "pending or resolving": {
+          "bar": {
+            "time": 1782971100,
+            "open": 4056.26,
+            "high": 4060.95,
+            "low": 4054.31,
+            "close": 4057.16,
+            "tick_volume": 5265,
+            "real_volume": 0
+          },
+          "decision": "2026-07-02 06:00:00",
+          "atr": 10.055892329476576,
+          "fast": 4050.9476057016795,
+          "slow": 4045.467396230837
+        },
+        "stop too far": {
+          "bar": {
+            "time": 1784043000,
+            "open": 4029.36,
+            "high": 4102.56,
+            "low": 4029.2,
+            "close": 4092.7,
+            "tick_volume": 12509,
+            "real_volume": 0
+          },
+          "decision": "2026-07-14 15:45:00",
+          "atr": 11.53519490755145,
+          "fast": 4029.306475877076,
+          "slow": 4023.5731680210715
+        },
+        "occupied": {
+          "bar": {
+            "time": 1785511800,
+            "open": 4047.18,
+            "high": 4051.49,
+            "low": 4042.46,
+            "close": 4044.53,
+            "tick_volume": 4874,
+            "real_volume": 0
+          },
+          "decision": "2026-07-31 15:45:00",
+          "atr": 6.602391843952596,
+          "fast": 4057.793586068436,
+          "slow": 4069.228578551387
+        },
+        "Withdraw limit | first retest already occurred": {
+          "bar": {
+            "time": 1785869100,
+            "open": 4083.97,
+            "high": 4088.78,
+            "low": 4082.77,
+            "close": 4087.18,
+            "tick_volume": 6143,
+            "real_volume": 0
+          },
+          "decision": "2026-08-04 19:00:00",
+          "atr": 9.713733651523137,
+          "fast": 4076.1493487944895,
+          "slow": 4066.7942064995727
+        },
+        "Withdraw limit | setup expired": {
+          "bar": {
+            "time": 1793377800,
+            "open": 3905.09,
+            "high": 3917.38,
+            "low": 3898.55,
+            "close": 3916.93,
+            "tick_volume": 9737,
+            "real_volume": 0
+          },
+          "decision": "2026-10-30 16:45:00",
+          "atr": 11.746364722699694,
+          "fast": 3948.7605748038504,
+          "slow": 3973.971173640428
+        }
+      },
+      "plans": 139,
+      "statuses": {
+        "filled": 129,
+        "canceled": 3,
+        "late_submission": 1,
+        "expired": 6
+      },
+      "buys": 64,
+      "hit_1R": 65,
+      "expectancy": -10.672093023258236,
+      "ledger_sha256": "42b63f4bf6c0261bbf6936598f52ee5d7db671894eb8d55de93780aa4744572d"
+    }
+  },
+  "history_sha256": "97f3c048b82f142342e101fce7f0201b8e3e5e0d9f5bd9cdc5686fbe38c8da01",
+  "coverage": {
+    "ticks": 141088202,
+    "bars": 21909,
+    "extra_intervals": 16
+  },
+  "parameters": {
+    "combined": true,
+    "entry_version": "V3",
+    "strength": 3,
+    "depth": 0.705,
+    "entryOffsetAtr": 0.1,
+    "rr": 3.0,
+    "bufferAtr": 0.2,
+    "minRiskAtr": 0.5,
+    "maxRiskAtr": 4.0,
+    "breakeven": true,
+    "expiryBars": 12,
+    "luxLookback": 8,
+    "minRewardRisk": 1.5,
+    "estimatedCost": 0.3,
+    "targetBufferAtr": 0.05
+  },
+  "settings": [
+    {
+      "model": "tick",
+      "initial_cash": 10000,
+      "volume": 0.1,
+      "currency_conversion": 1,
+      "commission": 0,
+      "slippage_points": 0,
+      "swap_per_lot_per_day": 0,
+      "spread_points": null
+    },
+    {
+      "model": "tick",
+      "initial_cash": 10000,
+      "volume": 0.1,
+      "currency_conversion": 1,
+      "commission": 3.5,
+      "slippage_points": 5,
+      "swap_per_lot_per_day": 0,
+      "spread_points": null
+    }
+  ],
+  "instrument": {
+    "point": 0.01,
+    "contract_size": 100,
+    "volume_min": 0.01,
+    "volume_step": 0.01
+  }
+}

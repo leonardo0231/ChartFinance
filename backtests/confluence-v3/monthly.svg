@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 434" role="img">
+<title>V3 monthly net results in dollars by exit month</title>
+<rect width="1110" height="434" fill="#fafaf7"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#172e3b">
+<text x="32" y="40" font-size="24" font-weight="600">V3 monthly profit and loss</text>
+<text x="32" y="68" font-size="15">USD at 0.10 lots · default research exits · December 2026 through the 15th</text>
+<path d="M90 345.0H1080" stroke="#dde2e2"/><text x="80" y="350.0" text-anchor="end" font-size="13">-1,000</text>
+<path d="M90 305.0H1080" stroke="#809197"/><text x="80" y="310.0" text-anchor="end" font-size="13">0</text>
+<path d="M90 265.0H1080" stroke="#dde2e2"/><text x="80" y="270.0" text-anchor="end" font-size="13">1,000</text>
+<path d="M90 225.0H1080" stroke="#dde2e2"/><text x="80" y="230.0" text-anchor="end" font-size="13">2,000</text>
+<path d="M90 185.0H1080" stroke="#dde2e2"/><text x="80" y="190.0" text-anchor="end" font-size="13">3,000</text>
+<path d="M90 145.0H1080" stroke="#dde2e2"/><text x="80" y="150.0" text-anchor="end" font-size="13">4,000</text>
+<g text-anchor="middle" font-size="13"><rect x="100" y="305" width="32" height="11.244000000000002" fill="#b84326"><title>2025-06 · 21 trades · USD -281.10</title></rect><text x="116" y="332.244" fill="#b84326">-281</text><text x="116" y="393">Jun</text></g>
+<g text-anchor="middle" font-size="13"><rect x="152" y="305" width="32" height="8.952" fill="#b84326"><title>2025-07 · 25 trades · USD -223.80</title></rect><text x="168" y="329.952" fill="#b84326">-224</text><text x="168" y="393">Jul</text></g>
+<g text-anchor="middle" font-size="13"><rect x="204" y="305" width="32" height="12.792000000000002" fill="#b84326"><title>2025-08 · 18 trades · USD -319.80</title></rect><text x="220" y="333.79200000000003" fill="#b84326">-320</text><text x="220" y="393">Aug</text></g>
+<g text-anchor="middle" font-size="13"><rect x="256" y="291.88" width="32" height="13.120000000000001" fill="#08776e"><title>2025-09 · 24 trades · USD 328.00</title></rect><text x="272" y="284.88" fill="#08776e">+328</text><text x="272" y="393">Sep</text></g>
+<g text-anchor="middle" font-size="13"><rect x="308" y="232.216" width="32" height="72.78399999999999" fill="#08776e"><title>2025-10 · 31 trades · USD 1,819.60</title></rect><text x="324" y="225.216" fill="#08776e">+1,820</text><text x="324" y="393">Oct</text></g>
+<g text-anchor="middle" font-size="13"><rect x="360" y="291.124" width="32" height="13.876" fill="#08776e"><title>2025-11 · 20 trades · USD 346.90</title></rect><text x="376" y="284.124" fill="#08776e">+347</text><text x="376" y="393">Nov</text></g>
+<g text-anchor="middle" font-size="13"><rect x="412" y="303.92" width="32" height="1.08" fill="#08776e"><title>2025-12 · 18 trades · USD 27.00</title></rect><text x="428" y="296.92" fill="#08776e">+27</text><text x="428" y="393">Dec</text></g>
+<g text-anchor="middle" font-size="13"><rect x="464" y="305" width="32" height="20.951999999999998" fill="#b84326"><title>2026-01 · 29 trades · USD -523.80</title></rect><text x="480" y="341.952" fill="#b84326">-524</text><text x="480" y="393">Jan</text></g>
+<g text-anchor="middle" font-size="13"><rect x="516" y="305" width="32" height="3.2039999999999997" fill="#b84326"><title>2026-02 · 33 trades · USD -80.10</title></rect><text x="532" y="324.204" fill="#b84326">-80</text><text x="532" y="393">Feb</text></g>
+<g text-anchor="middle" font-size="13"><rect x="568" y="118.31599999999997" width="32" height="186.68400000000003" fill="#08776e"><title>2026-03 · 30 trades · USD 4,667.10</title></rect><text x="584" y="111.31599999999997" fill="#08776e">+4,667</text><text x="584" y="393">Mar</text></g>
+<g text-anchor="middle" font-size="13"><rect x="620" y="305" width="32" height="52.736000000000004" fill="#b84326"><title>2026-04 · 29 trades · USD -1,318.40</title></rect><text x="636" y="373.736" fill="#b84326">-1,318</text><text x="636" y="393">Apr</text></g>
+<g text-anchor="middle" font-size="13"><rect x="672" y="288.6" width="32" height="16.4" fill="#08776e"><title>2026-05 · 23 trades · USD 410.00</title></rect><text x="688" y="281.6" fill="#08776e">+410</text><text x="688" y="393">May</text></g>
+<g text-anchor="middle" font-size="13"><rect x="724" y="268.392" width="32" height="36.608000000000004" fill="#08776e"><title>2026-06 · 29 trades · USD 915.20</title></rect><text x="740" y="261.392" fill="#08776e">+915</text><text x="740" y="393">Jun</text></g>
+<g text-anchor="middle" font-size="13"><rect x="776" y="305" width="32" height="12.784" fill="#b84326"><title>2026-07 · 19 trades · USD -319.60</title></rect><text x="792" y="333.784" fill="#b84326">-320</text><text x="792" y="393">Jul</text></g>
+<g text-anchor="middle" font-size="13"><rect x="828" y="282.992" width="32" height="22.008000000000003" fill="#08776e"><title>2026-08 · 29 trades · USD 550.20</title></rect><text x="844" y="275.992" fill="#08776e">+550</text><text x="844" y="393">Aug</text></g>
+<g text-anchor="middle" font-size="13"><rect x="880" y="303.176" width="32" height="1.824" fill="#08776e"><title>2026-09 · 22 trades · USD 45.60</title></rect><text x="896" y="296.176" fill="#08776e">+46</text><text x="896" y="393">Sep</text></g>
+<g text-anchor="middle" font-size="13"><rect x="932" y="304.6" width="32" height="0.4" fill="#08776e"><title>2026-10 · 16 trades · USD 10.00</title></rect><text x="948" y="297.6" fill="#08776e">+10</text><text x="948" y="393">Oct</text></g>
+<g text-anchor="middle" font-size="13"><rect x="984" y="305" width="32" height="11.084000000000001" fill="#b84326"><title>2026-11 · 30 trades · USD -277.10</title></rect><text x="1000" y="332.084" fill="#b84326">-277</text><text x="1000" y="393">Nov</text></g>
+<g text-anchor="middle" font-size="13"><rect x="1036" y="305" width="32" height="34.988" fill="#b84326"><title>2026-12 · 14 trades · USD -874.70</title></rect><text x="1052" y="355.988" fill="#b84326">-875</text><text x="1052" y="393">Dec</text></g>
+<path d="M454 90V423" stroke="#9aa8ae" stroke-dasharray="4 4"/>
+<text x="244" y="418">2025</text><text x="738" y="418">2026</text></g></svg>

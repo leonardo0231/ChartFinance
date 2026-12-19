@@ -1,0 +1,17 @@
+[project]
+name = "chartfinance-mt5"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.121.3",
+    "httpx==0.28.1",
+    "uvicorn==0.38.0",
+    "websockets==15.0.1",
+    "numpy==2.3.5",
+    "MetaTrader5==5.0.6231; sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+[dependency-groups]
+dev = ["pytest==9.0.1"]
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["tests"]

@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "use": "Local supervised fine-tuning pilot for expository tasks from completed broker bars",
+  "source_capture": "raw/mt5_20261102_20261203T230000Z",
+  "source_manifest_sha256": "f7a263dd5c874a47727d1f83607784c5134b0ac8c35a7b5fedf7fd6b9589899b",
+  "metadata_hashes": {
+    "instrument_specs.json": "c47fe7c7b389d557e972be966b94b265bced8f02aa02595415ec11a7f2d7daf1",
+    "recorded_signals.jsonl": "5f36ea2724c977a710eede64f7e82a138480d9b07aab6e5841a616366b02dde6",
+    "recorded_signals_manifest.json": "02c33523df30856e83671e97fffaa761145c5936ab08f6ef8fcd3c04b205d6b1"
+  },
+  "dataset_grain": "One row per symbol/timeframe/decision/language for market brief; one row per replayed alert for Price Action",
+  "label_horizon": "Same completed-bar information as the prompt; no future return or realized outcome label",
+  "clock": "Current-vintage broker history, reconstructed with configured +02:00; available_at is nominal close, not historical receipt evidence",
+  "splitting": {
+    "train_start_utc": "2026-11-16T00:00:00+00:00",
+    "validation_start_utc": "2026-11-27T00:00:00+00:00",
+    "test_start_utc": "2026-12-01T00:00:00+00:00",
+    "last_possible_cutoff_utc": "2026-12-03T23:00:00+00:00",
+    "shared_history": "Older bars are used as causal warmup across splits. Identical decisions and their language variants stay together."
+  },
+  "scope": {
+    "symbols": [
+      "EURUSD",
+      "XAUUSD"
+    ],
+    "brief_timeframes": [
+      "M5",
+      "M15"
+    ],
+    "brief_anchors": "Completed bars closing on a four-hour UTC grid, with sufficient warmup",
+    "price_action": "XAUUSD M15, bundled Python Price Action Signals revision using script defaults",
+    "indicator_parameters": "Bundled source defaults for all replays"
+  },
+  "readiness": "provisional until structural, causal and tokenizer verification",
+  "label_quality": "Rule-generated targets. There were no stored human-reviewed market brief labels.",
+  "raw_coverage": {
+    "XAUUSD_M5.jsonl": {
+      "raw": 6291,
+      "accepted": 6291,
+      "excluded_duplicate": 0,
+      "excluded_invalid": 0,
+      "excluded_outside_closed_window": 0,
+      "out_of_order": 0,
+      "timestamp_gap_intervals": 23,
+      "missing_grid_slots_unclassified": 2889,
+      "zero_real_volume": 6291,
+      "zero_tick_volume": 0,
+      "first_open_utc": "2026-11-02T00:00:00Z",
+      "last_close_utc": "2026-12-03T21:00:00Z"
+    },
+    "XAUUSD_M15.jsonl": {
+      "raw": 2097,
+      "accepted": 2097,
+      "excluded_duplicate": 0,
+      "excluded_invalid": 0,
+      "excluded_outside_closed_window": 0,
+      "out_of_order": 0,
+      "timestamp_gap_intervals": 23,
+      "missing_grid_slots_unclassified": 963,
+      "zero_real_volume": 2097,
+      "zero_tick_volume": 0,
+      "first_open_utc": "2026-11-02T00:00:00Z",
+      "last_close_utc": "2026-12-03T21:00:00Z"
+    },
+    "XAUUSD_H1.jsonl": {
+      "raw": 525,
+      "accepted": 525,
+      "excluded_duplicate": 0,
+      "excluded_invalid": 0,
+      "excluded_outside_closed_window": 0,
+      "out_of_order": 0,
+      "timestamp_gap_intervals": 23,
+      "missing_grid_slots_unclassified": 240,
+      "zero_real_volume": 525,
+      "zero_tick_volume": 0,
+      "first_open_utc": "2026-11-02T00:00:00Z",
+      "last_close_utc": "2026-12-03T21:00:00Z"
+    },
+    "EURUSD_M5.jsonl": {
+      "raw": 6900,
+      "accepted": 6900,
+      "excluded_duplicate": 0,
+      "excluded_invalid": 0,
+      "excluded_outside_closed_window": 0,
+      "out_of_order": 0,
+      "timestamp_gap_intervals": 4,
+      "missing_grid_slots_unclassified": 2304,
+      "zero_real_volume": 6900,
+      "zero_tick_volume": 0,
+      "first_open_utc": "2026-11-02T00:00:00Z",
+      "last_close_utc": "2026-12-03T23:00:00Z"
+    },
+    "EURUSD_M15.jsonl": {
+      "raw": 2300,
+      "accepted": 2300,
+      "excluded_duplicate": 0,
+      "excluded_invalid": 0,
+      "excluded_outside_closed_window": 0,
+      "out_of_order": 0,
+      "timestamp_gap_intervals": 4,
+      "missing_grid_slots_unclassified": 768,
+      "zero_real_volume": 2300,
+      "zero_tick_volume": 0,
+      "first_open_utc": "2026-11-02T00:00:00Z",
+      "last_close_utc": "2026-12-03T23:00:00Z"
+    },
+    "EURUSD_H1.jsonl": {
+      "raw": 575,
+      "accepted": 575,
+      "excluded_duplicate": 0,
+      "excluded_invalid": 0,
+      "excluded_outside_closed_window": 0,
+      "out_of_order": 0,
+      "timestamp_gap_intervals": 4,
+      "missing_grid_slots_unclassified": 192,
+      "zero_real_volume": 575,
+      "zero_tick_volume": 0,
+      "first_open_utc": "2026-11-02T00:00:00Z",
+      "last_close_utc": "2026-12-03T23:00:00Z"
+    }
+  },
+  "native_vs_contiguous_m5_rollups": {
+    "XAUUSD_M15": {
+      "complete_m5_groups": 2097,
+      "missing_m5_groups": 0,
+      "ohlc_disagreements": 0,
+      "tick_volume_disagreements": 0
+    },
+    "XAUUSD_H1": {
+      "complete_m5_groups": 523,
+      "missing_m5_groups": 2,
+      "ohlc_disagreements": 0,
+      "tick_volume_disagreements": 0
+    },
+    "EURUSD_M15": {
+      "complete_m5_groups": 2300,
+      "missing_m5_groups": 0,
+      "ohlc_disagreements": 0,
+      "tick_volume_disagreements": 0
+    },
+    "EURUSD_H1": {
+      "complete_m5_groups": 575,
+      "missing_m5_groups": 0,
+      "ohlc_disagreements": 0,
+      "tick_volume_disagreements": 0
+    }
+  },
+  "brief_candidate_waterfall": {
+    "scheduled_closed_candidates": 332,
+    "accepted_anchors": 330,
+    "insufficient_warmup": 2
+  },
+  "recorded_signal_rows": 2,
+  "recorded_rows_using_same_price_action_source_as_replay": 2,
+  "replayed_price_action_alerts_by_event": {
+    "sell_limit_armed": 34,
+    "long_signal": 26,
+    "buy_limit_armed": 28,
+    "short_signal": 31
+  },
+  "splits": {
+    "market_brief_sft": {
+      "train": {
+        "rows": 424,
+        "unique_anchor_count": 212,
+        "first_decision_utc": "2026-11-16T00:00:00Z",
+        "last_decision_utc": "2026-11-26T20:00:00Z",
+        "rows_by_instrument_timeframe": {
+          "EURUSD_M15": 108,
+          "EURUSD_M5": 108,
+          "XAUUSD_M5": 106,
+          "XAUUSD_M15": 102
+        }
+      },
+      "validation": {
+        "rows": 92,
+        "unique_anchor_count": 46,
+        "first_decision_utc": "2026-11-27T00:00:00Z",
+        "last_decision_utc": "2026-11-30T20:00:00Z",
+        "rows_by_instrument_timeframe": {
+          "EURUSD_M15": 24,
+          "EURUSD_M5": 24,
+          "XAUUSD_M15": 22,
+          "XAUUSD_M5": 22
+        }
+      },
+      "test": {
+        "rows": 144,
+        "unique_anchor_count": 72,
+        "first_decision_utc": "2026-12-01T00:00:00Z",
+        "last_decision_utc": "2026-12-03T20:00:00Z",
+        "rows_by_instrument_timeframe": {
+          "EURUSD_M15": 36,
+          "EURUSD_M5": 36,
+          "XAUUSD_M15": 36,
+          "XAUUSD_M5": 36
+        }
+      }
+    },
+    "price_action_sft": {
+      "train": {
+        "rows": 50,
+        "unique_anchor_count": 50,
+        "first_decision_utc": "2026-11-16T00:00:00Z",
+        "last_decision_utc": "2026-11-26T01:15:00Z",
+        "rows_by_instrument_timeframe": {
+          "XAUUSD_M15": 50
+        }
+      },
+      "validation": {
+        "rows": 6,
+        "unique_anchor_count": 6,
+        "first_decision_utc": "2026-11-27T02:15:00Z",
+        "last_decision_utc": "2026-11-30T15:00:00Z",
+        "rows_by_instrument_timeframe": {
+          "XAUUSD_M15": 6
+        }
+      },
+      "test": {
+        "rows": 18,
+        "unique_anchor_count": 18,
+        "first_decision_utc": "2026-12-01T00:00:00Z",
+        "last_decision_utc": "2026-12-03T14:15:00Z",
+        "rows_by_instrument_timeframe": {
+          "XAUUSD_M15": 18
+        }
+      }
+    }
+  },
+  "script_source_hashes": {
+    "markov-zones": "b6174ca87d3320fb084668da809f78d09a694afc150cabdd57314c75be557c87",
+    "markov-trend-channel": "4b0a65a5ad27708dfac6c573a8e334e04f5114b89714dc9ad87044df561b8561",
+    "pa-signals": "c17412ae4212d30589f8cd8e13723094cea84df535c2202f4f871148eb74e9a7"
+  },
+  "backend_sha256": {
+    "market_brief.py": "05d17141e803d8a1507d0ac46e98cee88bbfa7f10aa7e1f19c8825bf49f21339",
+    "market_brief_snapshot.py": "a6734cabb6f10f24943c9977e794490500315a8b69d1a89605a8170bae8f46f4",
+    "market_brief_indicators.py": "f3c853cddab9c914865817cf88360d2b952b27783166a68f7e567d41ea7f7ca9",
+    "research/program.py": "02e10ce82d88ea6523c5718c96b94c1fcf73f0f7975d21417af96f02301173b7",
+    "research/worker.py": "d717da338d0f431a60057a67c5b9cb377727b169a4deb9c9e833060deaf01a9e",
+    "research/sdk.py": "f8492a3c9e677efc36e894b0d6c03c9774a579ffc5933d3892866d40c0caf01a"
+  },
+  "preparer_sha256": "e11cec8b7aa74d81fce30bb86c87f096e5c8dd6c818480b5513c85b0af199bf7",
+  "artifact_sha256": {
+    "market_brief_sft/test.jsonl": "636668a0ef7855528fb3c2f97a4528115ac4e9557a345582b4cd01c262304b5b",
+    "market_brief_sft/train.jsonl": "d11fd424d636db222735f597ee36c1e6aa11362fe00fa0d58a37ee4778700ab1",
+    "market_brief_sft/validation.jsonl": "f2961deecb3f3c55c280f5b7dc8fd6906ba1772d7f29c570e42ae7c7573cda0a",
+    "normalized/EURUSD_H1.jsonl": "404203f336a11c5133b0b68b2137627ce0743992dc8cd7710c70b22d83bed8a3",
+    "normalized/EURUSD_M15.jsonl": "f912e8629d16a6125bbe7ad84a3529068d16c5c703b585f320be39bed3c67f6a",
+    "normalized/EURUSD_M5.jsonl": "e36dec808c7540b8453c0d945be9751a3ca1d84c15286dfcdc69653f65416dcf",
+    "normalized/timestamp_gaps.jsonl": "713798d076252974367db04449ac388b423f070b3c7ea3bb78c03cbd5d4fc035",
+    "normalized/XAUUSD_H1.jsonl": "b8900c651ec855e3fd96936d2b8bd1e6332d8e4b82c2516d034b21562a0af5b7",
+    "normalized/XAUUSD_M15.jsonl": "b3ece5fcb4ed28371be45c59f90b788d8bc0c49515e1f52470774a0cfdfda682",
+    "normalized/XAUUSD_M5.jsonl": "a900bc88e1af2570dc120bcee3e6203157643df875803ef16e9cdaa1b2aea898",
+    "price_action_replay.jsonl": "febd7cccf2c8bdec0f828f2a711f15288ffef1051c5de3789e8254f2860f207f",
+    "price_action_sft/test.jsonl": "247fd793ed5d0ac51dd41764373dbe322e030e554a9df37ab2be0683f5cd0804",
+    "price_action_sft/train.jsonl": "bf258a13c9058b8a3272fffe8d2953e3e449419be60733ab4b4eceed14563b7e",
+    "price_action_sft/validation.jsonl": "e2ba1339d6123f02dffe1265b3cba7f799c874e64d0574f46d65638ff2df9272",
+    "recorded_signals_reference.jsonl": "907007ffe4ea7c3bb157ba2f424619b4986182f00692d0fb6215032eeaa5585d",
+    "rendered_market_briefs.jsonl": "4c761675d0b3bf2545829252f58e3bd2e18375a183406e99085921c04fbbb6a5"
+  }
+}
